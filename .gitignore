@@ -21,3 +21,5 @@ scratch/
 
 # Private camp registration database
 storage/registrations/
+
+/public/assets/gallery/original/

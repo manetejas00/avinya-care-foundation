@@ -22,6 +22,7 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^public/assets/gallery/original(?:/|$) - [F,L,NC]
 
   # Pass HTTP Authorization Header to PHP CGI / FastCGI
   SetEnvIfAuthorization "(.*)" HTTP_AUTHORIZATION=$1
