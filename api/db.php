@@ -571,7 +571,7 @@ function autoMigrateDatabaseTables(PDO $pdo, bool $force = false): bool {
     seedDiagnosticProviders($pdo);
     seedCatalogFromJSON($pdo, $force);
     seedDefaultUsers($pdo);
-    seedGalleryFromJSON($pdo, $force);
+    seedGalleryFromJSON($pdo);
     seedCrowdfundingFromJSON($pdo, $force);
 
     // Seed or update public address and verified social channels in site_settings
@@ -647,12 +647,8 @@ function seedCrowdfundingFromJSON(PDO $pdo, bool $force = false): int {
     }
 }
 
-function seedGalleryFromJSON(PDO $pdo, bool $force = false): int {
+function seedGalleryFromJSON(PDO $pdo): int {
     try {
-        if ($force) {
-            $pdo->exec("TRUNCATE TABLE `galleries`");
-        }
-
         $seedFile = dirname(__DIR__) . '/data/seed_galleries.json';
         if (!file_exists($seedFile)) return 0;
 
@@ -848,13 +844,14 @@ function seedDiagnosticProviders(PDO $pdo, bool $force = false): int {
     return $seeded;
 }
 
-function seedDefaultUsers(PDO $pdo, bool $force = false): int {
+function seedDefaultUsers(PDO $pdo): int {
     $seeded = 0;
     try {
         $count = (int) $pdo->query("SELECT COUNT(*) FROM `users` WHERE `role` = 'admin'")->fetchColumn();
-        if ($count === 0 || $force) {
+        if ($count === 0) {
             $bootstrapEmail = getDbEnv('BOOTSTRAP_ADMIN_EMAIL', 'admin@avinyacarefoundation.org');
-            $bootstrapPassword = getDbEnv('BOOTSTRAP_ADMIN_PASSWORD', 'Admin@1230');
+            $bootstrapPassword = getDbEnv('BOOTSTRAP_ADMIN_PASSWORD', '');
+            if ($bootstrapPassword === '') return 0;
             $defaultPassHash = password_hash($bootstrapPassword, PASSWORD_DEFAULT);
 
             $stmt = $pdo->prepare("INSERT INTO `users`

@@ -96,14 +96,14 @@ export function createCampRegistrationStore(file) {
     }
   };
 }
-export function campRegistrationHandler(store, { sendConfirmation } = {}) {
+export function campRegistrationHandler(store, { sendConfirmation, now = Date.now } = {}) {
   return async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     const reply = (code, body) => { res.writeHead(code); res.end(JSON.stringify(body)); };
     if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return reply(405, { status: 'error', message: 'Use POST to register.' }); }
     if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) return reply(415, { status: 'error', message: 'Send registration as JSON.' });
-    if (Date.now() >= REGISTRATION_CLOSES_AT) return reply(410, { status: 'error', message: 'Registration closed on 29 November 2026 at 4:00 PM IST. Call 7447441116 for assistance.' });
+    if (now() >= REGISTRATION_CLOSES_AT) return reply(410, { status: 'error', message: 'Registration closed on 29 November 2026 at 4:00 PM IST. Call 7447441116 for assistance.' });
     try {
       let body = '', size = 0;
       for await (const chunk of req) {
@@ -115,7 +115,7 @@ export function campRegistrationHandler(store, { sendConfirmation } = {}) {
       try { input = JSON.parse(body); } catch { return reply(400, { status: 'error', message: 'Invalid registration data.' }); }
       const { data, errors } = validateRegistration(input);
       if (Object.keys(errors).length) return reply(422, { status: 'error', message: 'Please check the highlighted fields.', errors });
-      if (Date.now() >= REGISTRATION_CLOSES_AT) return reply(410, { status: 'error', message: 'Registration is now closed. Call 7447441116 for assistance.' });
+      if (now() >= REGISTRATION_CLOSES_AT) return reply(410, { status: 'error', message: 'Registration is now closed. Call 7447441116 for assistance.' });
       const record = await store.register(data);
       if (!record) return reply(409, { status: 'error', message: 'A registration already exists for this name and mobile number. Call 7447441116 for changes or help.' });
       let emailStatus = data.email ? 'FAILED' : 'SKIPPED';

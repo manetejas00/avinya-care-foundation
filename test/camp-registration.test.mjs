@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
-import { createCampRegistrationStore, validateRegistration, campRegistrationHandler } from '../services/registrations/camp-registration.mjs';
+import { createCampRegistrationStore, validateRegistration, campRegistrationHandler, REGISTRATION_CLOSES_AT } from '../services/registrations/camp-registration.mjs';
 
 const valid = { name: "Test O'Brien", age: '37', gender: 'Prefer not to say', phone: '+91 9000000001', location: 'Virar West', consent: true };
 test('original required fields and optional medical questions', () => {
@@ -40,7 +40,7 @@ test('SQLite persistence, SQL escaping, concurrent duplicates and family registr
 });
 test('API returns success only after save, validates consent, and hides storage errors', async () => {
   let saves = 0;
-  const handler = campRegistrationHandler({ register: async () => { saves++; if (saves === 1) return { id: 'ACF-test' }; if (saves === 2) return null; throw new Error('private database detail'); } });
+  const handler = campRegistrationHandler({ register: async () => { saves++; if (saves === 1) return { id: 'ACF-test' }; if (saves === 2) return null; throw new Error('private database detail'); } }, { now: () => REGISTRATION_CLOSES_AT - 1000 });
   const server = createServer(handler);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = `http://127.0.0.1:${server.address().port}`;
@@ -66,7 +66,7 @@ test('optional email is validated and confirmations only send when supplied', as
   assert.ok(validateRegistration({ ...valid, email: 'invalid' }).errors.email);
   assert.equal(validateRegistration({ ...valid, email: ' TEST@EXAMPLE.COM ' }).data.email, 'test@example.com');
   const sent = [], audit = [];
-  const handler = campRegistrationHandler({ register: async () => ({ id: 'ACF-email-test' }), setEmailStatus: async (...args) => audit.push(args) }, { sendConfirmation: async data => { sent.push(data.email); if (data.email === 'fail@example.com') throw new Error('SMTP down'); return 'SENT'; } });
+  const handler = campRegistrationHandler({ register: async () => ({ id: 'ACF-email-test' }), setEmailStatus: async (...args) => audit.push(args) }, { now: () => REGISTRATION_CLOSES_AT - 1000, sendConfirmation: async data => { sent.push(data.email); if (data.email === 'fail@example.com') throw new Error('SMTP down'); return 'SENT'; } });
   const server = createServer(handler);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = `http://127.0.0.1:${server.address().port}`;
@@ -83,24 +83,21 @@ test('optional email is validated and confirmations only send when supplied', as
 });
 test('registration closes at exactly 4 PM IST on camp day', async () => {
   const { Readable } = await import('node:stream');
-  const { REGISTRATION_CLOSES_AT } = await import('../services/registrations/camp-registration.mjs');
-  const originalNow = Date.now;
+  let now;
   let saves = 0;
-  const handler = campRegistrationHandler({ register: async () => { saves++; return { id: 'test' }; } });
+  const handler = campRegistrationHandler({ register: async () => { saves++; return { id: 'test' }; } }, { now: () => now });
   async function requestAt(time) {
-    Date.now = () => time;
+    now = time;
     const req = Readable.from([JSON.stringify(valid)]); req.method = 'POST'; req.headers = { 'content-type': 'application/json' };
     let code;
     await handler(req, { setHeader() {}, writeHead(value) { code = value; }, end() {} });
     return code;
   }
-  try {
-    assert.equal(new Date(REGISTRATION_CLOSES_AT).toISOString(), '2026-11-29T10:30:00.000Z');
-    assert.equal(await requestAt(REGISTRATION_CLOSES_AT - 1), 201);
-    assert.equal(await requestAt(REGISTRATION_CLOSES_AT), 410);
-    assert.equal(await requestAt(REGISTRATION_CLOSES_AT + 1), 410);
-    assert.equal(saves, 1);
-  } finally { Date.now = originalNow; }
+  assert.equal(new Date(REGISTRATION_CLOSES_AT).toISOString(), '2026-11-29T10:30:00.000Z');
+  assert.equal(await requestAt(REGISTRATION_CLOSES_AT - 1), 201);
+  assert.equal(await requestAt(REGISTRATION_CLOSES_AT), 410);
+  assert.equal(await requestAt(REGISTRATION_CLOSES_AT + 1), 410);
+  assert.equal(saves, 1);
 });
 
 test('admin edits persist, enforce uniqueness, and deletion removes only the selected record', async () => {

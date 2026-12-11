@@ -1914,3 +1914,32 @@ textarea.form-control {
     max-width: none;
   }
 }
+
+.table-scroll-hint {
+  display: none;
+}
+
+.table-wrapper:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+@media (max-width: 1024px) {
+  .table-scroll-hint {
+    display: block;
+    margin: 0;
+    padding: 0.625rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .table-toolbar > *,
+  .table-toolbar .filter-group > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .table-wrapper :is(button, select, input) {
+    min-height: 44px;
+  }
+}

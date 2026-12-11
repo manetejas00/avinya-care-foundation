@@ -1090,7 +1090,7 @@ if ($action === 'reorder_crowdfunding_campaigns') {
 if ($action === 'seed_catalog') {
     if ($pdo !== null) {
         $res = seedCatalogFromJSON($pdo, true);
-        seedDefaultUsers($pdo, true);
+        seedDefaultUsers($pdo);
         $cfSeeded = seedCrowdfundingFromJSON($pdo, true);
         $res['crowdfunding_seeded'] = $cfSeeded;
         AvinyaCache::invalidateGroup('doctors');
@@ -1122,7 +1122,7 @@ if ($pdo !== null) {
     try {
         seedDiagnosticProviders($pdo, false);
         seedCatalogFromJSON($pdo, false);
-        seedDefaultUsers($pdo, false);
+        seedDefaultUsers($pdo);
         seedCrowdfundingFromJSON($pdo, false);
 
         if ($userRole === 'doctor') {

@@ -4572,7 +4572,11 @@ body.news-modal-open .fab-button {
 
 /* Keep navigation items at their readable width; switch layouts before crowding. */
 .navbar{width:min(1600px,100%)}
-.nav-links{flex:0 0 auto;gap:clamp(.25rem,.55vw,.65rem)}
+.nav-links {
+  flex: 1 0 auto;
+  justify-content: center;
+  gap: clamp(.25rem, .55vw, .65rem);
+}
 .nav-links>li{flex:0 0 auto}
 .nav-actions{flex-shrink:0}
 @media(max-width:1700px){.nav-links>.nav-link-secondary{display:none!important}}
