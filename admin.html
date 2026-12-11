@@ -16,7 +16,7 @@
 
   <!-- Admin Design System CSS -->
   <link rel="stylesheet" href="/assets/vendor/gridjs/mermaid.min.css">
-  <link rel="stylesheet" href="css/admin.css?v=4.2.12">
+  <link rel="stylesheet" href="css/admin.css?v=4.2.14">
 
   <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -456,7 +456,7 @@
             <button class="btn btn-outline" type="button" onclick="loadGoogleAnalytics(true)">↻ Refresh Analytics</button>
           </div>
 
-          <div class="ga4-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+          <div class="ga4-grid">
             <article class="ga4-card"><span>Active Users</span><strong id="ga4ActiveUsers">—</strong><small id="ga4ActiveUsersTrend">Compared with previous 30 days</small></article>
             <article class="ga4-card"><span>Sessions</span><strong id="ga4Sessions">—</strong><small id="ga4SessionsTrend">Compared with previous 30 days</small></article>
             <article class="ga4-card"><span>Page Views</span><strong id="ga4PageViews">—</strong><small id="ga4PageViewsTrend">Compared with previous 30 days</small></article>
@@ -514,20 +514,20 @@
           </div>
 
           <!-- Advanced Real-Time Telemetry & Conversion Audit Table -->
-          <div class="chart-card" style="margin-top: 1.5rem;">
+          <div class="chart-card ga4-telemetry-card">
             <div class="chart-card-header">
-              <div class="chart-title">⚡ Real-Time Patient &amp; Action Telemetry Breakdown</div>
+              <h3 class="chart-title" id="ga4TelemetryTitle">⚡ Real-Time Patient &amp; Action Telemetry Breakdown</h3>
               <span class="badge badge-success">Live Database Telemetry</span>
             </div>
-            <div class="table-responsive" style="margin-top: 0.75rem;">
-              <table class="data-table" style="width:100%; border-collapse: collapse;">
+            <div class="table-wrapper" role="region" aria-labelledby="ga4TelemetryTitle" tabindex="0">
+              <table class="ga4-telemetry-table">
                 <thead>
                   <tr>
-                    <th>Channel / Action Type</th>
-                    <th>Database Records</th>
-                    <th>Est. Traffic Attribution</th>
-                    <th>Conversion Rate</th>
-                    <th>System Health / Status</th>
+                    <th scope="col">Channel / Action Type</th>
+                    <th scope="col">Database Records</th>
+                    <th scope="col">Est. Traffic Attribution</th>
+                    <th scope="col">Conversion Rate</th>
+                    <th scope="col">System Health / Status</th>
                   </tr>
                 </thead>
                 <tbody id="ga4TelemetryTableBody">
@@ -3204,7 +3204,7 @@
       grid.hidden = false;
       adminRecordGrid = new window.gridjs.Grid({
         columns,
-        data: rows.map(row => Array.from(row.cells, cell => window.gridjs.html(cell.innerHTML))),
+        data: rows.map(row => Array.from(row.cells, cell => window.gridjs.html(`<div class="admin-grid-cell">${cell.innerHTML}</div>`))),
         autoWidth: false
       });
       adminRecordGrid.render(grid);

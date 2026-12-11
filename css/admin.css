@@ -2067,3 +2067,72 @@ textarea.form-control {
   outline: 2px solid var(--primary);
   outline-offset: -3px;
 }
+
+#adminRecordGrid .gridjs-th,
+#adminRecordGrid .gridjs-td {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#adminRecordGrid .gridjs-th-content {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.admin-grid-cell {
+  display: flow-root;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-grid-cell > *,
+.admin-grid-cell :is(button, input, select, img, .badge, .registration-id) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-grid-cell :is(button, .badge) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Website Analytics can be viewed in a narrow split pane. */
+.ga4-section {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 26px);
+}
+
+.ga4-section .chart-card-header {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.ga4-section .chart-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ga4-telemetry-card {
+  margin-top: 1.5rem;
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.ga4-telemetry-card .table-wrapper {
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+}
+
+.ga4-telemetry-card .ga4-telemetry-table {
+  min-width: 42rem;
+}
+
+.ga4-telemetry-table :is(th, td) {
+  padding: 10px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ga4-telemetry-table .badge {
+  white-space: normal;
+}
