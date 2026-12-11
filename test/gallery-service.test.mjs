@@ -36,3 +36,23 @@ test('gallery service falls back to PHP and returns empty data on failure', asyn
   const empty = await service().load(async () => { throw new Error('offline'); });
   assert.equal(empty.length, 0);
 });
+
+test('only confirmed camp records retain their event details', () => {
+  const camp = {
+    id: 'gal-nov26-img-4136',
+    event_date: '2026-11-29',
+    location: 'Ameya Classic Club, Yashwant Nagar, Virar West',
+    description: 'The opening ceremony.',
+    photographer: 'Private credit'
+  };
+  const [verified, unverified] = service().prepareItems([
+    camp,
+    { ...camp, id: 'archive' }
+  ]);
+  assert.equal(verified.event_date, '2026-11-29');
+  assert.match(verified.location, /Ameya Classic Club/);
+  assert.equal(verified.description, 'The opening ceremony.');
+  assert.equal(verified.photographer, undefined);
+  assert.equal(unverified.event_date, null);
+  assert.equal(unverified.location, 'Event details unverified');
+});

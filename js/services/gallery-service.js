@@ -4,10 +4,15 @@
 
   function prepareItems(items) {
     items.forEach(item => {
-      item.short_description = 'Archive media — event details and publication permissions require foundation confirmation.';
-      item.description = item.short_description;
-      item.event_date = null;
-      item.location = 'Event details unverified';
+      const verifiedCamp = String(item.gallery_id ?? item.id ?? '').startsWith('gal-nov26-') &&
+        item.event_date === '2026-11-29' &&
+        item.location === 'Ameya Classic Club, Yashwant Nagar, Virar West';
+      if (!verifiedCamp) {
+        item.short_description = 'Archive media — event details and publication permissions require foundation confirmation.';
+        item.description = item.short_description;
+        item.event_date = null;
+        item.location = 'Event details unverified';
+      }
       delete item.created_by; delete item.updated_by; delete item.photographer;
       ['title', 'short_description', 'description', 'alt_text', 'photographer'].forEach(field => {
         if (typeof item[field] === 'string') {

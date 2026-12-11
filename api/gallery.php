@@ -26,6 +26,12 @@ ob_start(function ($body) {
         if (!isset($payload[$key]) || !is_array($payload[$key])) continue;
         foreach ($payload[$key] as &$item) {
             unset($item['created_by'], $item['updated_by'], $item['photographer']);
+            $id = (string) ($item['gallery_id'] ?? $item['id'] ?? '');
+            if (str_starts_with($id, 'gal-nov26-') &&
+                ($item['event_date'] ?? null) === '2026-11-29' &&
+                ($item['location'] ?? null) === 'Ameya Classic Club, Yashwant Nagar, Virar West') {
+                continue;
+            }
             $item['short_description'] = 'Archive media — event details and publication permissions require foundation confirmation.';
             $item['description'] = $item['short_description'] . ' No participant count, treatment outcome or partner accreditation is verified here.';
             $item['event_date'] = null;
