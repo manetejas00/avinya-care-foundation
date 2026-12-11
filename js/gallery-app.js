@@ -736,6 +736,9 @@
 
   // 7. IMMERSIVE FULLSCREEN LIGHTBOX HANDLERS & ACCESSIBILITY
   function initLightboxListeners() {
+    const video = document.getElementById('lightboxVideo');
+    video?.addEventListener('contextmenu', event => event.preventDefault());
+
     const overlay = document.getElementById('galleryLightbox');
     const closeBtn = document.getElementById('lightboxClose');
     const prevBtn = document.getElementById('lightboxPrev');
