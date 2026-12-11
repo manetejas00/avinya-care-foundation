@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Admin Design System CSS -->
-  <link rel="stylesheet" href="css/admin.css?v=4.2.7">
+  <link rel="stylesheet" href="css/admin.css?v=4.2.8">
 
   <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -678,15 +678,14 @@
           </div>
 
           <!-- Responsive Data Table / Cards -->
-          <p class="table-scroll-hint">Scroll sideways to see all columns and row actions.</p>
           <div class="table-wrapper" role="region" aria-label="Admin records" tabindex="0">
-            <table id="dataTable">
-              <thead>
-                <tr id="tableHeader">
+            <table id="dataTable" role="table">
+              <thead role="rowgroup">
+                <tr id="tableHeader" role="row">
                   <!-- Dynamic Headers -->
                 </tr>
               </thead>
-              <tbody id="tableBody">
+              <tbody id="tableBody" role="rowgroup">
                 <tr>
                   <td colspan="9" class="empty-state">
                     <div class="spinner"></div>
@@ -5292,6 +5291,27 @@ For inquiries, please call our camp helpline at +91 74474 41116.`;
         btn.disabled = false; btn.innerHTML = '<span>🔗 Register Form</span>';
       }
     }
+
+    // Keep narrow-screen field labels in sync with the active listing.
+    const adminTableHeader = document.getElementById('tableHeader');
+    const adminTableBody = document.getElementById('tableBody');
+    const syncAdminTableLabels = () => {
+      const headers = Array.from(adminTableHeader.cells, header => {
+        header.scope = 'col';
+        return header.textContent.trim();
+      });
+      for (const row of adminTableBody.rows) {
+        row.setAttribute('role', 'row');
+        for (const cell of row.cells) {
+          cell.setAttribute('role', 'cell');
+          if (cell.colSpan === 1) cell.dataset.columnLabel = headers[cell.cellIndex] || '';
+        }
+      }
+    };
+    const adminTableObserver = new MutationObserver(syncAdminTableLabels);
+    adminTableObserver.observe(adminTableHeader, { childList: true });
+    adminTableObserver.observe(adminTableBody, { childList: true });
+    syncAdminTableLabels();
   </script>
 </body>
 </html>

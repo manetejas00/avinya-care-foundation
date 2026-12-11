@@ -1915,22 +1915,33 @@ textarea.form-control {
   }
 }
 
-.table-scroll-hint {
-  display: none;
-}
-
 .table-wrapper:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
 
 @media (max-width: 1024px) {
-  .table-scroll-hint {
-    display: block;
-    margin: 0;
-    padding: 0.625rem 1rem;
-    color: var(--text-muted);
-    font-size: 0.8125rem;
+  .top-header {
+    height: auto;
+    min-height: var(--header-height);
+    padding-block: 0.65rem;
+    gap: 0.5rem;
+  }
+
+  .header-left, .page-title-group {
+    min-width: 0;
+  }
+
+  .header-left { flex: 1; }
+  .header-right { flex: none; gap: 0.4rem; }
+  .header-toggle-btn { flex: none; }
+  .top-header .admin-status-pill, .top-header .breadcrumbs { display: none; }
+
+  .top-header .page-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: clamp(0.9rem, 2.2vw, 1.125rem);
+    line-height: 1.25;
   }
 
   .table-toolbar > *,
@@ -1939,7 +1950,77 @@ textarea.form-control {
     max-width: 100%;
   }
 
-  .table-wrapper :is(button, select, input) {
+  .table-wrapper #dataTable {
+    display: block;
+    min-width: 0;
+  }
+
+  #dataTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #dataTable tbody {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  #dataTable tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-md);
+  }
+
+  #dataTable tbody td {
+    display: block;
+    min-width: 0;
+    max-width: none;
+    width: auto !important;
+    padding: 0.625rem 0.75rem;
+    border: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  #dataTable tbody td[data-column-label]:not([data-column-label=""])::before {
+    content: attr(data-column-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--admin-text-muted);
+    font-weight: 700;
+    font-size: 0.6875rem;
+  }
+
+  #dataTable tbody td[colspan],
+  #dataTable tbody td[data-column-label="Actions"] {
+    grid-column: 1 / -1;
+  }
+
+  #dataTable.form-records-table td:last-child {
+    position: static;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  #dataTable.form-records-table td:last-child > div {
+    width: auto;
+  }
+
+  #dataTable td[data-column-label="Actions"] > div {
+    flex-wrap: wrap;
+  }
+
+  #dataTable :is(button, select, input) {
+    max-width: 100%;
     min-height: 44px;
   }
+}
+
+@media (max-width: 480px) {
+  #dataTable tbody tr { grid-template-columns: minmax(0, 1fr); }
 }
