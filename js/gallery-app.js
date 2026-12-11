@@ -69,6 +69,10 @@
     }
   }
 
+  function isVideoItem(item) {
+    return Boolean(item.video || item.media_type === 'video');
+  }
+
   function renderCategoryFilters() {
     const container = document.getElementById('galleryCategoryBar');
     if (!container) return;
@@ -78,16 +82,19 @@
       if (g.category && g.category.trim()) categoriesSet.add(g.category.trim());
     });
 
-    const hasVideos = galleryItems.some(g => g.video || g.media_type === 'video');
+    const hasPhotos = galleryItems.some(item => !isVideoItem(item));
+    const hasVideos = galleryItems.some(isVideoItem);
     const categories = ['All'];
+    if (hasPhotos) categories.push('Photos');
     if (hasVideos) categories.push('Videos');
-    categories.push(...Array.from(categoriesSet));
+    categories.push(...Array.from(categoriesSet).filter(category => !['all', 'photos', 'videos'].includes(category.toLowerCase())));
 
     container.innerHTML = categories.map(cat => {
       const catKey = cat.toLowerCase();
       const isActive = currentCategory === catKey;
       let icon = 'fa-layer-group';
-      if (catKey === 'videos') icon = 'fa-film';
+      if (catKey === 'photos') icon = 'fa-images';
+      else if (catKey === 'videos') icon = 'fa-film';
       else if (catKey.includes('health') || catKey.includes('medical') || catKey.includes('cancer')) icon = 'fa-stethoscope';
       else if (catKey.includes('tree') || catKey.includes('plant') || catKey.includes('environ')) icon = 'fa-seedling';
       else if (catKey.includes('food') || catKey.includes('hunger') || catKey.includes('ration') || catKey.includes('nutrit')) icon = 'fa-bowl-food';
@@ -166,7 +173,8 @@
     // Filter dataset
     currentFilteredItems = galleryItems.filter(item => {
       if (currentCategory === 'all') return true;
-      if (currentCategory === 'videos') return Boolean(item.video || item.media_type === 'video');
+      if (currentCategory === 'photos') return !isVideoItem(item);
+      if (currentCategory === 'videos') return isVideoItem(item);
       return (item.category || '').toLowerCase() === currentCategory;
     });
 
@@ -234,7 +242,7 @@
       const alt = escapeHtml(item.alt_text || title);
       const date = escapeHtml(item.event_date ? new Date(item.event_date).getFullYear() : '');
 
-      const isVideo = Boolean(item.video || item.media_type === 'video');
+      const isVideo = isVideoItem(item);
       return `
         <div class="collage-card collage-item-${idx + 1} gallery-item ${isVideo ? 'is-video-item' : ''}" data-gallery-id="${id}" data-media-type="${isVideo ? 'video' : 'image'}" role="button" tabindex="0" aria-label="${alt}">
           <img src="${img}" alt="${alt}" class="collage-card-img" loading="lazy">
@@ -282,7 +290,7 @@
       const date = escapeHtml(item.event_date ? new Date(item.event_date).getFullYear() : '');
       const spanClass = spanClasses[idx % spanClasses.length];
 
-      const isVideo = Boolean(item.video || item.media_type === 'video');
+      const isVideo = isVideoItem(item);
       return `
         <div class="bento-card ${spanClass} gallery-item ${isVideo ? 'is-video-item' : ''}" data-gallery-id="${id}" data-media-type="${isVideo ? 'video' : 'image'}" role="button" tabindex="0" aria-label="${alt}">
           <div class="bento-card-media">
@@ -343,7 +351,7 @@
       container.setAttribute('data-gallery-id', id);
       container.onclick = () => openLightboxById(id);
     }
-    const isVideo = Boolean(item.video || item.media_type === 'video');
+    const isVideo = isVideoItem(item);
     if (btnEl) {
       btnEl.innerHTML = isVideo
         ? '<i class="fa-solid fa-circle-play"></i> Watch Full Video & Story'
@@ -381,7 +389,7 @@
       const date = escapeHtml(item.event_date ? new Date(item.event_date).getFullYear() : '');
       const spanClass = spanClasses[idx % spanClasses.length];
 
-      const isVideo = Boolean(item.video || item.media_type === 'video');
+      const isVideo = isVideoItem(item);
       return `
         <div class="masonry-card ${spanClass} gallery-item ${isVideo ? 'is-video-item' : ''}" data-gallery-id="${id}" data-media-type="${isVideo ? 'video' : 'image'}" role="button" tabindex="0" aria-label="${alt}">
           <img src="${img}" alt="${alt}" class="masonry-card-img" loading="lazy">
@@ -836,7 +844,7 @@
     if (counterEl) counterEl.innerText = `${currentNum} / ${totalNum}`;
 
     const vidEl = document.getElementById('lightboxVideo');
-    const isVideo = Boolean(item.video || item.media_type === 'video');
+    const isVideo = isVideoItem(item);
 
     if (isVideo) {
       if (imgEl) {
