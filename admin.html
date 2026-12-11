@@ -15,7 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Admin Design System CSS -->
-  <link rel="stylesheet" href="css/admin.css?v=4.2.8">
+  <link rel="stylesheet" href="/assets/vendor/gridjs/mermaid.min.css">
+  <link rel="stylesheet" href="css/admin.css?v=4.2.11">
 
   <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -679,6 +680,7 @@
 
           <!-- Responsive Data Table / Cards -->
           <div class="table-wrapper" role="region" aria-label="Admin records" tabindex="0">
+            <div id="adminRecordGrid" hidden></div>
             <table id="dataTable" role="table">
               <thead role="rowgroup">
                 <tr id="tableHeader" role="row">
@@ -1694,6 +1696,7 @@
   <!-- ==========================================================================
        4. JAVASCRIPT LOGIC & HANDLERS
        ========================================================================== -->
+  <script src="/assets/vendor/gridjs/gridjs.umd.js"></script>
   <script>
     // --- GLOBAL APPLICATION STATE ---
     let rawData = {
@@ -3151,7 +3154,15 @@
       filterTable();
     }
 
+    let adminRecordGrid;
+
     function renderTableContent(items) {
+      adminRecordGrid?.destroy();
+      adminRecordGrid = null;
+      const grid = document.getElementById('adminRecordGrid');
+      const table = document.getElementById('dataTable');
+      grid.hidden = true;
+      table.hidden = false;
       const tableHeader = document.getElementById('tableHeader');
       document.getElementById('dataTable').classList.toggle('form-records-table', currentTab.startsWith('forms') || currentTab === 'preregistrations');
 
@@ -3189,6 +3200,25 @@
         tableHeader.innerHTML = `<th>Thumbnail</th><th>Campaign Title & Category</th><th>Location & Hospital</th><th>Goal & Raised</th><th>Timeline</th><th>Spotlight</th><th>Status</th><th>Sort</th><th>Actions</th>`;
         renderCrowdfundingCatalog(items);
       }
+      const headers = Array.from(tableHeader.cells, cell => cell.textContent.trim());
+      const rows = Array.from(table.tBodies[0].rows);
+      if (!window.gridjs?.Grid || !headers.length || !rows.length ||
+          rows.some(row => row.cells.length !== headers.length || row.cells[0].colSpan > 1)) return;
+
+      const columns = headers.map(name => ({
+        name,
+        width: name === 'Actions' ? '180px' : /title|name|participant/i.test(name) ? '220px' : '130px'
+      }));
+      grid.style.minWidth = `${columns.reduce((width, column) => width + parseInt(column.width, 10), 0)}px`;
+      grid.hidden = false;
+      adminRecordGrid = new window.gridjs.Grid({
+        columns,
+        data: rows.map(row => Array.from(row.cells, cell => window.gridjs.html(cell.innerHTML))),
+        autoWidth: false
+      });
+      adminRecordGrid.render(grid);
+      table.hidden = true;
+
     }
 
     // --- TAB RENDERING METHODS ---

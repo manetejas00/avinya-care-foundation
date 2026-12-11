@@ -2024,3 +2024,22 @@ textarea.form-control {
 @media (max-width: 480px) {
   #dataTable tbody tr { grid-template-columns: minmax(0, 1fr); }
 }
+
+#adminRecordGrid[hidden], #dataTable[hidden] { display: none !important; }
+
+#adminRecordGrid .gridjs-container { padding: 0; color: var(--admin-text); }
+#adminRecordGrid .gridjs-wrapper { border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+#adminRecordGrid .gridjs-table { table-layout: fixed; width: 100%; }
+#adminRecordGrid .gridjs-th,
+#adminRecordGrid .gridjs-td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--admin-border);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#adminRecordGrid .gridjs-th { background: var(--admin-bg); color: var(--admin-text-muted); }
+#adminRecordGrid .gridjs-td { background: var(--admin-card); color: var(--admin-text); }
+#adminRecordGrid .gridjs-tr:hover .gridjs-td { background: var(--admin-card-hover); }
+#adminRecordGrid .gridjs-td:last-child div { flex-wrap: wrap; }
