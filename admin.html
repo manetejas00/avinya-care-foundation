@@ -16,14 +16,14 @@
 
   <!-- Admin Design System CSS -->
   <link rel="stylesheet" href="/assets/vendor/gridjs/mermaid.min.css">
-  <link rel="stylesheet" href="css/admin.css?v=4.2.11">
+  <link rel="stylesheet" href="css/admin.css?v=4.2.12">
 
   <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="/assets/vendor/gsap-3.12.5/gsap.min.js"></script>
   <script src="/assets/vendor/html2pdf-0.10.1/html2pdf.bundle.min.js"></script>
   <script src="js/services/pdf-service.js?v=4.4.3-audit"></script>
-<link rel="stylesheet" href="/css/camp-admin.css?v=1"><link rel="stylesheet" href="/css/modal-controls.css?v=2"></head>
+<link rel="stylesheet" href="/css/camp-admin.css?v=1"><link rel="stylesheet" href="/css/modal-controls.css?v=2"><script src="/js/admin-password-visibility.js" defer></script></head>
 <body>
 
   <!-- ==========================================================================
@@ -55,7 +55,7 @@
           </div>
           <div style="position: relative;">
             <input type="password" id="loginPassword" class="form-control" autocomplete="current-password" placeholder="Your private password" required style="padding-right: 40px;">
-            <button type="button" onclick="togglePasswordVisibility('loginPassword', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-subtle); cursor: pointer; font-size: 16px; padding: 4px;" title="Show/Hide Password">👁️</button>
+            <button type="button" class="password-visibility-toggle" aria-controls="loginPassword" aria-label="Show password" title="Show password">👁️</button>
           </div>
         </div>
 
@@ -116,7 +116,7 @@
           <label>Current Password *</label>
           <div style="position: relative;">
             <input type="password" id="forceCurrentPassword" class="form-control" autocomplete="current-password" required style="padding-right: 40px;">
-            <button type="button" onclick="togglePasswordVisibility('forceCurrentPassword', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-subtle); cursor: pointer; font-size: 16px; padding: 4px;" title="Show/Hide Password">👁️</button>
+            <button type="button" class="password-visibility-toggle" aria-controls="forceCurrentPassword" aria-label="Show password" title="Show password">👁️</button>
           </div>
         </div>
 
@@ -124,7 +124,7 @@
           <label>New Strong Password *</label>
           <div style="position: relative;">
             <input type="password" id="forceNewPassword" class="form-control" placeholder="e.g. Doctor@2026" required style="padding-right: 40px;">
-            <button type="button" onclick="togglePasswordVisibility('forceNewPassword', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-subtle); cursor: pointer; font-size: 16px; padding: 4px;" title="Show/Hide Password">👁️</button>
+            <button type="button" class="password-visibility-toggle" aria-controls="forceNewPassword" aria-label="Show password" title="Show password">👁️</button>
           </div>
         </div>
 
@@ -132,7 +132,7 @@
           <label>Confirm New Password *</label>
           <div style="position: relative;">
             <input type="password" id="forceConfirmPassword" class="form-control" placeholder="Confirm your new password" required style="padding-right: 40px;">
-            <button type="button" onclick="togglePasswordVisibility('forceConfirmPassword', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-subtle); cursor: pointer; font-size: 16px; padding: 4px;" title="Show/Hide Password">👁️</button>
+            <button type="button" class="password-visibility-toggle" aria-controls="forceConfirmPassword" aria-label="Show password" title="Show password">👁️</button>
           </div>
         </div>
 
@@ -164,7 +164,7 @@
           <label>New Password *</label>
           <div style="position: relative;">
             <input type="password" id="resetNewPassword" class="form-control" placeholder="••••••••" required style="padding-right: 40px;">
-            <button type="button" onclick="togglePasswordVisibility('resetNewPassword', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-subtle); cursor: pointer; font-size: 16px; padding: 4px;" title="Show/Hide Password">👁️</button>
+            <button type="button" class="password-visibility-toggle" aria-controls="resetNewPassword" aria-label="Show password" title="Show password">👁️</button>
           </div>
         </div>
 
@@ -172,7 +172,7 @@
           <label>Confirm New Password *</label>
           <div style="position: relative;">
             <input type="password" id="resetConfirmPassword" class="form-control" placeholder="••••••••" required style="padding-right: 40px;">
-            <button type="button" onclick="togglePasswordVisibility('resetConfirmPassword', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-subtle); cursor: pointer; font-size: 16px; padding: 4px;" title="Show/Hide Password">👁️</button>
+            <button type="button" class="password-visibility-toggle" aria-controls="resetConfirmPassword" aria-label="Show password" title="Show password">👁️</button>
           </div>
         </div>
 
@@ -1953,15 +1953,6 @@
         toast.style.transition = 'all 0.3s ease';
         setTimeout(() => toast.remove(), 300);
       }, duration);
-    }
-
-    function togglePasswordVisibility(inputId, btnEl) {
-      const input = document.getElementById(inputId);
-      if (input) {
-        const isPassword = input.type === 'password';
-        input.type = isPassword ? 'text' : 'password';
-        btnEl.textContent = isPassword ? '🙈' : '👁️';
-      }
     }
 
     // --- ROLE & AUTHENTICATION ---

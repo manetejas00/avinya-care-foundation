@@ -2043,3 +2043,27 @@ textarea.form-control {
 #adminRecordGrid .gridjs-td { background: var(--admin-card); color: var(--admin-text); }
 #adminRecordGrid .gridjs-tr:hover .gridjs-td { background: var(--admin-card-hover); }
 #adminRecordGrid .gridjs-td:last-child div { flex-wrap: wrap; }
+
+.password-visibility-toggle {
+  position: absolute;
+  inset-inline-end: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--admin-text-muted);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.password-visibility-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -3px;
+}
