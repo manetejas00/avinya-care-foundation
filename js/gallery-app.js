@@ -92,6 +92,7 @@
     container.innerHTML = categories.map(cat => {
       const catKey = cat.toLowerCase();
       const isActive = currentCategory === catKey;
+      const label = catKey === 'medical camps' ? 'Medical & Cancer Camps' : cat;
       let icon = 'fa-layer-group';
       if (catKey === 'photos') icon = 'fa-images';
       else if (catKey === 'videos') icon = 'fa-film';
@@ -112,7 +113,7 @@
 
       return `
         <button class="gallery-category-pill ${isActive ? 'active' : ''}" data-category="${catKey}" role="tab" aria-selected="${isActive}">
-          <i class="fa-solid ${icon}"></i> <span>${escapeHtml(cat)}</span>
+          <i class="fa-solid ${icon}"></i> <span>${escapeHtml(label)}</span>
         </button>
       `;
     }).join('');
