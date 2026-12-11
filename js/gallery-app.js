@@ -82,21 +82,14 @@
       if (g.category && g.category.trim()) categoriesSet.add(g.category.trim());
     });
 
-    const hasPhotos = galleryItems.some(item => !isVideoItem(item));
-    const hasVideos = galleryItems.some(isVideoItem);
-    const categories = ['All'];
-    if (hasPhotos) categories.push('Photos');
-    if (hasVideos) categories.push('Videos');
-    categories.push(...Array.from(categoriesSet).filter(category => !['all', 'photos', 'videos'].includes(category.toLowerCase())));
+    const categories = ['All', ...Array.from(categoriesSet).filter(category => category.toLowerCase() !== 'all')];
 
     container.innerHTML = categories.map(cat => {
       const catKey = cat.toLowerCase();
       const isActive = currentCategory === catKey;
       const label = catKey === 'medical camps' ? 'Medical & Cancer Camps' : cat;
       let icon = 'fa-layer-group';
-      if (catKey === 'photos') icon = 'fa-images';
-      else if (catKey === 'videos') icon = 'fa-film';
-      else if (catKey.includes('health') || catKey.includes('medical') || catKey.includes('cancer')) icon = 'fa-stethoscope';
+      if (catKey.includes('health') || catKey.includes('medical') || catKey.includes('cancer')) icon = 'fa-stethoscope';
       else if (catKey.includes('tree') || catKey.includes('plant') || catKey.includes('environ')) icon = 'fa-seedling';
       else if (catKey.includes('food') || catKey.includes('hunger') || catKey.includes('ration') || catKey.includes('nutrit')) icon = 'fa-bowl-food';
       else if (catKey.includes('dog') || catKey.includes('animal') || catKey.includes('pet')) icon = 'fa-dog';
@@ -174,8 +167,6 @@
     // Filter dataset
     currentFilteredItems = galleryItems.filter(item => {
       if (currentCategory === 'all') return true;
-      if (currentCategory === 'photos') return !isVideoItem(item);
-      if (currentCategory === 'videos') return isVideoItem(item);
       return (item.category || '').toLowerCase() === currentCategory;
     });
 
