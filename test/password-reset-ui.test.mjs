@@ -54,6 +54,8 @@ test('connection failures explain that the reset service could not be reached', 
 
 test('password save persists a verifiable hash and atomically revokes the link and sessions', async () => {
   const { execFileSync } = await import('node:child_process');
-  const result = execFileSync('php', [new URL('./password-reset-store.test.php', import.meta.url).pathname], {encoding:'utf8'});
+  const { fileURLToPath } = await import('node:url');
+  // fileURLToPath keeps the path valid on Windows (/C:/… is not a PHP-readable path).
+  const result = execFileSync('php', [fileURLToPath(new URL('./password-reset-store.test.php', import.meta.url))], {encoding:'utf8'});
   assert.match(result, /rollback passed/);
 });
