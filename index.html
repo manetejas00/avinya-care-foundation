@@ -9,6 +9,8 @@
   <meta name="description"
     content="AvinyaCareFoundation is a humanitarian organization dedicated to health awareness, early screening drives, compassionate patient support, and caregiver navigation across Mumbai-Virar. No one should face a health crisis alone.">
   <meta name="keywords" content="NGO in Mumbai, cancer care NGO, medical crowdfunding India, free cancer screening, AvinyaCareFoundation, healthcare NGO, patient support, volunteer doctors, health awareness, Mumbai-Virar NGO">
+  <!-- Performance Optimization -->
+  <meta http-equiv=" Clearing" content="width">
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://avinyacarefoundation.org/">
@@ -88,14 +90,17 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/styles.css?v=4.3.7">
-  <link rel="stylesheet" href="css/preloader.css?v=4.2.5">
+  
+  <!-- Three.js for WebGL Hero -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js" integrity="sha512-0qGwGNhE0sUXgZkx2c9aRfIEs7U/EHyFG5G5qBdqKjR7vfB3TdFh1M63jMi8z8w05rlCc5T8QrUPlM1R3aUoYdw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  
+  <link rel="stylesheet" href="css/styles.css?v=4.5.0">
 <link rel="stylesheet" href="/css/accessibility.css?v=4.2.4">
 <script defer src="/js/components/accessibility.js?v=4.2.4"></script>
 <link rel="stylesheet" href="/css/camp-announcement.css?v=1">
 <link rel="stylesheet" href="/css/donation-guide.css?v=1"><script defer src="/js/donation-guide.js?v=4.4.7-one-time"></script><link rel="stylesheet" href="/css/modal-controls.css?v=2"></head>
 
-<body>
+<body class="homepage" style="background-color: var(--bg-primary); color: var(--text-primary);">
 
   <!-- ==========================================
        AvinyaCareFoundation — HEALTHCARE PRELOADER
@@ -129,26 +134,23 @@
 
   <!-- REUSABLE_NAVBAR -->
 
-  <main> <!-- 2. CENTERPIECE CANVAS HERO — DEEP BLACK (#0A0A0A) & 7-STAGE SCROLL STORY -->
+  <main> <!-- 2. CENTERPIECE WEBGL-HYBRID HERO — DEEP BLACK (#0A0A0A) & 7-STAGE SCROLL STORY -->
   <section id="hero" class="hero-scroll-container">
     <div class="hero-sticky-viewport">
-      <!-- High-Performance Scroll-Driven Video Hero -->
-      <video
-        id="hero-video"
-        class="hero-video"
-        poster="assets/hero-poster.jpg"
-        muted
-        playsinline
-        webkit-playsinline
-        preload="auto"
-        tabindex="-1"
-        aria-hidden="true"
-      >
-        <source src="assets/hero-video.mp4" type="video/mp4" media="(min-width: 769px)">
-        <source src="assets/hero-video-mobile.mp4" type="video/mp4">
-      </video>
-      <canvas id="hero-canvas"></canvas>
+      <!-- High-Performance WebGL Particle Network -->
+      <div class="hero-webgl-container">
+        <canvas id="hero-webgl"></canvas>
+      </div>
+      <script defer src="js/hero-webgl.js"></script>
+      <script defer src="js/scroll-storytelling.js"></script>
+      <script defer src="js/micro-interactions.js"></script>
+
       <div class="hero-cinematic-overlay"></div>
+
+      <!-- Story Progress Indicator -->
+      <div class="story-progress-indicator">
+        <div class="story-progress-fill" style="width: 0%;"></div>
+      </div>
 
       <div class="hero-overlay">
         <!-- Frame 1: 0 - 15% Scroll (One Person) -->
