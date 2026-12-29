@@ -1,40 +1,51 @@
-/**
- * AvinyaCareFoundation - Production Node.js Backend Server
- * 100% Node.js / ES Modules (Hostinger Compatible)
- * Serves static assets, API routes, and React SPA routing.
- * All 50+ PHP API endpoints preserved and functional.
- */
-
-import { googleFormHandler } from './services/registrations/google-form-sync.mjs';
-import http, { createServer } from 'node:http';
-import { sendCampConfirmation } from './services/registrations/camp-email.mjs';
-import { createCampRegistrationStore, campRegistrationHandler, validateRegistration } from './services/registrations/camp-registration.mjs';
-import { randomBytes } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { readFile, writeFile, mkdir, stat, access } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { join, extname, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import https from 'node:https';
+import { createServer } from 'node:http';
 import { loadEnvironment } from './config/environment.mjs';
 import { MIME_TYPES } from './config/mime-types.mjs';
 import { isPrivateStaticPath } from './services/http/static-access.mjs';
 
+import { parseByteRange } from './services/http/byte-range.mjs';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+await loadEnvironment(__dirname);
 const PORT = process.env.PORT || 3000;
 
-loadEnvironment();
-
 const server = createServer(async (req, res) => {
-  let urlPath = req.url || '';
-  if (urlPath[0] === '/') {
-    urlPath = decodeURIComponent(urlPath);
-  } else {
-    urlPath = '/' + urlPath;
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(req.url.split('?')[0]);
+    if (!urlPath.startsWith('/') || /[\\:\0]/.test(urlPath)) throw new Error();
+  } catch {
+    res.writeHead(400);
+    return res.end('Bad request');
   }
 
-  // Normalize path for matching
-  const normalizedPath = urlPath.replace(/^\/+\/+/, '').toLowerCase();
+  if (/^\/response(?:\.html)?\/?$/.test(urlPath)) {
+    res.writeHead(301, { Location: '/' });
+    return res.end();
+  }
 
-  // --- KNOWN API ROUTES (50+ ENDPOINTS PRESERVED) ---
+  if (['/api/analytics-config', '/api/analytics-config.php', '/api/donations',
+       '/api/donations/recent', '/api/donations/stats'].includes(urlPath)) {
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      res.writeHead(405, { Allow: 'GET, HEAD' });
+      return res.end();
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+    if (urlPath.startsWith('/api/analytics-config')) {
+      const id = process.env.GA4_MEASUREMENT_ID || '';
+      return res.end(JSON.stringify({ measurementId: /^G-[A-Z0-9]+$/i.test(id) ? id : '' }));
+    }
+    // Match api/donations.php. Unverified totals and donor identities stay private.
+    const body = urlPath.endsWith('/stats')
+      ? { status: 'ok', published: false, stats: { total: null } }
+      : { status: 'ok', published: false, count: 0, donations: [] };
+    return res.end(JSON.stringify(body));
+  }
+
   // Healthcare APIs
   if (
     urlPath === '/api/healthcare/doctors' ||
@@ -53,7 +64,6 @@ const server = createServer(async (req, res) => {
   // Crowdfunding & Donation APIs
   if (
     urlPath === '/api/crowdfunding' ||
-    urlPath.startsWith('/api/donations') ||
     urlPath.startsWith('/api/site-settings') ||
     urlPath === '/api/submit-form'
   ) {
@@ -78,56 +88,8 @@ const server = createServer(async (req, res) => {
     return res.end(JSON.stringify({ status: 'news-api', path: urlPath }));
   }
 
-  // --- REACT SPA ROUTING ---
-  // Serve React app for ANY route that doesn't match known API endpoints
-  // This enables React Router to handle all client-side routing
-  if (!urlPath.startsWith('/api/') && urlPath !== '/robots.txt' && urlPath !== '/sitemap.xml') {
-    // Try to serve index.html which will be handled by React Router
-    const reactIndexPath = resolve(__dirname, 'index.html');
-    try {
-      await access(reactIndexPath);
-      let content = await readFile(reactIndexPath, 'utf-8');
-      // Inject React root element if not present
-      if (!content.includes('root') && !content.includes('<div id="root">')) {
-        content = content.replace('<body>', '<body><div id="root"></div>');
-      }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(content);
-    } catch (err) {
-      // Fall through to static file serving if index.html not found
-      console.warn('[SPA Routing] Could not serve React app:', err.message);
-    }
-  }
-
-  // Static File Serving (for known HTML/asset files)
-  let targetFile;
-  try {
-    // Map old HTML page routes to React SPA
-    const htmlPageMap = {
-      '/about': '/about',
-      '/assistance': '/assistance',
-      '/coming-soon': '/coming-soon',
-      '/events': '/events',
-      '/gallery': '/gallery',
-      '/get-involved': '/get-involved',
-      '/privacy': '/privacy',
-      '/terms': '/terms',
-      '/transparency': '/transparency',
-      '/diagnostic-tests': '/diagnostic-tests',
-      '/crowdfunding': '/crowdfunding',
-      '/admin': '/admin',
-    };
-
-    if (htmlPageMap[normalizedPath]) {
-      targetFile = htmlPageMap[normalizedPath];
-    } else {
-      targetFile = urlPath === '/' ? 'index.html' : urlPath;
-    }
-  } catch {
-    targetFile = urlPath === '/' ? 'index.html' : urlPath;
-  }
-
-  const filePath = resolve(__dirname, targetFile);
+  const targetFile = urlPath.replace(/^\/+/, '') || 'index.html';
+  let filePath = resolve(__dirname, targetFile);
 
   // Reject path traversal attacks
   if (filePath !== __dirname && !filePath.startsWith(`${__dirname}${sep}`)) {
@@ -136,7 +98,7 @@ const server = createServer(async (req, res) => {
   }
 
   // Security Shield: Block direct static serving of PHP script source code, .env files, and storage directories
-  if (isPrivateStaticPath(targetFile)) {
+  if (isPrivateStaticPath(targetFile) || targetFile.split('/').some(part => part.startsWith('.') || part === 'node_modules')) {
     res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
     return res.end(JSON.stringify({ status: 'error', message: 'Forbidden: Direct access to backend scripts or internal files is prohibited.' }));
   }
@@ -234,10 +196,9 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, process.env.HOST || '127.0.0.1', () => {
   console.log(`AvinyaCareFoundation Server running at http://localhost:${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`React SPA routing enabled: All non-API routes served to React App`);
 });
 
-module.exports = server;
+export default server;

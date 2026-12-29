@@ -256,9 +256,7 @@ avinya-care-foundation/
 ├── assets/                   # Images, icons, logos
 ├── src/                      # React source (NEW)
 │   ├── pages/                # React page components
-│   ├── components/           # React UI components
-│   ├── utils/                # Utility modules (styles.js)
-│   └── services/             # API service modules
+│   └── utils/                # Utility modules (styles.js, animations.js)
 │
 ├── .opencode/                # OpenCode workflow
 │   ├── assignments.json      # Task assignments
@@ -266,8 +264,7 @@ avinya-care-foundation/
 │   ├── progress.md           # Progress tracking
 │   └── tasks.json            # Task list management
 │
-├── node_modules/             # npm dependencies
-└── scratch/                  # Temporary/scratch files
+└── node_modules/             # npm dependencies
 ```
 
 ---

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="js/analytics.js?v=4.4.0-audit" defer></script>
+  <script src="js/analytics.js?v=4.5.2" defer></script>
   <title>AvinyaCareFoundation | No One Should Face A Health Crisis Alone</title>
   <meta name="description"
     content="AvinyaCareFoundation is a humanitarian organization dedicated to health awareness, early screening drives, compassionate patient support, and caregiver navigation across Mumbai-Virar. No one should face a health crisis alone.">
@@ -92,9 +92,10 @@
     rel="stylesheet" media="print" onload="this.media='all'">
   
   <!-- Three.js for WebGL Hero -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js" integrity="sha512-0qGwGNhE0sUXgZkx2c9aRfIEs7U/EHyFG5G5qBdqKjR7vfB3TdFh1M63jMi8z8w05rlCc5T8QrUPlM1R3aUoYdw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="/assets/vendor/three-0.160.0.min.js" integrity="sha512-vnmn/Qqn6aG0POAc9mIGzjq0IybrvxJXYDafNvp9JSnDGxeF3pbkSqLvf+YGd5ku63pT7sa/jxHn7/d0mU8+tA=="></script>
   
-  <link rel="stylesheet" href="css/styles.css?v=4.5.0">
+  <link rel="stylesheet" href="css/styles.css?v=4.5.4">
+  <link rel="stylesheet" href="/css/preloader.css?v=4.2.5">
 <link rel="stylesheet" href="/css/accessibility.css?v=4.2.4">
 <script defer src="/js/components/accessibility.js?v=4.2.4"></script>
 <link rel="stylesheet" href="/css/camp-announcement.css?v=1">
@@ -138,18 +139,18 @@
   <section id="hero" class="hero-scroll-container">
     <div class="hero-sticky-viewport">
       <!-- High-Performance WebGL Particle Network -->
-      <div class="hero-webgl-container">
+      <div class="hero-webgl hero-webgl-container" aria-hidden="true">
         <canvas id="hero-webgl"></canvas>
       </div>
-      <script defer src="js/hero-webgl.js"></script>
-      <script defer src="js/scroll-storytelling.js"></script>
-      <script defer src="js/micro-interactions.js"></script>
+      <script defer src="js/hero-webgl.js?v=4.5.1"></script>
+      <script defer src="js/scroll-storytelling.js?v=4.5.1"></script>
+      <script defer src="js/micro-interactions.js?v=4.5.1"></script>
 
       <div class="hero-cinematic-overlay"></div>
 
       <!-- Story Progress Indicator -->
       <div class="story-progress-indicator">
-        <div class="story-progress-fill" style="width: 0%;"></div>
+        <div class="story-progress-fill"></div>
       </div>
 
       <div class="hero-overlay">
@@ -626,7 +627,7 @@
     </div>
 
     <div class="action-grid"
-      style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem;">
       <!-- Stat Card 1: 90% -->
       <div class="action-card"
         style="background: #141716; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 2.5rem 2rem; display: flex; flex-direction: column; justify-content: space-between;">
@@ -692,7 +693,7 @@
       </p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; max-width: 1280px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem; max-width: 1280px; margin: 0 auto;">
       <!-- Feature 1: Health Connect Doctor Consultations -->
       <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 2.5rem 2rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);">
         <div>
@@ -992,7 +993,7 @@
       </p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto;">
       <!-- Contact Details & Verified Info -->
       <div style="display: flex; flex-direction: column; gap: 1.5rem;">
         <!-- Card 1: Emergency & Patient Helpline -->

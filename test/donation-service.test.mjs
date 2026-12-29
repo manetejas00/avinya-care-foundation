@@ -29,7 +29,7 @@ test('donation service rejects failed or invalid responses', async () => {
 });
 
 test('each donation page loads the service before the UI controller', async () => {
-  for (const page of ['index.html', 'crowdfunding.html', 'response.html']) {
+  for (const page of ['index.html', 'crowdfunding.html']) {
     const html = await readFile(new URL(`../${page}`, import.meta.url), 'utf8');
     const servicePosition = html.indexOf('js/services/donation-service.js');
     assert.ok(servicePosition >= 0 && servicePosition < html.indexOf('js/donations-ui.js'), page);

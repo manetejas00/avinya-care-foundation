@@ -4,7 +4,7 @@
  */
 (async function loadAnalytics() {
   try {
-    const response = await fetch('/api/analytics-config.php', { cache: 'force-cache' });
+    const response = await fetch('/api/analytics-config.php', { cache: 'no-cache' });
     if (!response.ok) return;
     const config = await response.json();
     const measurementId = String(config.measurementId || '').trim();

@@ -1,0 +1,2 @@
+# Preserve the exact bytes used by the homepage integrity check.
+/assets/vendor/three-0.160.0.min.js -text

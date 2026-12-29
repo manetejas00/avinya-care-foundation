@@ -7,6 +7,14 @@ if (!['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname)) {
   throw new Error('The read-only HTTP suite only permits a local server.');
 }
 
+test('retired response URLs redirect to the homepage', async () => {
+  for (const path of ['/response', '/response.html', '/response/']) {
+    const response = await fetch(new URL(path, base), { redirect: 'manual' });
+    assert.equal(response.status, 301, path);
+    assert.equal(response.headers.get('location'), '/', path);
+  }
+});
+
 test('public pages and gallery service are served', async () => {
   for (const path of ['/', '/gallery.html', '/doctors.html', '/js/services/gallery-service.js', '/js/services/donation-service.js', '/js/services/healthcare-api.js']) {
     const response = await fetch(new URL(path, base));
@@ -29,13 +37,26 @@ test('internal source and configuration are not served', async () => {
   }
 });
 
-test('public gallery and donation statistics endpoints have their expected response shape', async () => {
+test('public analytics configuration exposes only the optional measurement ID', async () => {
+  const response = await fetch(new URL('/api/analytics-config.php', base));
+  assert.equal(response.status, 200);
+  const config = await response.json();
+  assert.deepEqual(Object.keys(config), ['measurementId']);
+  assert.match(config.measurementId, /^(?:G-[A-Z0-9]+)?$/i);
+});
+
+test('public gallery endpoint has the expected response shape', async () => {
   const galleryResponse = await fetch(new URL('/api/gallery', base));
   assert.equal(galleryResponse.status, 200);
   const gallery = await galleryResponse.json();
   assert.equal(gallery.status, 'ok');
   assert.ok(Array.isArray(gallery.data));
+});
 
+test('donation refresh keeps unverified totals and donor details private', async () => {
+  const recent = await fetch(new URL('/api/donations/recent', base));
+  assert.equal(recent.status, 200);
+  assert.deepEqual(await recent.json(), { status: 'ok', published: false, count: 0, donations: [] });
   const statsResponse = await fetch(new URL('/api/donations/stats', base));
   assert.equal(statsResponse.status, 200);
   const stats = await statsResponse.json();

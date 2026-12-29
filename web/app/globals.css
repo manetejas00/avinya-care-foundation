@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope/latin.css";
+@import "@fontsource-variable/source-serif-4/latin.css";
+@theme {
+ --font-sans: 'Manrope Variable', Arial, sans-serif;
+ --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+ --color-ink: #112f40;
+ --color-pine: #005847;
+ --color-leaf: #08755d;
+ --color-sun: #ff9852;
+ --color-mist: #eef7f1;
+ --color-sea: #075a83;
+}
+@layer base {
+ body { @apply bg-white font-sans text-ink antialiased; }
+ button, summary {cursor:pointer}
+ :focus-visible {outline:3px solid #1661b1;outline-offset:4px;box-shadow:0 0 0 4px white}
+ h1,h2,h3 {text-wrap:balance}
+ :where(h1,h2,h3,p,a) {overflow-wrap:anywhere}
+ :target {scroll-margin-top:2rem}
+}
+@utility wrap-site { @apply mx-auto w-full max-w-[1376px] px-5 sm:px-9 lg:px-14; }
+@utility heading { @apply font-serif text-4xl font-semibold leading-[1.08] tracking-[-.035em] md:text-5xl; }
+@utility action { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 font-extrabold transition-colors; }
+@utility inline-link { @apply font-bold text-sea underline decoration-1 underline-offset-4 hover:text-pine; }
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}

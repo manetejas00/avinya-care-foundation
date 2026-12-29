@@ -11,6 +11,11 @@ live_admin_credentials.txt
 cache/
 *.log
 
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
 # System / OS
 .DS_Store
 scratch/
@@ -23,3 +28,8 @@ scratch/
 storage/registrations/
 
 /public/assets/gallery/original/
+
+/web/.next/
+/web/out/
+/web/*.tsbuildinfo
+/web/next-env.d.ts

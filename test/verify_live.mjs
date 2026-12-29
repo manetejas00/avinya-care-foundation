@@ -36,8 +36,8 @@ async function runQA() {
     'https://avinyacarefoundation.org/favicon.ico',
     'https://test.avinyacarefoundation.org/assets/logo-emblem.png',
     'https://avinyacarefoundation.org/assets/logo-emblem.png',
-    'https://test.avinyacarefoundation.org/hero-sequence/ezgif-frame-001.jpg',
-    'https://avinyacarefoundation.org/hero-sequence/ezgif-frame-001.jpg',
+    'https://test.avinyacarefoundation.org/assets/hero-poster.jpg',
+    'https://avinyacarefoundation.org/assets/hero-poster.jpg',
     'https://test.avinyacarefoundation.org/api/news',
     'https://avinyacarefoundation.org/api/news'
   ];
