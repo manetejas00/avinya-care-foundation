@@ -50,23 +50,23 @@ export const BRAND = {
 
 export const NAV_LINKS = [
   { label: 'About', href: '/about' },
-  { label: 'Services', href: '/#what-we-do' },
+  { label: 'Services', href: '/services' },
   { label: 'Crowdfunding', href: '/crowdfunding' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'News', href: '/#news' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'News', href: '/news' },
+  { label: 'Contact', href: '/contact' },
 ] as const;
 
 export const MOBILE_NAV_LINKS = [
   { label: 'About us', href: '/about' },
-  { label: 'Healthcare programs', href: '/#what-we-do' },
-  { label: 'Health Connect (doctor consultations)', href: '/#health-connect' },
+  { label: 'Healthcare programs', href: '/services' },
+  { label: 'Health Connect (doctor consultations)', href: '/services#health-connect' },
   { label: 'Mega Health & Screening Camp', href: BRAND.campFormUrl, external: true },
   { label: 'Project & contribution enquiries', href: '/crowdfunding' },
   { label: 'Photo gallery', href: '/gallery' },
   { label: 'Volunteer registration', href: BRAND.volunteerFormUrl, external: true },
-  { label: 'Patient stories', href: '/#stories' },
-  { label: 'Impact & transparency', href: '/#impact' },
-  { label: 'Health news & updates', href: '/#news' },
-  { label: 'Contact & help desk', href: '/#contact' },
+  { label: 'Patient stories', href: '/stories' },
+  { label: 'Impact & transparency', href: '/transparency' },
+  { label: 'Health news & updates', href: '/news' },
+  { label: 'Contact & help desk', href: '/contact' },
 ] as const;

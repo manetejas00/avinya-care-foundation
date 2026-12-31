@@ -88,7 +88,7 @@ export function Navbar() {
             <BrandMark />
 
             <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
-              {NAV_LINKS.filter((link) => link.href !== '/#contact').map((link) => (
+              {NAV_LINKS.filter((link) => link.href !== '/contact').map((link) => (
                 <Link key={link.href} href={link.href} className={navLinkClass}>
                   {link.label}
                 </Link>
@@ -125,7 +125,7 @@ export function Navbar() {
                   })}
                 </div>
               </div>
-              <Link href="/#contact" className={navLinkClass}>
+              <Link href="/contact" className={navLinkClass}>
                 Contact
               </Link>
             </nav>

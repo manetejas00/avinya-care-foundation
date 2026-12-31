@@ -9,6 +9,9 @@ import { SocialIcon, SOCIAL_ICON_NAMES } from '@/components/site/SocialIcon';
 
 const EXPLORE_LINKS = [
   { label: 'About us', href: '/about' },
+  { label: 'Our services', href: '/services' },
+  { label: 'Health news & updates', href: '/news' },
+  { label: 'Patient support', href: '/stories' },
   { label: 'Our team', href: '/about#our-team' },
   { label: 'Mega Health Camp registration', href: BRAND.campFormUrl, external: true },
   { label: 'Screening panel', href: '/test/test-comprehensive-cancer-biomarker' },
@@ -18,6 +21,7 @@ const EXPLORE_LINKS = [
 
 const INVOLVED_LINKS = [
   { label: 'Donate', href: '/donate' },
+  { label: 'Contact', href: '/contact' },
   { label: 'Request support', href: '/assistance' },
   { label: 'Volunteer with us', href: BRAND.volunteerFormUrl, external: true },
   { label: 'CSR & partnerships', href: '/get-involved#partnerships' },
