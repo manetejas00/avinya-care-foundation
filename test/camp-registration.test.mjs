@@ -4,6 +4,10 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
+import { spawnSync } from 'node:child_process';
+
+const hasSqlite3 = spawnSync('sqlite3', ['--version'], { stdio: 'ignore' }).status === 0;
+const sqliteSkip = hasSqlite3 ? false : 'sqlite3 CLI is unavailable in this environment';
 import { createCampRegistrationStore, validateRegistration, campRegistrationHandler, REGISTRATION_CLOSES_AT } from '../services/registrations/camp-registration.mjs';
 
 const valid = { name: "Test O'Brien", age: '37', gender: 'Prefer not to say', phone: '+91 9000000001', location: 'Virar West', consent: true };
@@ -18,7 +22,7 @@ test('original required fields and optional medical questions', () => {
   assert.ok(validateRegistration({ ...valid, age: '3.5' }).errors.age);
   assert.ok(validateRegistration({ ...valid, healthConcerns: 'x'.repeat(2001) }).errors.healthConcerns);
 });
-test('SQLite persistence, SQL escaping, concurrent duplicates and family registrations', async () => {
+test('SQLite persistence, SQL escaping, concurrent duplicates and family registrations', { skip: sqliteSkip }, async () => {
   const directory = await mkdtemp(join(tmpdir(), 'avinya-camp-'));
   try {
     const path = join(directory, 'private', 'camp.sqlite');
@@ -100,7 +104,7 @@ test('registration closes at exactly 4 PM IST on camp day', async () => {
   assert.equal(saves, 1);
 });
 
-test('admin edits persist, enforce uniqueness, and deletion removes only the selected record', async () => {
+test('admin edits persist, enforce uniqueness, and deletion removes only the selected record', { skip: sqliteSkip }, async () => {
   const directory = await mkdtemp(join(tmpdir(), 'avinya-camp-admin-'));
   try {
     const store = createCampRegistrationStore(join(directory, 'camp.sqlite'));

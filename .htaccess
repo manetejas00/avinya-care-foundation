@@ -1,5 +1,7 @@
 # Hostinger LiteSpeed / Apache Configuration for AvinyaCareFoundation
+# Frontend: Next.js static export (out/ → public_html). API: PHP endpoints under /api (unchanged).
 DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
 
 # Disable Directory Browsing (Prevents file listing data leaks)
 Options -Indexes
@@ -39,12 +41,9 @@ Options -Indexes
   RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Retired pages
   RewriteRule ^response(?:\.html)?/?$ / [R=301,L]
-
-  # Retired camp pages now use the Google registration form.
   RewriteRule ^(?:health-camp|preregistration)(?:\.html)?/?$ https://docs.google.com/forms/d/e/1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/viewform [R=302,L,NE,QSD,NC]
-
-  # Retired page opens the shared donation guide modal on home.
   RewriteRule ^donation-guide(?:\.html)?/?$ /#donation-guide [R=302,L,NE]
 
   # Redirect .html to clean URLs (only for direct requests, except components)
@@ -52,37 +51,38 @@ Options -Indexes
   RewriteCond %{REQUEST_URI} !^/components/ [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
+  # Retired diagnostic routes (catalogue, doctors and test details) -> home
+  RewriteRule ^(?:diagnostic-tests|diagnostics|doctors|test)(?:/.*)?$ / [R=301,L,NC]
 
-  # Route Clean Page URLs
-  RewriteRule ^diagnostic-tests/?$ doctors.html [L,NC]
-  RewriteRule ^diagnostics/?$ doctors.html [L,NC]
-  RewriteRule ^doctors/?$ doctors.html [L,NC]
+  # Next.js client segment prefetch payloads use dot-separated segments in the URL
+  RewriteCond %{DOCUMENT_ROOT}/$1/__next.$2/$3/__PAGE__.txt -f
+  RewriteRule ^(.+)/__next\.([^/.]+)\.([^/.]+)\.__PAGE__\.txt$ $1/__next.$2/$3/__PAGE__.txt [L]
+  RewriteCond %{DOCUMENT_ROOT}/$1/__next.$2/__PAGE__.txt -f
+  RewriteRule ^(.+)/__next\.([^/.]+)\.__PAGE__\.txt$ $1/__next.$2/__PAGE__.txt [L]
 
+  # Clean page URLs served from Next static export (.html files)
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.*)$ $1.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 
-  # Public diagnostic IDs go to a dedicated renderer; internal test files stay blocked.
-  RewriteRule ^test/(test-[a-z0-9-]+)/?$ api/test-detail.php?test_id=$1 [END]
+  # Never serve data exports directly over HTTP.
+  RewriteRule ^data/.*\.json$ - [F,L,NC]
 
-  RewriteRule ^(?:data/.*\.json|api/healthcare/.*\.json)$ - [F,L,NC]
-
-  # Never serve repository, test, runtime, or credential material over HTTP.
-  RewriteRule ^(?:test|tests|scripts|storage|cache|docs|\.agents|\.git)(?:/|$) - [F,L,NC]
+  # Never serve repository, runtime, or credential material over HTTP.
+  RewriteRule ^(?:tests|scripts|storage|cache|docs|\.agents|\.git)(?:/|$) - [F,L,NC]
   RewriteRule ^(?:live_admin_credentials\.txt|\.env(?:\..*)?)$ - [F,L,NC]
 
   # Serve existing static files and PHP scripts directly from LiteSpeed/Apache disk
   RewriteCond %{REQUEST_FILENAME} -f
-  RewriteRule \.(html|htm|css|js|png|jpg|jpeg|gif|ico|svg|webp|woff|woff2|ttf|eot|php)$ - [L]
+  RewriteRule \.(html|htm|css|js|txt|xml|json|png|jpg|jpeg|gif|ico|svg|webp|avif|woff|woff2|ttf|eot|mp4|webm|php)$ - [L]
 
   RewriteRule ^api/google-form-sync/?$ api/google-form-sync.php [L,NC]
-
   RewriteRule ^api/camp-registration/?$ api/camp-registration.php [L,NC]
 
   # Route /api/submit-form to submit-form.php on Apache/PHP hosts
   RewriteRule ^api/submit-form/?$ api/submit-form.php [L,NC]
   RewriteRule ^api/security-health/?$ api/security-health.php [L,NC]
+  RewriteRule ^api/v1/integration/(tests|packages|health)/?$ api/integration/index.php?resource=$1 [QSA,L,NC]
   RewriteRule ^api/gallery/?$ api/gallery.php [L,NC]
   RewriteRule ^api/crowdfunding(\.php)?/?$ api/crowdfunding.php [L,NC]
   RewriteRule ^api/reset-gallery(\.php)?/?$ api/reset-gallery.php [L,NC]
@@ -97,11 +97,6 @@ Options -Indexes
   RewriteRule ^api/bookings/?$ api/booking/index.php?action=list [QSA,L,NC]
   RewriteRule ^api/booking/?$ api/booking/index.php [QSA,L,NC]
 
-  # Route /api/healthcare endpoints to dynamic MySQL PHP handlers
-  RewriteRule ^api/healthcare/doctors/([^/]+)/slots/?$ api/booking/index.php?action=slots&doctorId=$1 [QSA,L,NC]
-  RewriteRule ^api/healthcare/doctors(\.json)?/?$ api/healthcare/doctors.php [L,NC]
-  RewriteRule ^api/healthcare/specialities(\.json)?/?$ api/healthcare/specialities.php [L,NC]
-  RewriteRule ^api/healthcare/tests(\.json)?/?$ api/healthcare/tests.php [L,NC]
 
   # Route /api/news endpoints
   RewriteRule ^api/news/?$ api/news.php [L,NC]
@@ -131,6 +126,10 @@ Options -Indexes
   <FilesMatch "\.(css|js|webp|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|mp4|webm)$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
   </FilesMatch>
+
+  # Content-hashed Next.js bundles are immutable
+  SetEnvIf Request_URI "^/_next/static/" STATIC_IMMUTABLE=1
+  Header set Cache-Control "public, max-age=31536000, immutable" env=STATIC_IMMUTABLE
 
   # Strict Freshness Rule for Dynamic HTML and PHP API Endpoints
   <FilesMatch "\.(html|htm|php)$">

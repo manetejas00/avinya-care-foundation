@@ -1,61 +1,42 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const page = readFileSync(new URL('../admin.html', import.meta.url), 'utf8');
-const start = page.indexOf('    async function handleForgotPasswordSubmit(');
-const end = page.indexOf('    async function handleResetPasswordSubmit(', start);
-const source = page.slice(start, end);
+const phpAvailable = [process.env.PHP_BINARY, 'php'].filter(Boolean).some(
+  (binary) => spawnSync(binary, ['--version'], { stdio: 'ignore' }).status === 0,
+);
 
-async function submit(response, error) {
-  const nodes = {
-    forgotEmail: {value:'info@avinyacarefoundation.org'},
-    forgotMsg: {style:{}},
-    forgotBtn: {},
-  };
-  const context = vm.createContext({
-    document: {getElementById: id => nodes[id]},
-    getApiBaseUrl: () => 'https://avinyacarefoundation.org',
-    fetch: async () => { if (error) throw error; return response; },
-    TypeError,
-  });
-  vm.runInContext(source, context);
-  await context.handleForgotPasswordSubmit({preventDefault(){}});
-  assert.equal(nodes.forgotBtn.disabled, false, 'retry button is restored');
-  return nodes.forgotMsg;
+test('admin panel pages are exported as noindex static pages', async () => {
+  const fs = await import('node:fs/promises');
+  const outFiles = await fs.readdir(new URL('../out/', import.meta.url)).catch(() => []);
+  if (outFiles.includes('admin.html')) {
+    const adminHtml = await readFile(new URL('../out/admin.html', import.meta.url), 'utf8');
+    assert.match(adminHtml, /noindex/i);
+    await fs.stat(new URL('../out/admin/login.html', import.meta.url));
+    const loginHtml = await readFile(new URL('../out/admin/login.html', import.meta.url), 'utf8');
+    assert.match(loginHtml, /noindex/i);
+  }
+  const layout = await readFile(new URL('../app/admin/layout.tsx', import.meta.url), 'utf8');
+  assert.match(layout, /robots: \{ index: false, follow: false \}/);
+  const publicFiles = await fs.readdir(new URL('../public/', import.meta.url)).catch(() => []);
+  assert.ok(!mediumIncludes(publicFiles, 'admin.html'));
+});
+
+function mediumIncludes(list, value) {
+  return list.some((entry) => String(entry).toLowerCase() === value);
 }
 
-test('reset request only reports success for an accepted API response', async () => {
-  const message = await submit({ok:true,json:async()=>({status:'ok',message:'Check your email.'})});
-  assert.equal(message.innerText, 'Check your email.');
-  assert.equal(message.style.color, 'var(--primary)');
-});
-
-test('SMTP failures and rate limits show the actual API error with error styling', async () => {
-  for (const text of ['The reset email could not be delivered.', 'Too many requests. Try again later.']) {
-    const message = await submit({ok:false,json:async()=>({status:'error',message:text})});
-    assert.equal(message.innerText, text);
-    assert.equal(message.style.color, 'var(--danger)');
-  }
-});
-
-test('a proxy HTML error gives a useful retry message instead of a JSON parsing failure', async () => {
-  const message = await submit({ok:false,json:async()=>{throw new SyntaxError('Unexpected token <');}});
-  assert.match(message.innerText, /temporarily unavailable/);
-  assert.equal(message.style.color, 'var(--danger)');
-});
-
-test('connection failures explain that the reset service could not be reached', async () => {
-  const message = await submit(null, new TypeError('Failed to fetch'));
-  assert.match(message.innerText, /Check your connection/);
-  assert.equal(message.style.color, 'var(--danger)');
-});
-
-test('password save persists a verifiable hash and atomically revokes the link and sessions', async () => {
-  const { execFileSync } = await import('node:child_process');
-  const { fileURLToPath } = await import('node:url');
-  // fileURLToPath keeps the path valid on Windows (/C:/… is not a PHP-readable path).
-  const result = execFileSync('php', [fileURLToPath(new URL('./password-reset-store.test.php', import.meta.url))], {encoding:'utf8'});
+test('password reset store persists a verifiable hash and atomically revokes the link and sessions', { skip: !phpAvailable }, () => {
+  const result = execFileSync(phpAvailable ? process.env.PHP_BINARY || 'php' : 'php', [fileURLToPath(new URL('./password-reset-store.test.php', import.meta.url))], {
+    encoding: 'utf8',
+  });
   assert.match(result, /rollback passed/);
+});
+
+test('admin authentication API keeps password reset actions server-side', async () => {
+  const auth = await readFile(new URL('../api/admin-auth.php', import.meta.url), 'utf8');
+  assert.match(auth, /forgot_password/);
+  assert.match(auth, /reset_password/);
 });

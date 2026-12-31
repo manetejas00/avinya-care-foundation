@@ -6,19 +6,29 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
 const requiredFiles = [
-  'index.html',
-  'doctors.html',
-  'crowdfunding.html',
-  'admin.html',
+  'package.json',
+  'next.config.ts',
+  'tsconfig.json',
+  'postcss.config.mjs',
+  'app/layout.tsx',
+  'app/(site)/page.tsx',
+  'app/(site)/layout.tsx',
+  'app/admin/layout.tsx',
+  'app/admin/login/page.tsx',
+  'lib/admin.ts',
+  'app/globals.css',
+  'app/sitemap.ts',
+  'app/robots.ts',
+  'content/brand.ts',
+  'content/catalogue.snapshot.json',
+  'content/image-manifest.json',
   '.htaccess',
   'api/submit-form.php',
   'api/booking/index.php',
-  'api/diagnostic-booking.php',
-  'api/healthcare/doctors.php',
-  'api/healthcare/tests.php',
-  'js/donations-ui.js',
-  'assets/logo.png',
+  'public/assets/logo.png',
 ];
+
+const EXPORT_FILE = 'out/index.html';
 
 const failures = [];
 for (const relative of requiredFiles) {
@@ -26,10 +36,16 @@ for (const relative of requiredFiles) {
   if (!existsSync(path) || statSync(path).size === 0) failures.push(`Missing or empty: ${relative}`);
 }
 
+function isArchived(relative) {
+  return relative === 'archive' || relative.startsWith('archive/');
+}
+
 const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 })
-  .split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
-  // Validate the working tree, including files deleted before their changes are staged.
-  .filter((relative) => existsSync(resolve(root, relative)));
+  .split(/\r?\n/)
+  .map((line) => line.trim())
+  .filter(Boolean)
+  .filter((relative) => existsSync(resolve(root, relative)))
+  .filter((relative) => !isArchived(relative));
 
 function collectFiles(directory, extensions) {
   if (!existsSync(directory)) return [];
@@ -43,8 +59,7 @@ function collectFiles(directory, extensions) {
 
 const javaScriptFiles = [
   ...new Set([
-    ...tracked.map((relative) => resolve(root, relative)),
-    ...collectFiles(resolve(root, 'js'), new Set(['.js', '.mjs', '.cjs'])),
+    ...tracked.filter((relative) => /\.(js|mjs|cjs)$/.test(relative)).map((relative) => resolve(root, relative)),
     ...collectFiles(resolve(root, 'services'), new Set(['.js', '.mjs', '.cjs'])),
     ...collectFiles(resolve(root, 'config'), new Set(['.js', '.mjs', '.cjs'])),
     ...collectFiles(resolve(root, 'scripts'), new Set(['.js', '.mjs', '.cjs'])),
@@ -72,9 +87,7 @@ const phpBinaryCandidates = [
   '/usr/local/bin/php',
   '/usr/bin/php',
 ].filter(Boolean);
-const phpBinary = phpBinaryCandidates.find((candidate) => (
-  spawnSync(candidate, ['--version'], { stdio: 'ignore' }).status === 0
-));
+const phpBinary = phpBinaryCandidates.find((candidate) => spawnSync(candidate, ['--version'], { stdio: 'ignore' }).status === 0);
 const phpAvailable = Boolean(phpBinary);
 if (phpAvailable) {
   for (const relative of phpFiles) {
@@ -86,7 +99,15 @@ if (phpAvailable) {
 }
 
 const deployableText = tracked
-  .filter((file) => file.endsWith('.html') || file.startsWith('css/') || file.startsWith('js/'))
+  .filter(
+    (file) =>
+      (file.endsWith('.html') && !file.startsWith('docs/')) ||
+      (file.startsWith('app/') && /\.(tsx|ts|css)$/.test(file)) ||
+      file.startsWith('components/') ||
+      file.startsWith('lib/') ||
+      file.startsWith('content/') ||
+      (file.startsWith('public/') && /\.(html|css|js)$/.test(file)),
+  )
   .map((file) => [file, readFileSync(resolve(root, file), 'utf8')]);
 
 for (const [file, source] of deployableText) {
@@ -95,10 +116,21 @@ for (const [file, source] of deployableText) {
   }
 }
 
+if (existsSync(resolve(root, EXPORT_FILE))) {
+  const outHtml = collectFiles(resolve(root, 'out'), new Set(['.html']));
+  if (outHtml.length === 0) failures.push('Static export produced no HTML files.');
+} else {
+  console.warn('Note: out/index.html not found — run "npm run build" before deploying.');
+}
+
 if (failures.length) {
   console.error(`Preflight failed (${failures.length} issue${failures.length === 1 ? '' : 's'}):`);
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
 
-console.log(`Preflight passed: ${requiredFiles.length} required files and ${javaScriptFiles.length} JavaScript file(s) syntax verified${phpAvailable ? `; ${phpFiles.length} PHP file(s) syntax verified` : '; PHP runtime unavailable, PHP syntax check skipped'}.`);
+console.log(
+  `Preflight passed: ${requiredFiles.length} required files and ${javaScriptFiles.length} JavaScript file(s) syntax verified${
+    phpAvailable ? `; ${phpFiles.length} PHP file(s) syntax verified` : '; PHP runtime unavailable, PHP syntax check skipped'
+  }.`,
+);

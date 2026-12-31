@@ -7,6 +7,11 @@ npm-debug.log*
 !.env.example
 live_admin_credentials.txt
 
+# Next.js build output (static export is generated at build/deploy time)
+.next/
+out/
+next-env.d.ts
+
 # Server runtime cache & logs
 cache/
 *.log

@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "images": {
+    "/assets/dialysis_center_setup.jpg": {
+      "width": 1200,
+      "height": 1200,
+      "widths": [
+        {
+          "w": 480,
+          "path": "/assets/optimized/dialysis-center-setup-480.webp"
+        },
+        {
+          "w": 800,
+          "path": "/assets/optimized/dialysis-center-setup-800.webp"
+        },
+        {
+          "w": 1200,
+          "path": "/assets/optimized/dialysis-center-setup-1200.webp"
+        }
+      ]
+    },
+    "/assets/docs/WhatsApp Image 2026-09-12 at 8.42.20 PM.jpeg": {
+      "width": 900,
+      "height": 1600,
+      "widths": [
+        {
+          "w": 160,
+          "path": "/assets/optimized/docs/whatsapp-image-2026-09-12-at-8-42-20-pm-160.webp"
+        }
+      ]
+    },
+    "/assets/docs/WhatsApp Image 2026-09-12 at 8.42.45 PM.jpeg": {
+      "width": 900,
+      "height": 1600,
+      "widths": [
+        {
+          "w": 160,
+          "path": "/assets/optimized/docs/whatsapp-image-2026-09-12-at-8-42-45-pm-160.webp"
+        }
+      ]
+    },
+    "/assets/docs/WhatsApp Image 2026-09-12 at 8.42.58 PM.jpeg": {
+      "width": 900,
+      "height": 1600,
+      "widths": [
+        {
+          "w": 160,
+          "path": "/assets/optimized/docs/whatsapp-image-2026-09-12-at-8-42-58-pm-160.webp"
+        }
+      ]
+    },
+    "/assets/eye_hospital_construction.jpg": {
+      "width": 1200,
+      "height": 1800,
+      "widths": [
+        {
+          "w": 480,
+          "path": "/assets/optimized/eye-hospital-construction-480.webp"
+        },
+        {
+          "w": 800,
+          "path": "/assets/optimized/eye-hospital-construction-800.webp"
+        },
+        {
+          "w": 1200,
+          "path": "/assets/optimized/eye-hospital-construction-1200.webp"
+        }
+      ]
+    },
+    "/assets/hero-poster.jpg": {
+      "width": 1280,
+      "height": 720,
+      "widths": [
+        {
+          "w": 640,
+          "path": "/assets/optimized/hero-poster-640.webp"
+        },
+        {
+          "w": 960,
+          "path": "/assets/optimized/hero-poster-960.webp"
+        },
+        {
+          "w": 1280,
+          "path": "/assets/optimized/hero-poster-1280.webp"
+        }
+      ]
+    },
+    "/assets/mobile_ambulance_clinic.jpg": {
+      "width": 1200,
+      "height": 817,
+      "widths": [
+        {
+          "w": 480,
+          "path": "/assets/optimized/mobile-ambulance-clinic-480.webp"
+        },
+        {
+          "w": 800,
+          "path": "/assets/optimized/mobile-ambulance-clinic-800.webp"
+        },
+        {
+          "w": 1200,
+          "path": "/assets/optimized/mobile-ambulance-clinic-1200.webp"
+        }
+      ]
+    },
+    "/assets/pediatric_ward_setup.jpg": {
+      "width": 1200,
+      "height": 1395,
+      "widths": [
+        {
+          "w": 480,
+          "path": "/assets/optimized/pediatric-ward-setup-480.webp"
+        },
+        {
+          "w": 800,
+          "path": "/assets/optimized/pediatric-ward-setup-800.webp"
+        },
+        {
+          "w": 1200,
+          "path": "/assets/optimized/pediatric-ward-setup-1200.webp"
+        }
+      ]
+    },
+    "/assets/rural_medical_camp.jpg": {
+      "width": 1200,
+      "height": 687,
+      "widths": [
+        {
+          "w": 480,
+          "path": "/assets/optimized/rural-medical-camp-480.webp"
+        },
+        {
+          "w": 800,
+          "path": "/assets/optimized/rural-medical-camp-800.webp"
+        },
+        {
+          "w": 1200,
+          "path": "/assets/optimized/rural-medical-camp-1200.webp"
+        }
+      ]
+    },
+    "/assets/team/ajay-pandey.jpg": {
+      "width": 699,
+      "height": 900,
+      "widths": [
+        {
+          "w": 400,
+          "path": "/assets/optimized/team/ajay-pandey-400.webp"
+        }
+      ]
+    },
+    "/assets/team/chandresh-pandey.jpg": {
+      "width": 696,
+      "height": 900,
+      "widths": [
+        {
+          "w": 400,
+          "path": "/assets/optimized/team/chandresh-pandey-400.webp"
+        }
+      ]
+    },
+    "/assets/team/chirag-shah.jpg": {
+      "width": 1276,
+      "height": 1600,
+      "widths": [
+        {
+          "w": 400,
+          "path": "/assets/optimized/team/chirag-shah-400.webp"
+        },
+        {
+          "w": 700,
+          "path": "/assets/optimized/team/chirag-shah-700.webp"
+        }
+      ]
+    },
+    "/assets/team/ranjeet-mane.jpg": {
+      "width": 696,
+      "height": 900,
+      "widths": [
+        {
+          "w": 400,
+          "path": "/assets/optimized/team/ranjeet-mane-400.webp"
+        }
+      ]
+    },
+    "/assets/team/ravindra-singh.jpg": {
+      "width": 720,
+      "height": 900,
+      "widths": [
+        {
+          "w": 400,
+          "path": "/assets/optimized/team/ravindra-singh-400.webp"
+        },
+        {
+          "w": 700,
+          "path": "/assets/optimized/team/ravindra-singh-700.webp"
+        }
+      ]
+    },
+    "/assets/team/sagar-warekar.jpg": {
+      "width": 714,
+      "height": 900,
+      "widths": [
+        {
+          "w": 400,
+          "path": "/assets/optimized/team/sagar-warekar-400.webp"
+        },
+        {
+          "w": 700,
+          "path": "/assets/optimized/team/sagar-warekar-700.webp"
+        }
+      ]
+    },
+    "/assets/team/tejas-mane.jpg": {
+      "width": 699,
+      "height": 900,
+      "widths": [
+        {
+          "w": 400,
+          "path": "/assets/optimized/team/tejas-mane-400.webp"
+        }
+      ]
+    }
+  }
+}

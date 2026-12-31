@@ -461,7 +461,7 @@ if ($action === 'update_donation_payment_status') {
 }
 
 // Enforce Admin role for management actions
-if (in_array($action, ['save_doctor', 'delete_doctor', 'save_test', 'delete_test', 'save_user', 'delete_user', 'seed_catalog', 'save_site_settings'], true)) {
+if (in_array($action, ['save_doctor', 'delete_doctor', 'save_user', 'delete_user', 'seed_catalog', 'save_site_settings'], true)) {
     if ($userRole !== 'admin') {
         http_response_code(403);
         echo json_encode(['status' => 'error', 'message' => 'Forbidden: Only Super Administrators can alter catalog records or system accounts.']);
@@ -600,70 +600,6 @@ if ($action === 'delete_doctor') {
     AvinyaCache::invalidateGroup('homepage');
     logActivity('DOCTOR_DELETED', 'admin', $_SESSION['admin_email'] ?? 'admin@gmail.com', "Deleted doctor profile {$docId}", ['doctorId' => $docId]);
     echo json_encode(['status' => 'ok', 'message' => "Doctor {$docId} deleted successfully."]);
-    exit(0);
-}
-
-// Action: Save Diagnostic Test Package
-if ($action === 'save_test') {
-    $t = $data['test'] ?? $data;
-    $tId = validResourceId(trim((string) ($t['id'] ?? $t['test_id'] ?? ('test-' . date('Ymd') . '-' . bin2hex(random_bytes(2))))), 'test ID');
-    $name = trim((string) ($t['name'] ?? ''));
-    if ($name === '') {
-        http_response_code(400); echo json_encode(['status' => 'error', 'message' => 'Test package name is required.']); exit(0);
-    }
-    $cat = $t['category'] ?? 'Cancer Screening';
-    $tagline = $t['tagline'] ?? '';
-    $descr = $t['description'] ?? '';
-    $price = validMoney($t['price'] ?? 0, 'Test price');
-    $origPrice = validMoney($t['original_price'] ?? $t['originalPrice'] ?? 0, 'Original price');
-    $b2bPrice = validMoney($t['b2b_price'] ?? $t['b2bPrice'] ?? 0, 'B2B price');
-    if ($price <= 0 || ($origPrice > 0 && $origPrice < $price)) { http_response_code(422); echo json_encode(['status' => 'error', 'message' => 'Test price must be positive and cannot exceed the original price.']); exit(0); }
-    $subsidy = $t['avinya_subsidy'] ?? $t['avinyaSubsidy'] ?? '';
-    $included = is_array($t['testsIncluded'] ?? null) ? $t['testsIncluded'] : (is_string($t['tests_included'] ?? null) ? json_decode($t['tests_included'], true) : []);
-    $prep = $t['preparation'] ?? '';
-    $turnaround = $t['report_turnaround'] ?? $t['reportTurnaround'] ?? '24 Hours';
-    $sampleType = $t['sample_type'] ?? $t['sampleType'] ?? 'Blood / Serum Sample';
-    $icon = $t['icon'] ?? '🧪';
-    $home = !empty($t['home_collection']) || !empty($t['homeCollection']) ? 1 : 0;
-    $centre = !empty($t['centre_visit']) || !empty($t['centreVisit']) ? 1 : 0;
-    $prio = !empty($t['is_priority']) || !empty($t['isPriority']) ? 1 : 0;
-    $badge = $t['badge'] ?? '';
-
-    if ($pdo !== null) {
-        $stmt = $pdo->prepare("INSERT INTO `diagnostic_tests`
-            (`test_id`, `name`, `category`, `tagline`, `description`, `price`, `original_price`, `b2b_price`, `avinya_subsidy`, `tests_included`, `preparation`, `report_turnaround`, `sample_type`, `icon`, `home_collection`, `centre_visit`, `is_priority`, `badge`, `is_active`)
-            VALUES (:t_id, :name, :cat, :tagline, :descr, :price, :orig_price, :b2b_price, :subsidy, :inc, :prep, :turnaround, :stype, :icon, :home, :centre, :prio, :badge, :active)
-            ON DUPLICATE KEY UPDATE
-            `name` = VALUES(`name`), `category` = VALUES(`category`), `tagline` = VALUES(`tagline`), `description` = VALUES(`description`), `price` = VALUES(`price`), `original_price` = VALUES(`original_price`), `b2b_price` = VALUES(`b2b_price`), `avinya_subsidy` = VALUES(`avinya_subsidy`), `tests_included` = VALUES(`tests_included`), `preparation` = VALUES(`preparation`), `report_turnaround` = VALUES(`report_turnaround`), `sample_type` = VALUES(`sample_type`), `icon` = VALUES(`icon`), `home_collection` = VALUES(`home_collection`), `centre_visit` = VALUES(`centre_visit`), `is_priority` = VALUES(`is_priority`), `badge` = VALUES(`badge`), `is_active` = VALUES(`is_active`)");
-
-        $stmt->execute([
-            ':t_id' => $tId, ':name' => $name, ':cat' => $cat, ':tagline' => $tagline, ':descr' => $descr,
-            ':price' => $price, ':orig_price' => $origPrice, ':b2b_price' => $b2bPrice, ':subsidy' => $subsidy, ':inc' => json_encode($included),
-            ':prep' => $prep, ':turnaround' => $turnaround, ':stype' => $sampleType, ':icon' => $icon, ':home' => $home, ':centre' => $centre, ':prio' => $prio, ':badge' => $badge, ':active' => array_key_exists('is_active', $t) ? (!empty($t['is_active']) ? 1 : 0) : (array_key_exists('isActive', $t) ? (!empty($t['isActive']) ? 1 : 0) : 1)
-        ]);
-    }
-
-    AvinyaCache::invalidateGroup('tests');
-    AvinyaCache::invalidateGroup('homepage');
-    logActivity('TEST_PACKAGE_SAVED', 'admin', $_SESSION['admin_email'] ?? 'admin@gmail.com', "Saved diagnostic test package {$name} ({$tId})", ['testId' => $tId, 'name' => $name]);
-    echo json_encode(['status' => 'ok', 'message' => "Diagnostic test package {$name} saved successfully.", 'testId' => $tId]);
-    exit(0);
-}
-
-// Action: Delete Diagnostic Test Package
-if ($action === 'delete_test') {
-    $tId = trim((string) ($data['id'] ?? $data['testId'] ?? ''));
-    if ($tId === '') {
-        http_response_code(400); echo json_encode(['status' => 'error', 'message' => 'Test ID is required.']); exit(0);
-    }
-    if ($pdo !== null) {
-        $stmt = $pdo->prepare("DELETE FROM `diagnostic_tests` WHERE `test_id` = :id");
-        $stmt->execute([':id' => $tId]);
-    }
-    AvinyaCache::invalidateGroup('tests');
-    AvinyaCache::invalidateGroup('homepage');
-    logActivity('TEST_PACKAGE_DELETED', 'admin', $_SESSION['admin_email'] ?? 'admin@gmail.com', "Deleted diagnostic test package {$tId}", ['testId' => $tId]);
-    echo json_encode(['status' => 'ok', 'message' => "Diagnostic test package {$tId} deleted successfully."]);
     exit(0);
 }
 
@@ -1109,18 +1045,15 @@ if ($action === 'seed_catalog') {
 // Action: Fetch All Records & Overview Analytics
 $formSubmissions = [];
 $doctorBookings = [];
-$diagnosticBookings = [];
 $emailLogs = [];
 $activityLogs = [];
 $doctorsCatalog = [];
-$diagnosticTestsCatalog = [];
 $usersCatalog = [];
 $galleriesCatalog = [];
 $crowdfundingCatalog = [];
 
 if ($pdo !== null) {
     try {
-        seedDiagnosticProviders($pdo, false);
         seedCatalogFromJSON($pdo, false);
         seedDefaultUsers($pdo);
         seedCrowdfundingFromJSON($pdo, false);
@@ -1131,16 +1064,6 @@ if ($pdo !== null) {
                 $stmt = $pdo->prepare("SELECT * FROM `doctor_bookings` WHERE `doctor_id` = :doc_id ORDER BY `id` DESC LIMIT 200");
                 $stmt->execute([':doc_id' => $userDocId]);
                 $doctorBookings = $stmt->fetchAll();
-            }
-        } elseif ($userRole === 'diagnostic_provider') {
-            // Diagnostic Providers can only view test bookings assigned to their provider ID
-            if (!empty($userProvId)) {
-                $stmt = $pdo->prepare("SELECT b.* FROM `diagnostic_bookings` b
-                    LEFT JOIN `diagnostic_tests` t ON b.test_id = t.test_id
-                    WHERE b.provider_id = :prov_id OR t.provider_id = :prov_id
-                    ORDER BY b.id DESC LIMIT 200");
-                $stmt->execute([':prov_id' => $userProvId]);
-                $diagnosticBookings = $stmt->fetchAll();
             }
         } elseif (in_array($userRole, ['admin', 'manager'], true)) {
             // Administrators and managers see operational data.
@@ -1161,11 +1084,9 @@ if ($pdo !== null) {
                 ];
             }
             $doctorBookings = $pdo->query("SELECT * FROM `doctor_bookings` ORDER BY `id` DESC LIMIT 200")->fetchAll();
-            $diagnosticBookings = $pdo->query("SELECT * FROM `diagnostic_bookings` ORDER BY `id` DESC LIMIT 200")->fetchAll();
             $emailLogs = $pdo->query("SELECT * FROM `email_logs` ORDER BY `id` DESC LIMIT 200")->fetchAll();
             $activityLogs = $pdo->query("SELECT * FROM `activity_logs` ORDER BY `id` DESC LIMIT 200")->fetchAll();
             $doctorsCatalog = $pdo->query("SELECT * FROM `doctors` ORDER BY `id` ASC")->fetchAll();
-            $diagnosticTestsCatalog = $pdo->query("SELECT * FROM `diagnostic_tests` ORDER BY `id` ASC")->fetchAll();
             $usersCatalog = $pdo->query("SELECT `id`, `user_id`, `name`, `email`, `phone`, `avatar`, `role`, `doctor_id`, `provider_id`, `status`, `last_login`, `created_at` FROM `users` ORDER BY `id` ASC")->fetchAll();
             $galleriesCatalog = $pdo->query("SELECT * FROM `galleries` WHERE `deleted_at` IS NULL ORDER BY `is_featured` DESC, `sort_order` ASC, `created_at` DESC")->fetchAll();
             $crowdfundingCatalog = $pdo->query("SELECT * FROM `crowdfunding_campaigns` WHERE `deleted_at` IS NULL ORDER BY `is_spotlight` DESC, `sort_order` ASC, `created_at` DESC")->fetchAll();
@@ -1208,10 +1129,7 @@ foreach ($doctorBookings as $db) {
     $doctorStatusCounts[$st] = ($doctorStatusCounts[$st] ?? 0) + 1;
 }
 
-$diagStatusCounts = [];
-foreach ($diagnosticBookings as $db) {
     $st = strtolower((string) ($db['status'] ?? 'pending'));
-    $diagStatusCounts[$st] = ($diagStatusCounts[$st] ?? 0) + 1;
 }
 
 echo json_encode([
@@ -1233,11 +1151,9 @@ echo json_encode([
         'totalFormSubmissions' => count($formSubmissions),
         'totalSubmissions' => count($formSubmissions),
         'totalDoctorBookings' => count($doctorBookings),
-        'totalDiagnosticBookings' => count($diagnosticBookings),
         'totalEmailLogs' => count($emailLogs),
         'totalActivityLogs' => count($activityLogs),
         'totalDoctors' => count($doctorsCatalog),
-        'totalDiagnosticTests' => count($diagnosticTestsCatalog),
         'totalUsers' => count($usersCatalog),
         'totalGalleries' => count($galleriesCatalog ?? []),
         'totalCrowdfundingCampaigns' => count($crowdfundingCatalog ?? []),
@@ -1246,16 +1162,13 @@ echo json_encode([
         'formCounts' => $formCountsByType,
         'formCountsByType' => $formCountsByType,
         'doctorStatusCounts' => $doctorStatusCounts,
-        'diagStatusCounts' => $diagStatusCounts
     ],
     'data' => [
         'formSubmissions' => array_values($formSubmissions),
         'doctorBookings' => array_values($doctorBookings),
-        'diagnosticBookings' => array_values($diagnosticBookings),
         'emailLogs' => array_values($emailLogs),
         'activityLogs' => array_values($activityLogs),
         'doctorsCatalog' => array_values($doctorsCatalog),
-        'diagnosticTestsCatalog' => array_values($diagnosticTestsCatalog),
         'usersCatalog' => array_values($usersCatalog),
         'galleriesCatalog' => array_values($galleriesCatalog ?? []),
         'crowdfundingCatalog' => array_values($crowdfundingCatalog ?? [])

@@ -8,8 +8,7 @@ import {
   renderPatientAppointmentEmail,
   renderDoctorAppointmentEmail,
   renderAdminAppointmentEmail,
-  renderAppointmentStatusEmail,
-  renderTestBookingEmail
+  renderAppointmentStatusEmail
 } from './healthcareEmailTemplates.mjs';
 import { logNotification, updateNotificationLogStatus } from './healthcareDb.mjs';
 import { sendFormEmails } from '../email/emailService.mjs';
@@ -131,30 +130,3 @@ export async function dispatchAppointmentStatusEmail(appointment, statusType, no
 /**
  * Dispatches test booking confirmation email
  */
-export async function dispatchTestBookingEmail(booking) {
-  const emailPayload = renderTestBookingEmail(booking);
-
-  const log = await logNotification({
-    type: 'test_booking_confirmation',
-    referenceId: booking.id,
-    recipient: booking.patientEmail,
-    subject: emailPayload.subject,
-    status: 'pending'
-  });
-
-  (async () => {
-    try {
-      const result = await sendFormEmails(emailPayload, emailPayload, {
-        submissionId: booking.id,
-        formType: 'diagnostic_test',
-        userEmail: booking.patientEmail,
-        timestampIST: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
-      });
-      await updateNotificationLogStatus(log.id, result.userEmail?.sent ?? true, result.userEmail?.error);
-    } catch (err) {
-      await updateNotificationLogStatus(log.id, 'failed', err.message);
-    }
-  })();
-
-  return log;
-}
