@@ -42,7 +42,7 @@ export function PrivacyNote() {
   return (
     <p className="text-[0.8rem] leading-relaxed text-muted">
       We use these details to respond to your request. Share only necessary information.{' '}
-      <a href="/privacy" className="underline underline-offset-2 hover:text-forest-900">
+      <a href="/privacy" className="underline underline-offset-2 hover:text-navy-900">
         Read the privacy notice
       </a>
       .
@@ -67,15 +67,15 @@ export function SuccessPanel({
 }) {
   return (
     <div role="status" className="text-center">
-      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-sage-100 bg-sage-50 text-3xl text-sage-700">
+      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-blue-100 bg-blue-50 text-3xl text-blue-700">
         ✓
       </div>
       <Badge tone="green">Request received</Badge>
-      <h2 className="mt-3 font-display text-2xl font-medium text-forest-900">{title}</h2>
+      <h2 className="mt-3 font-extrabold text-[1.2rem] font-extrabold text-navy-900">{title}</h2>
       {message ? <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{message}</p> : null}
       {reference ? (
         <p className="mt-4 rounded-xl border border-line bg-paper-50 px-4 py-3 text-sm text-ink">
-          Reference: <strong className="font-mono text-forest-900">{reference}</strong>
+          Reference: <strong className="font-mono text-navy-900">{reference}</strong>
         </p>
       ) : null}
       {note ? <p className="mt-3 text-sm leading-relaxed text-muted">{note}</p> : null}
@@ -101,17 +101,17 @@ export function ErrorPanel({
       <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-red-200 bg-red-50 text-3xl text-red-700">
         !
       </div>
-      <h2 className="font-display text-2xl font-medium text-forest-900">Something went wrong</h2>
+      <h2 className="font-extrabold text-[1.2rem] font-extrabold text-navy-900">Something went wrong</h2>
       <p className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm leading-relaxed text-red-800">
         {message}
       </p>
       <p className="mt-4 text-sm text-muted">
         You can also call{' '}
-        <a href={BRAND.phoneTel} className="font-semibold text-forest-900 underline underline-offset-2">
+        <a href={BRAND.phoneTel} className="font-semibold text-navy-900 underline underline-offset-2">
           {BRAND.phoneDisplay}
         </a>{' '}
         or email{' '}
-        <a href={`mailto:${BRAND.email}`} className="font-semibold text-forest-900 underline underline-offset-2">
+        <a href={`mailto:${BRAND.email}`} className="font-semibold text-navy-900 underline underline-offset-2">
           {BRAND.email}
         </a>
         .

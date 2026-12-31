@@ -113,7 +113,7 @@ export default function AdminUsersPage() {
               return (
                 <tr key={item.userId || item.email}>
                   <Td>
-                    <span className="block font-semibold text-forest-900">{item.name || '—'}</span>
+                    <span className="block font-semibold text-navy-900">{item.name || '—'}</span>
                     <span className="block break-all text-[0.8rem] text-muted">{item.email}</span>
                     {item.phone ? <span className="block text-[0.78rem] text-muted">{item.phone}</span> : null}
                     <span className="block font-mono text-[0.7rem] text-muted">{item.userId}</span>

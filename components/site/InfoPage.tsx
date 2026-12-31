@@ -14,12 +14,12 @@ interface InfoPageViewProps {
 export function InfoPageView({ page, children, actions }: InfoPageViewProps) {
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-forest-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(28,114,88,.32),transparent_55%)]" aria-hidden="true" />
+      <section className="on-dark page-hero relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(242,107,15,.32),transparent_55%)]" aria-hidden="true" />
         <div className="container-narrow relative py-14 md:py-20">
           <Reveal>
             {page.eyebrow ? <p className="eyebrow">{page.eyebrow}</p> : null}
-            <h1 className="display-title mt-3 text-[clamp(2.3rem,4.6vw,3.8rem)] text-white">{page.title}</h1>
+            <h1 className="display-title mt-3 text-[clamp(1.9rem,3.6vw,2.7rem)] text-white">{page.title}</h1>
             <p className="mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-white/80">{page.lead}</p>
             {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
             {page.alert ? (
@@ -41,10 +41,10 @@ export function InfoPageView({ page, children, actions }: InfoPageViewProps) {
           {page.sections.map((section, index) => (
             <Reveal key={section.heading} delay={index * 0.04}>
               <article className="rounded-card border border-line bg-white p-7 shadow-soft md:p-9">
-                <p className="text-[0.82rem] font-semibold text-sage-700">
+                <p className="text-[0.78rem] font-extrabold uppercase tracking-[0.09em] text-orange-700">
                   {String(index + 1).padStart(2, '0')}
                 </p>
-                <h2 className="mt-2 font-display text-[1.6rem] leading-tight text-forest-900">{section.heading}</h2>
+                <h2 className="mt-2 font-extrabold text-[1.15rem] leading-tight text-navy-900">{section.heading}</h2>
                 <div className="prose-editorial mt-3 text-[0.98rem] text-ink">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
@@ -54,7 +54,7 @@ export function InfoPageView({ page, children, actions }: InfoPageViewProps) {
             </Reveal>
           ))}
           <p className="pt-4 text-center text-[0.82rem] text-muted">
-            <Link href="/" className="inline-flex items-center gap-1 font-semibold text-sage-700 underline-offset-4 hover:underline">
+            <Link href="/" className="inline-flex items-center gap-1 font-semibold text-blue-700 underline-offset-4 hover:underline">
               Back to home <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </p>

@@ -37,7 +37,7 @@ export function UpiPanel({
   return (
     <section className="rounded-2xl border border-line bg-paper-50 p-5" aria-labelledby="upi-panel-title">
       <p className="eyebrow">Direct UPI payment</p>
-      <h3 id="upi-panel-title" className="mt-1 font-display text-xl text-forest-900">
+      <h3 id="upi-panel-title" className="mt-1 font-extrabold text-[1.05rem] text-navy-900">
         Bring care closer.
       </h3>
       <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -52,7 +52,7 @@ export function UpiPanel({
         />
         <div className="min-w-0 flex-1 space-y-3">
           <p className="text-sm text-muted">
-            Check the payee name in your app: <strong className="text-forest-900">AVINYA CARE FOUNDATION</strong>
+            Check the payee name in your app: <strong className="text-navy-900">AVINYA CARE FOUNDATION</strong>
           </p>
           <div>
             <Label htmlFor="upi-id-input">UPI ID</Label>
@@ -69,19 +69,19 @@ export function UpiPanel({
             <button
               type="button"
               onClick={copyUpi}
-              className="inline-flex h-10 items-center rounded-[10px] border border-forest-900/20 bg-white px-4 text-sm font-semibold text-forest-900 hover:bg-paper-100"
+              className="inline-flex h-10 items-center rounded-[10px] border border-navy-900/20 bg-white px-4 text-sm font-semibold text-navy-900 hover:bg-paper-100"
             >
               Copy UPI ID
             </button>
             <a
               href="/assets/payments/avinya-upi-payment-card.png"
               download
-              className="text-sm font-semibold text-sage-700 underline underline-offset-4 hover:text-forest-900"
+              className="text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-navy-900"
             >
               Download payment QR
             </a>
           </div>
-          <p role="status" aria-live="polite" className="min-h-5 text-sm font-semibold text-sage-700">
+          <p role="status" aria-live="polite" className="min-h-5 text-sm font-semibold text-blue-700">
             {status}
           </p>
         </div>

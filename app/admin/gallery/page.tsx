@@ -134,7 +134,7 @@ export default function AdminGalleryPage() {
                     )}
                   </Td>
                   <Td>
-                    <span className="block font-semibold text-forest-900">{item.title || item.id}</span>
+                    <span className="block font-semibold text-navy-900">{item.title || item.id}</span>
                     <span className="block font-mono text-[0.72rem] text-muted">{item.id}</span>
                     {item.description ? <span className="mt-1 line-clamp-2 block max-w-[22rem] text-[0.8rem] text-muted">{item.description}</span> : null}
                   </Td>

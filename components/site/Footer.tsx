@@ -28,12 +28,12 @@ export function Footer() {
   const { open } = useModal();
 
   return (
-    <footer className="on-dark bg-forest-950 text-white" aria-label="Site footer">
+    <footer className="on-dark border-t border-white/10 bg-navy-900 text-white" aria-label="Site footer">
       <div className="container-site">
         <div className="flex flex-col gap-6 border-b border-white/10 py-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow">Care starts with connection</p>
-            <p className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.6rem)] font-medium leading-tight">
+            <p className="mt-2 font-extrabold text-[clamp(1.9rem,3.4vw,2.6rem)] font-extrabold leading-tight">
               A little support.
               <br />
               A meaningful difference.
@@ -68,7 +68,7 @@ export function Footer() {
                   href={BRAND.socials[key].href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/85 transition-colors hover:border-orange-500 hover:text-orange-500"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-[9px] border border-white/15 text-[#ffe4d1] transition-colors hover:bg-white/10 hover:text-white"
                   aria-label={`${BRAND.socials[key].label} — ${BRAND.socials[key].handle}`}
                   title={`${BRAND.socials[key].label} (${BRAND.socials[key].handle})`}
                 >
@@ -79,7 +79,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Explore the foundation">
-            <h2 className="text-[0.85rem] font-semibold text-white/55">Explore</h2>
+            <h2 className="text-[0.9rem] font-bold text-white">Explore</h2>
             <ul className="mt-4 space-y-2.5">
               {EXPLORE_LINKS.map((link) =>
                 'external' in link && link.external ? (
@@ -161,7 +161,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-white/80 transition-colors hover:text-white"
                 >
-                  <SocialIcon name="whatsapp" className="h-4 w-4 text-sage-500" />
+                  <SocialIcon name="whatsapp" className="h-4 w-4 text-blue-500" />
                   Message on WhatsApp ↗
                 </a>
               </li>

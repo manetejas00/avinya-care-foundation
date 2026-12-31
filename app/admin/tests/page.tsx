@@ -251,12 +251,12 @@ export default function AdminTestsPage() {
             {filtered.slice(0, 200).map((test) => (
               <tr key={test.id}>
                 <Td>
-                  <span className="block font-semibold text-forest-900">{test.name}</span>
+                  <span className="block font-semibold text-navy-900">{test.name}</span>
                   <span className="block font-mono text-[0.74rem] text-muted">{test.id}</span>
                   {test.isPriority ? <Badge tone="orange" className="mt-1">Priority</Badge> : null}
                 </Td>
                 <Td className="text-muted">{test.category}</Td>
-                <Td className="whitespace-nowrap font-semibold text-forest-900">{formatCurrency(test.price)}</Td>
+                <Td className="whitespace-nowrap font-semibold text-navy-900">{formatCurrency(test.price)}</Td>
                 <Td className="text-muted">{test.testsIncluded.length} items</Td>
                 <Td className="text-[0.8rem] text-muted">
                   {test.homeCollection ? 'Home' : ''}
@@ -405,16 +405,16 @@ export default function AdminTestsPage() {
 
               <fieldset className="mt-4 flex flex-wrap gap-5">
                 <legend className="sr-only">Collection options</legend>
-                <label className="inline-flex items-center gap-2 text-sm text-forest-800">
-                  <input type="checkbox" checked={form.homeCollection} onChange={(event) => update('homeCollection', event.target.checked)} className="h-4 w-4 accent-[var(--color-sage-600)]" />
+                <label className="inline-flex items-center gap-2 text-sm text-navy-800">
+                  <input type="checkbox" checked={form.homeCollection} onChange={(event) => update('homeCollection', event.target.checked)} className="h-4 w-4 accent-[var(--color-blue-600)]" />
                   Home sample collection
                 </label>
-                <label className="inline-flex items-center gap-2 text-sm text-forest-800">
-                  <input type="checkbox" checked={form.centreVisit} onChange={(event) => update('centreVisit', event.target.checked)} className="h-4 w-4 accent-[var(--color-sage-600)]" />
+                <label className="inline-flex items-center gap-2 text-sm text-navy-800">
+                  <input type="checkbox" checked={form.centreVisit} onChange={(event) => update('centreVisit', event.target.checked)} className="h-4 w-4 accent-[var(--color-blue-600)]" />
                   Diagnostic centre visit
                 </label>
-                <label className="inline-flex items-center gap-2 text-sm text-forest-800">
-                  <input type="checkbox" checked={form.isPriority} onChange={(event) => update('isPriority', event.target.checked)} className="h-4 w-4 accent-[var(--color-sage-600)]" />
+                <label className="inline-flex items-center gap-2 text-sm text-navy-800">
+                  <input type="checkbox" checked={form.isPriority} onChange={(event) => update('isPriority', event.target.checked)} className="h-4 w-4 accent-[var(--color-blue-600)]" />
                   Priority test
                 </label>
               </fieldset>

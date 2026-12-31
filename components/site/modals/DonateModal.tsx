@@ -73,7 +73,7 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
   const amountValid = Number.isFinite(effectiveAmount) && effectiveAmount >= 100;
   const statement = amountValid
     ? `Donation interest: ${formatCurrency(effectiveAmount)}. No payment is taken here. Confirm payment arrangements and receipt eligibility with the foundation.`
-    : 'Enter a whole-rupee amount of at least â‚¹100.';
+    : 'Enter a whole-rupee amount of at least ₹100.';
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -169,11 +169,11 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
                     }}
                     className={`h-11 rounded-xl border text-sm font-bold transition ${
                       !customMode && amount === preset
-                        ? 'border-forest-900 bg-forest-900 text-white'
-                        : 'border-line bg-white text-forest-900 hover:border-forest-900/40'
+                        ? 'border-navy-900 bg-navy-900 text-white'
+                        : 'border-line bg-white text-navy-900 hover:border-navy-900/40'
                     }`}
                   >
-                    {preset === 10000 ? 'â‚¹10k' : formatCurrency(preset, { maximumFractionDigits: 0 })}
+                    {preset === 10000 ? '₹10k' : formatCurrency(preset, { maximumFractionDigits: 0 })}
                   </button>
                 ))}
                 <button
@@ -185,8 +185,8 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
                   }}
                   className={`h-11 rounded-xl border text-sm font-bold transition ${
                     customMode
-                      ? 'border-forest-900 bg-forest-900 text-white'
-                      : 'border-line bg-white text-forest-900 hover:border-forest-900/40'
+                      ? 'border-navy-900 bg-navy-900 text-white'
+                      : 'border-line bg-white text-navy-900 hover:border-navy-900/40'
                   }`}
                 >
                   Custom
@@ -194,7 +194,7 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
               </div>
               {customMode ? (
                 <div className="mt-3">
-                  <Label htmlFor="custom-amount-input">Custom amount (â‚¹)</Label>
+                  <Label htmlFor="custom-amount-input">Custom amount (₹)</Label>
                   <Input
                     id="custom-amount-input"
                     type="number"
@@ -209,7 +209,7 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
                   <FieldError id="custom-amount-error" message={errors.amount} />
                 </div>
               ) : null}
-              <p className="mt-3 rounded-xl border border-sage-100 bg-sage-50 px-4 py-3 text-[0.85rem] leading-relaxed text-sage-800">
+              <p className="mt-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-[0.85rem] leading-relaxed text-blue-800">
                 {statement}
               </p>
             </div>
@@ -293,12 +293,12 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
             <label className="flex items-start gap-3 rounded-xl border border-line bg-white p-4">
               <input
                 type="checkbox"
-                className="mt-0.5 h-5 w-5 accent-[var(--color-sage-600)]"
+                className="mt-0.5 h-5 w-5 accent-[var(--color-blue-600)]"
                 checked={anonymous}
                 onChange={(event) => setAnonymous(event.target.checked)}
               />
               <span className="text-sm">
-                <strong className="block text-forest-900">Donate anonymously</strong>
+                <strong className="block text-navy-900">Donate anonymously</strong>
                 <span className="text-muted">We do not publish donor identities on this website.</span>
               </span>
             </label>
@@ -314,18 +314,18 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
                 loading="lazy"
               />
               <p className="text-[0.82rem] leading-relaxed text-muted">
-                <strong className="text-forest-900">Confirm payment and receipt details</strong>
+                <strong className="text-navy-900">Confirm payment and receipt details</strong>
                 <br />
                 Confirm current approval and your eligibility with the foundation and your tax advisor.
               </p>
             </div>
 
             <Button type="submit" variant="accent" size="lg" className="w-full" disabled={submitting} aria-busy={submitting}>
-              {submitting ? 'Recording your interestâ€¦' : 'Record donation interest â†’'}
+              {submitting ? 'Recording your interest…' : 'Record donation interest →'}
             </Button>
             <p className="text-center text-[0.78rem] text-muted">
               This form records interest only. No payment is taken here. Reach the helpline at{' '}
-              <a href={BRAND.phoneTel} className="font-semibold text-forest-900 underline underline-offset-2">
+              <a href={BRAND.phoneTel} className="font-semibold text-navy-900 underline underline-offset-2">
                 {BRAND.phoneDisplay}
               </a>
               .

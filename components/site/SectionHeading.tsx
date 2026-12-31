@@ -30,8 +30,8 @@ export function SectionHeading({
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <Tag
         className={cn(
-          'display-title mt-3',
-          Tag === 'h1' ? 'text-[clamp(2.6rem,5.4vw,4.4rem)]' : 'text-[clamp(2rem,3.6vw,3rem)]',
+          'display-title mt-1.5',
+          Tag === 'h1' ? 'text-[clamp(1.9rem,3.6vw,2.7rem)]' : 'text-[clamp(1.5rem,2.6vw,2rem)]',
         )}
       >
         {title}
@@ -39,7 +39,7 @@ export function SectionHeading({
       {intro ? (
         <p
           className={cn(
-            'mt-5 max-w-[62ch] text-[1.04rem] leading-relaxed',
+            'mt-3 max-w-[620px] text-[0.94rem] leading-relaxed',
             align === 'center' && 'mx-auto',
             dark ? 'text-white/75' : 'text-muted',
           )}

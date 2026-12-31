@@ -15,6 +15,7 @@ import {
   HomeGetInvolved,
   HomeHealthConnect,
   HomeHero,
+  HomeJourney,
   HomeStages,
   HomeWhy,
 } from '@/components/site/home/HomeSections';
@@ -40,6 +41,7 @@ export default function HomePage() {
 
       <ScrollTypography />
 
+      <HomeJourney />
       <HomeStages />
       <HomeWhy />
       <HomeHealthConnect />
@@ -49,7 +51,7 @@ export default function HomePage() {
           <div className="grid items-center gap-10 rounded-card border border-line bg-paper-50 p-8 md:grid-cols-[1.2fr_0.8fr] md:p-12">
             <div>
               <p className="eyebrow">Patient support</p>
-              <h2 id="stories-title" className="display-title mt-3 text-[clamp(2rem,3.6vw,3rem)]">
+              <h2 id="stories-title" className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">
                 Support for your next step.
               </h2>
               <p className="mt-4 max-w-[58ch] text-[1.02rem] leading-relaxed text-muted">
@@ -69,7 +71,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="impact" className="on-dark section-space scroll-mt-20 bg-forest-900" aria-labelledby="impact-title">
+      <section id="impact" className="on-dark section-space scroll-mt-20 bg-navy-900" aria-labelledby="impact-title">
         <div className="container-site">
           <SectionHeading eyebrow={IMPACT.eyebrow} title={IMPACT.title} intro={IMPACT.intro} align="center" dark />
           <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
@@ -97,11 +99,11 @@ export default function HomePage() {
               <Reveal key={voice.author} delay={index * 0.07}>
                 <figure className="flex h-full flex-col justify-between rounded-card border border-line bg-paper-50 p-7">
                   <Quote className="h-7 w-7 text-orange-500" aria-hidden="true" />
-                  <blockquote className="mt-4 text-[1.02rem] leading-relaxed text-forest-800">
+                  <blockquote className="mt-4 text-[1.02rem] leading-relaxed text-navy-800">
                     {voice.quote}
                   </blockquote>
                   <figcaption className="mt-6 border-t border-line pt-4">
-                    <span className="block text-[0.95rem] font-bold text-forest-900">{voice.author}</span>
+                    <span className="block text-[0.95rem] font-bold text-navy-900">{voice.author}</span>
                     <span className="block text-[0.82rem] text-muted">{voice.role}</span>
                   </figcaption>
                 </figure>

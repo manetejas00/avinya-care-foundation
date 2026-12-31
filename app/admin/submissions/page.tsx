@@ -181,8 +181,8 @@ export default function AdminSubmissionsPage() {
               {filtered.slice(0, visible).map((item) => (
                 <tr key={item.id}>
                   <Td><Badge tone={item.formType === 'donation' ? 'orange' : 'green'}>{submissionTypeLabel(item.formType)}</Badge></Td>
-                  <Td className="font-mono text-[0.78rem] text-forest-900">{item.id}</Td>
-                  <Td className="font-semibold text-forest-900">{item.name || '—'}</Td>
+                  <Td className="font-mono text-[0.78rem] text-navy-900">{item.id}</Td>
+                  <Td className="font-semibold text-navy-900">{item.name || '—'}</Td>
                   <Td className="text-muted">
                     {item.email ? <span className="block break-all">{item.email}</span> : null}
                     {item.phone ? <span className="block">{item.phone}</span> : null}

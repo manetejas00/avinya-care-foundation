@@ -7,16 +7,16 @@ export function Badge({
   ...props
 }: React.HTMLAttributes<HTMLSpanElement> & { tone?: 'navy' | 'green' | 'orange' | 'neutral' | 'onDark' }) {
   const tones: Record<string, string> = {
-    navy: 'bg-forest-50 text-forest-800 border-forest-100',
-    green: 'bg-sage-50 text-sage-800 border-sage-100',
+    navy: 'bg-orange-50 text-orange-700 border-orange-100',
+    green: 'bg-[#eef8ec] text-[#2f8f28] border-[#abefc6]',
     orange: 'bg-orange-50 text-orange-700 border-orange-100',
-    neutral: 'bg-white text-muted border-line',
-    onDark: 'bg-white/10 text-white border-white/20',
+    neutral: 'bg-[#f1f5f6] text-[#40565e] border-[#dee8ea]',
+    onDark: 'bg-white/12 text-white border-white/20',
   };
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[0.75rem] font-semibold',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.76rem] font-bold leading-none',
         tones[tone],
         className,
       )}

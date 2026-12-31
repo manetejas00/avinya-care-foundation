@@ -25,17 +25,17 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])) }}
       />
 
-      <section className="on-dark relative overflow-hidden bg-forest-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(28,114,88,.35),transparent_55%)]" aria-hidden="true" />
+      <section className="on-dark page-hero relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(242,107,15,.35),transparent_55%)]" aria-hidden="true" />
         <div className="container-site relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <p className="eyebrow">{ABOUT_HERO.eyebrow}</p>
-            <h1 className="display-title mt-4 text-[clamp(2.6rem,5.4vw,4.6rem)] text-white">
+            <h1 className="display-title mt-4 text-[clamp(1.9rem,3.6vw,2.7rem)] text-white">
               {ABOUT_HERO.titleLines[0]}
               <br />
-              with <em className="font-medium not-italic text-orange-500">connection.</em>
+              with <span className="text-orange-500">connection.</span>
             </h1>
-            <p className="mt-6 font-display text-[1.3rem] leading-snug text-white/90">
+            <p className="mt-6 font-extrabold text-[1.05rem] leading-snug text-white/90">
               {ABOUT_HERO.intro[0]}
               <br />
               {ABOUT_HERO.intro[1]}
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/assistance"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-orange-700 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-orange-600"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-orange-500 px-6 text-[0.95rem] font-bold text-white shadow-[0_6px_16px_rgba(242,107,15,.28)] transition-colors hover:bg-orange-600"
               >
                 Find support <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -71,7 +71,7 @@ export default function AboutPage() {
                     <span className="block text-[0.78rem] font-semibold text-orange-500">
                       {label.index}
                     </span>
-                    <span className="mt-1 block font-display text-[1.15rem] text-white">{label.label}</span>
+                    <span className="mt-1 block font-extrabold text-[1rem] text-white">{label.label}</span>
                   </div>
                 ))}
               </div>
@@ -85,7 +85,7 @@ export default function AboutPage() {
         <div className="container-site grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <p className="eyebrow">{ABOUT_PURPOSE.eyebrow}</p>
-            <h2 className="display-title mt-3 text-[clamp(2rem,3.4vw,2.8rem)]">{ABOUT_PURPOSE.title}</h2>
+            <h2 className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">{ABOUT_PURPOSE.title}</h2>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="prose-editorial text-[1.02rem]">
@@ -94,7 +94,7 @@ export default function AboutPage() {
               ))}
               <Link
                 href={ABOUT_PURPOSE.linkHref}
-                className="mt-5 inline-flex items-center gap-1.5 font-bold text-sage-700 no-underline transition-colors hover:text-forest-900"
+                className="mt-5 inline-flex items-center gap-1.5 font-bold text-blue-700 no-underline transition-colors hover:text-navy-900"
               >
                 {ABOUT_PURPOSE.linkLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -107,22 +107,22 @@ export default function AboutPage() {
         <div className="container-site">
           <Reveal>
             <p className="eyebrow">{ABOUT_SERVICES.eyebrow}</p>
-            <h2 className="display-title mt-3 text-[clamp(2rem,3.6vw,3rem)]">{ABOUT_SERVICES.title}</h2>
+            <h2 className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">{ABOUT_SERVICES.title}</h2>
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {ABOUT_SERVICES.cards.map((card, index) => (
               <Reveal key={card.number} delay={index * 0.06}>
                 <Link
                   href={card.href}
-                  className="group flex h-full flex-col rounded-card border border-line bg-paper-50 p-7 transition hover:-translate-y-0.5 hover:border-forest-900/25 hover:bg-white hover:shadow-soft"
+                  className="group flex h-full flex-col rounded-card border border-line bg-white p-5 shadow-soft transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-0.5 hover:border-orange-100 hover:shadow-lift"
                 >
-                  <span className="flex items-center justify-between text-[0.85rem] font-semibold text-muted">
+                  <span className="flex items-center justify-between text-[0.72rem] font-extrabold uppercase tracking-[0.09em] text-orange-700">
                     {card.number}
-                    <ArrowUpRight className="h-4 w-4 text-sage-700 transition group-hover:text-forest-900" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-blue-700 transition group-hover:text-navy-900" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 font-display text-[1.6rem] leading-tight text-forest-900">{card.title}</h3>
+                  <h3 className="mt-5 font-extrabold text-[1.15rem] leading-tight text-navy-900">{card.title}</h3>
                   <p className="mt-3 flex-1 text-[0.94rem] leading-relaxed text-muted">{card.description}</p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-[0.88rem] font-bold text-sage-700 transition group-hover:text-forest-900">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[0.86rem] font-bold text-blue-700 transition group-hover:text-orange-700">
                     {card.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </Link>
@@ -132,11 +132,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-space bg-forest-900 on-dark">
+      <section className="section-space bg-navy-900 on-dark">
         <div className="container-site grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <p className="eyebrow">{ABOUT_VALUES.eyebrow}</p>
-            <h2 className="display-title mt-3 text-[clamp(2.2rem,4vw,3.2rem)] text-white">
+            <h2 className="display-title mt-3 text-[clamp(1.6rem,2.8vw,2.1rem)] text-white">
               {ABOUT_VALUES.titleLines[0]}
               <br />
               {ABOUT_VALUES.titleLines[1]}
@@ -147,9 +147,9 @@ export default function AboutPage() {
             {ABOUT_VALUES.values.map((value, index) => (
               <Reveal key={value.number} delay={index * 0.06}>
                 <article className="flex gap-5 rounded-card border border-white/12 bg-white/[0.04] p-6">
-                  <span className="font-display text-[1.8rem] leading-none text-orange-500">{value.number}</span>
+                  <span className="font-extrabold text-[1.1rem] leading-none text-orange-500">{value.number}</span>
                   <div>
-                    <h3 className="font-display text-[1.35rem] leading-tight text-white">{value.title}</h3>
+                    <h3 className="font-extrabold text-[1.05rem] leading-tight text-white">{value.title}</h3>
                     <p className="mt-1.5 text-[0.93rem] leading-relaxed text-white/70">{value.description}</p>
                   </div>
                 </article>
@@ -163,7 +163,7 @@ export default function AboutPage() {
         <div className="container-narrow text-center">
           <Reveal>
             <p className="eyebrow justify-center">{ABOUT_FINAL.eyebrow}</p>
-            <h2 className="display-title mt-3 text-[clamp(2.2rem,4.2vw,3.4rem)]">
+            <h2 className="display-title mt-3 text-[clamp(1.6rem,2.8vw,2.1rem)]">
               {ABOUT_FINAL.titleLines[0]}
               <br />
               {ABOUT_FINAL.titleLines[1]}
@@ -172,7 +172,7 @@ export default function AboutPage() {
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <a
                 href={BRAND.phoneTel}
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-forest-900 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-forest-800"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-orange-500 px-6 text-[0.95rem] font-bold text-white shadow-[0_6px_16px_rgba(242,107,15,.28)] transition-colors hover:bg-orange-600"
               >
                 Call 744 744 1116 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -180,7 +180,7 @@ export default function AboutPage() {
                 href={BRAND.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-forest-900/15 bg-white px-6 text-[0.95rem] font-semibold text-forest-900 transition-colors hover:border-forest-900/35"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-blue-700/40 bg-white px-6 text-[0.95rem] font-bold text-blue-700 transition-colors hover:border-blue-700 hover:bg-blue-50"
               >
                 Message on WhatsApp <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>

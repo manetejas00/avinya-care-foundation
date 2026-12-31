@@ -25,7 +25,7 @@ export function TeamGrid() {
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <p className="eyebrow">{ABOUT_TEAM.eyebrow}</p>
-            <h2 id="team-title" className="display-title mt-3 text-[clamp(2rem,3.6vw,3rem)]">
+            <h2 id="team-title" className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">
               {ABOUT_TEAM.titleLines[0]}
               <br />
               {ABOUT_TEAM.titleLines[1]}
@@ -53,14 +53,14 @@ export function TeamGrid() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                     sizes="(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 100vw"
                   />
-                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-forest-900 shadow-sm" aria-hidden="true">
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-sm" aria-hidden="true">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </span>
                 <span className="flex flex-1 flex-col p-5">
-                  <span className="font-display text-[1.3rem] leading-tight text-forest-900">{member.name}</span>
-                  <span className="mt-1 text-[0.85rem] font-semibold text-sage-700">{member.role}</span>
-                  <span className="mt-3 text-[0.85rem] font-semibold text-forest-800 underline decoration-forest-900/20 underline-offset-4 group-hover:text-forest-900">
+                  <span className="font-extrabold text-[1.05rem] leading-tight text-navy-900">{member.name}</span>
+                  <span className="mt-1 text-[0.85rem] font-semibold text-blue-700">{member.role}</span>
+                  <span className="mt-3 text-[0.85rem] font-semibold text-navy-800 underline decoration-navy-900/20 underline-offset-4 group-hover:text-navy-900">
                     Meet {member.name.split(' ')[0]} →
                   </span>
                 </span>
@@ -103,7 +103,7 @@ export function TeamGrid() {
                   <ul className="mt-2 space-y-1.5 text-[0.9rem] text-ink">
                     {active.focus.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="mt-0.5 text-sage-600" aria-hidden="true">
+                        <span className="mt-0.5 text-blue-600" aria-hidden="true">
                           ✓
                         </span>
                         {item}
@@ -116,7 +116,7 @@ export function TeamGrid() {
                     type="button"
                     onClick={() => go(-1)}
                     aria-label="Previous team member"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:bg-paper-100"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 text-navy-900 transition-colors hover:bg-paper-100"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -127,7 +127,7 @@ export function TeamGrid() {
                     type="button"
                     onClick={() => go(1)}
                     aria-label="Next team member"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:bg-paper-100"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 text-navy-900 transition-colors hover:bg-paper-100"
                   >
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>

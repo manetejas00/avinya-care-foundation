@@ -153,7 +153,7 @@ export default function AdminLoginPage() {
             </p>
           ) : null}
           {info ? (
-            <p role="status" className="mb-4 rounded-xl border border-sage-100 bg-sage-50 px-4 py-3 text-sm font-semibold text-sage-800">
+            <p role="status" className="mb-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-800">
               {info}
             </p>
           ) : null}
@@ -191,7 +191,7 @@ export default function AdminLoginPage() {
                     type="button"
                     onClick={() => setShowPassword((value) => !value)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-1.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-forest-800 hover:bg-paper-100"
+                    className="absolute right-1.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-navy-800 hover:bg-paper-100"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
                   </button>
@@ -199,12 +199,12 @@ export default function AdminLoginPage() {
                 <FieldError id="admin-password-error" message={errors.password} />
               </div>
               <div className="flex items-center justify-between gap-3">
-                <label className="inline-flex items-center gap-2 text-sm text-forest-800">
+                <label className="inline-flex items-center gap-2 text-sm text-navy-800">
                   <input
                     type="checkbox"
                     checked={remember}
                     onChange={(event) => setRemember(event.target.checked)}
-                    className="h-4 w-4 accent-[var(--color-sage-600)]"
+                    className="h-4 w-4 accent-[var(--color-blue-600)]"
                   />
                   Remember me
                 </label>
@@ -216,7 +216,7 @@ export default function AdminLoginPage() {
                     setInfo('');
                     setErrors({});
                   }}
-                  className="text-sm font-semibold text-sage-700 underline underline-offset-4 hover:text-forest-900"
+                  className="text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-navy-900"
                 >
                   Forgot password?
                 </button>
@@ -253,7 +253,7 @@ export default function AdminLoginPage() {
                   setError('');
                   setInfo('');
                 }}
-                className="inline-flex w-full items-center justify-center gap-1.5 text-sm font-semibold text-sage-700 hover:text-forest-900"
+                className="inline-flex w-full items-center justify-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-navy-900"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to sign in
               </button>
@@ -316,7 +316,7 @@ export default function AdminLoginPage() {
         </div>
 
         <p className="mt-5 text-center text-[0.82rem] text-muted">
-          <Link href="/" className="font-semibold text-sage-700 underline-offset-4 hover:underline">
+          <Link href="/" className="font-semibold text-blue-700 underline-offset-4 hover:underline">
             ← Back to website
           </Link>
         </p>

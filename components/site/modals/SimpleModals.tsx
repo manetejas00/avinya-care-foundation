@@ -144,9 +144,9 @@ export function SupportModal({ onClose }: BaseModalProps) {
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 aria-invalid={state.errors.message ? 'true' : undefined}
-                aria-describedby={state.errors.message ? 'support-message-error' : undefined}
+                aria-describedby={state.errors.message ? 'support-mesblue-error' : undefined}
               />
-              <FieldError id="support-message-error" message={state.errors.message} />
+              <FieldError id="support-mesblue-error" message={state.errors.message} />
             </div>
             <Button type="submit" variant="accent" size="lg" className="w-full" disabled={state.submitting} aria-busy={state.submitting}>
               {state.submitting ? 'Sending request…' : 'Request a callback →'}
@@ -216,9 +216,9 @@ export function ContactModal({ onClose }: BaseModalProps) {
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 aria-invalid={state.errors.message ? 'true' : undefined}
-                aria-describedby={state.errors.message ? 'contact-modal-message-error' : undefined}
+                aria-describedby={state.errors.message ? 'contact-modal-mesblue-error' : undefined}
               />
-              <FieldError id="contact-modal-message-error" message={state.errors.message} />
+              <FieldError id="contact-modal-mesblue-error" message={state.errors.message} />
             </div>
             <Button type="submit" variant="accent" size="lg" className="w-full" disabled={state.submitting} aria-busy={state.submitting}>
               {state.submitting ? 'Sending message…' : 'Send message →'}
@@ -314,7 +314,7 @@ export function CsrModal({ onClose }: BaseModalProps) {
                 loading="lazy"
               />
               <p className="text-[0.82rem] leading-relaxed text-muted">
-                <strong className="text-forest-900">Approved CSR entity</strong>
+                <strong className="text-navy-900">Approved CSR entity</strong>
                 <br />
                 Officially registered for CSR implementation (CSR00100988).
               </p>
@@ -513,9 +513,9 @@ export function FeedbackModal({ onClose }: BaseModalProps) {
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 aria-invalid={state.errors.message ? 'true' : undefined}
-                aria-describedby={state.errors.message ? 'feedback-message-error' : undefined}
+                aria-describedby={state.errors.message ? 'feedback-mesblue-error' : undefined}
               />
-              <FieldError id="feedback-message-error" message={state.errors.message} />
+              <FieldError id="feedback-mesblue-error" message={state.errors.message} />
             </div>
             <Button type="submit" variant="accent" size="lg" className="w-full" disabled={state.submitting} aria-busy={state.submitting}>
               {state.submitting ? 'Submitting feedback…' : 'Submit feedback →'}
@@ -547,20 +547,20 @@ export function GuideModal({ onClose, topic = 'Health Awareness Toolkit' }: Base
         wide
       >
         <div id="guide-print-area" className="prose-editorial text-[0.95rem]">
-          <div className="brand flex items-center gap-3 border-b-2 border-forest-900 pb-3">
+          <div className="brand flex items-center gap-3 border-b-2 border-navy-900 pb-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/logo-emblem.png" alt="" width={40} height={40} className="h-10 w-10" />
             <div>
-              <strong className="block text-base text-forest-900">Avinya Care Foundation</strong>
+              <strong className="block text-base text-navy-900">Avinya Care Foundation</strong>
               <span className="text-[0.8rem] font-semibold text-muted">{topic} checklist</span>
             </div>
           </div>
           <p className="mt-4">{GUIDE_INTRO}</p>
-          <h3 className="mt-5 text-[0.95rem] font-bold text-forest-900">Recommended screening checklist</h3>
+          <h3 className="mt-5 text-[0.95rem] font-bold text-navy-900">Recommended screening checklist</h3>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             {GUIDE_SECTIONS.map((section) => (
               <li key={section.heading}>
-                <strong className="text-forest-900">{section.heading}:</strong> {section.item}
+                <strong className="text-navy-900">{section.heading}:</strong> {section.item}
               </li>
             ))}
           </ul>
@@ -569,7 +569,7 @@ export function GuideModal({ onClose, topic = 'Health Awareness Toolkit' }: Base
 
         {state.result.stage === 'success' ? (
           <div className="mt-6 space-y-3" role="status">
-            <p className="rounded-xl border border-sage-100 bg-sage-50 px-4 py-3 text-sm text-sage-800">
+            <p className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">
               Your checklist is ready to download. Reference:{' '}
               <strong className="font-mono">{state.result.submissionId}</strong>
             </p>
@@ -605,7 +605,7 @@ export function GuideModal({ onClose, topic = 'Health Awareness Toolkit' }: Base
             </Button>
             <p className="text-center text-[0.78rem] text-muted">
               Need help now? Call{' '}
-              <a href={BRAND.phoneTel} className="font-semibold text-forest-900 underline underline-offset-2">
+              <a href={BRAND.phoneTel} className="font-semibold text-navy-900 underline underline-offset-2">
                 {BRAND.phoneDisplay}
               </a>
             </p>

@@ -92,10 +92,10 @@ export function TestBookingModal({ test, onClose }: TestBookingModalProps) {
         kicker="Diagnostic booking enquiry"
         wide
       >
-        <div className="mb-5 rounded-xl border border-sage-100 bg-sage-50 px-4 py-3">
-          <p className="text-[0.8rem] font-semibold text-sage-700">Selected diagnostic package</p>
-          <p className="mt-1 font-display text-lg text-forest-900">{test.name}</p>
-          <p className="text-[0.88rem] font-semibold text-forest-800">
+        <div className="mb-5 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3">
+          <p className="text-[0.8rem] font-semibold text-blue-700">Selected diagnostic package</p>
+          <p className="mt-1 font-extrabold text-[1rem] text-navy-900">{test.name}</p>
+          <p className="text-[0.88rem] font-semibold text-navy-800">
             Package price: {formatCurrency(test.price)} — listed price; confirm charges
           </p>
         </div>
@@ -127,7 +127,7 @@ export function TestBookingModal({ test, onClose }: TestBookingModalProps) {
               <p className="mt-2">
                 Contact and booking details are used to arrange the service and may be shared with the assigned
                 laboratory or clinician.{' '}
-                <Link href="/privacy" className="font-semibold text-sage-700 underline underline-offset-2 hover:text-forest-900">
+                <Link href="/privacy" className="font-semibold text-blue-700 underline underline-offset-2 hover:text-navy-900">
                   Privacy notice
                 </Link>
                 .
@@ -147,8 +147,8 @@ export function TestBookingModal({ test, onClose }: TestBookingModalProps) {
                     key={option.value}
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border-1.5 p-3.5 transition ${
                       collectionMethod === option.value
-                        ? 'border-sage-600 bg-sage-50'
-                        : 'border-line bg-white hover:border-forest-900/30'
+                        ? 'border-blue-600 bg-blue-50'
+                        : 'border-line bg-white hover:border-navy-900/30'
                     }`}
                     style={{ borderWidth: '1.5px' }}
                   >
@@ -158,10 +158,10 @@ export function TestBookingModal({ test, onClose }: TestBookingModalProps) {
                       value={option.value}
                       checked={collectionMethod === option.value}
                       onChange={() => setCollectionMethod(option.value)}
-                      className="mt-0.5 h-4 w-4 accent-[var(--color-sage-600)]"
+                      className="mt-0.5 h-4 w-4 accent-[var(--color-blue-600)]"
                     />
                     <span>
-                      <strong className="block text-sm text-forest-900">{option.title}</strong>
+                      <strong className="block text-sm text-navy-900">{option.title}</strong>
                       <span className="block text-[0.76rem] text-muted">{option.note}</span>
                     </span>
                   </label>

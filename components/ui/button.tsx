@@ -8,17 +8,17 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-forest-900 text-white hover:bg-forest-800 shadow-[0_10px_24px_-10px_rgba(13,42,32,.5)]',
-        accent: 'bg-orange-700 text-white hover:bg-orange-800 shadow-[0_10px_24px_-10px_rgba(179,74,14,.55)]',
-        outline: 'border border-forest-900/15 bg-white/70 text-forest-900 hover:border-forest-900/35 hover:bg-white',
-        ghost: 'text-forest-900 hover:bg-forest-900/5',
-        onDark: 'border border-white/25 bg-white/5 text-white hover:border-white/50 hover:bg-white/10',
-        link: 'rounded-none p-0 text-sage-700 underline underline-offset-4 hover:text-forest-900',
+        primary: 'bg-orange-500 text-white hover:bg-orange-600 shadow-[0_6px_16px_rgba(242,107,15,.28)]',
+        accent: 'bg-orange-500 text-white hover:bg-orange-600 shadow-[0_6px_16px_rgba(242,107,15,.28)]',
+        outline: 'border border-blue-700/40 bg-white text-blue-700 hover:border-blue-700 hover:bg-blue-50 hover:text-blue-800 shadow-[0_10px_24px_-18px_rgba(11,28,63,.45)]',
+        ghost: 'border border-line bg-transparent text-ink hover:border-orange-200 hover:bg-orange-50 hover:text-navy-900',
+        onDark: 'border border-white/35 bg-white/14 text-white hover:border-white/55 hover:bg-white/24',
+        link: 'rounded-none p-0 text-blue-700 underline underline-offset-4 hover:text-blue-800',
       },
       size: {
-        sm: 'h-9 px-4 text-[0.82rem]',
-        md: 'h-11 px-5 text-[0.92rem]',
-        lg: 'h-13 px-7 text-base',
+        sm: 'h-9 px-3.5 text-[0.82rem]',
+        md: 'h-11 px-4 text-[0.92rem]',
+        lg: 'h-[52px] rounded-[14px] px-6 text-base',
         icon: 'h-11 w-11 shrink-0',
       },
     },

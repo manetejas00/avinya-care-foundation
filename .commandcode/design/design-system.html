@@ -6,18 +6,18 @@
 <title>Avinya Care Foundation — Design System</title>
 <style>
   :root {
-    --forest-950:#071a13; --forest-900:#0d2a20; --forest-800:#123a2d; --forest-700:#184c3b;
-    --sage-700:#2f6f57; --sage-600:#3c8168; --sage-100:#dcece3; --sage-50:#f0f7f3;
-    --orange-700:#b34a0e; --orange-500:#f47528; --orange-50:#fef4ec;
-    --paper-50:#fbf8f2; --paper-100:#f4efe4; --paper-200:#e9e2d2; --line:#e5ddcd;
-    --ink:#16281f; --muted:#5b6a60; --radius:16px;
-    --shadow-soft:0 1px 2px rgba(13,42,32,.05),0 12px 28px -16px rgba(13,42,32,.16);
+    --navy-950:#0b1c3f; --navy-900:#0b1c3f; --navy-800:#122a58; --navy-700:#16366e;
+    --blue-700:#0b4ea2; --blue-600:#0f5cc0; --blue-100:#e8f0fb; --blue-50:#f3f8ff;
+    --orange-700:#c2520a; --orange-600:#d95d06; --orange-500:#f26b0f; --orange-50:#fff4ea;
+    --paper-50:#fbf9f6; --paper-100:#f6f1ec; --paper-200:#efe7df; --line:#e8dfd5;
+    --ink:#111c36; --muted:#5c6678; --radius:14px;
+    --shadow-soft:0 2px 6px rgba(11,28,63,.07);
     --ease:cubic-bezier(.23,1,.32,1);
   }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper-50); color:var(--ink); font-family:"Manrope","Segoe UI",system-ui,sans-serif; line-height:1.6; }
+  body { margin:0; background:var(--paper-50); color:var(--ink); font-family:"Inter","Segoe UI",system-ui,sans-serif; line-height:1.6; }
   .wrap { max-width:1080px; margin:0 auto; padding:48px 24px 80px; }
-  header.hero { background:var(--forest-950); color:#fff; padding:72px 24px; }
+  header.hero { background:var(--navy-950); color:#fff; padding:72px 24px; }
   header.hero .wrap { padding:0; }
   .display { font-family:"Newsreader",Georgia,serif; font-weight:500; letter-spacing:-.015em; line-height:1.08; }
   h1.display { font-size:clamp(2.6rem,5.4vw,4.2rem); margin:8px 0 12px; color:#fff; }
@@ -34,22 +34,22 @@
   .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 20px; border-radius:10px; font-weight:600; font-size:.92rem; border:1px solid transparent; cursor:pointer; transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease); }
   .btn:active { scale:.97; }
-  .btn.primary { background:var(--forest-900); color:#fff; }
+  .btn.primary { background:var(--navy-900); color:#fff; }
   .btn.accent { background:var(--orange-700); color:#fff; }
-  .btn.outline { background:#fff; border-color:rgba(13,42,32,.15); color:var(--forest-900); }
-  .btn.onDark { background:var(--forest-900); color:#fff; border-color:rgba(255,255,255,.25); }
-  .dark-panel { background:var(--forest-950); border-radius:var(--radius); padding:24px; }
+  .btn.outline { background:#fff; border-color:rgba(13,42,32,.15); color:var(--navy-900); }
+  .btn.onDark { background:var(--navy-900); color:#fff; border-color:rgba(255,255,255,.25); }
+  .dark-panel { background:var(--navy-950); border-radius:var(--radius); padding:24px; }
   .field { display:grid; gap:6px; max-width:340px; font-size:.9rem; }
-  .field label { font-weight:600; font-size:.82rem; color:var(--forest-800); }
+  .field label { font-weight:600; font-size:.82rem; color:var(--navy-800); }
   .field input { border:1.5px solid var(--paper-200); border-radius:10px; padding:10px 14px; font-size:16px; font-family:inherit; background:#fff; }
-  .field input:focus-visible { outline:3px solid var(--forest-900); outline-offset:2px; }
-  .badge { display:inline-flex; padding:2px 8px; border-radius:6px; border:1px solid var(--sage-100); background:var(--sage-50); color:var(--sage-700); font-size:.75rem; font-weight:600; }
+  .field input:focus-visible { outline:3px solid var(--navy-900); outline-offset:2px; }
+  .badge { display:inline-flex; padding:2px 8px; border-radius:6px; border:1px solid var(--blue-100); background:var(--blue-50); color:var(--blue-700); font-size:.75rem; font-weight:600; }
   .badge.orange { background:var(--orange-50); border-color:#fde6d5; color:var(--orange-700); }
   .card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow-soft); }
   .swatch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
-  pre { background:var(--forest-900); color:#e3ece6; padding:16px; border-radius:14px; overflow:auto; font-size:.82rem; }
-  a { color:var(--sage-700); }
-  :focus-visible { outline:3px solid var(--forest-900); outline-offset:2px; }
+  pre { background:var(--navy-900); color:#e3ece6; padding:16px; border-radius:14px; overflow:auto; font-size:.82rem; }
+  a { color:var(--blue-700); }
+  :focus-visible { outline:3px solid var(--navy-900); outline-offset:2px; }
   footer { margin-top:48px; color:var(--muted); font-size:.85rem; }
 </style>
 </head>
@@ -65,29 +65,29 @@
 <div class="wrap">
   <section>
     <h2 class="display">Colour tokens</h2>
-    <p class="lead">Warm ivory surfaces, deep forest green for ink and primary actions, sage as the supporting green, brand orange as a rare accent (under 10% of the surface).</p>
+    <p class="lead">Off-white surfaces, brand navy ink and dark bands, brand orange primary actions, brand blue links and secondary buttons (aligned with Avinya Diagnostics).</p>
     <div class="swatches">
-      <div class="swatch"><div class="chip" style="background:var(--forest-950)"></div><div class="meta"><strong>forest-950</strong>#071a13</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--forest-900)"></div><div class="meta"><strong>forest-900</strong>#0d2a20</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--forest-800)"></div><div class="meta"><strong>forest-800</strong>#123a2d</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--sage-700)"></div><div class="meta"><strong>sage-700</strong>#2f6f57</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--sage-600)"></div><div class="meta"><strong>sage-600</strong>#3c8168</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--orange-500)"></div><div class="meta"><strong>orange-500</strong>#f47528</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--orange-700)"></div><div class="meta"><strong>orange-700</strong>#b34a0e</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--paper-50)"></div><div class="meta"><strong>paper-50</strong>#fbf8f2</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--paper-200)"></div><div class="meta"><strong>paper-200</strong>#e9e2d2</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--sage-50)"></div><div class="meta"><strong>sage-50</strong>#f0f7f3</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--orange-50)"></div><div class="meta"><strong>orange-50</strong>#fef4ec</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--muted)"></div><div class="meta"><strong>muted</strong>#5b6a60</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--navy-950)"></div><div class="meta"><strong>navy-950</strong>#0b1c3f</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--navy-900)"></div><div class="meta"><strong>navy-900</strong>#0b1c3f</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--navy-800)"></div><div class="meta"><strong>navy-800</strong>#122a58</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--blue-700)"></div><div class="meta"><strong>blue-700</strong>#0b4ea2</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--blue-600)"></div><div class="meta"><strong>blue-600</strong>#0f5cc0</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--orange-500)"></div><div class="meta"><strong>orange-500</strong>#f26b0f</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--orange-700)"></div><div class="meta"><strong>orange-700</strong>#c2520a</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--paper-50)"></div><div class="meta"><strong>paper-50</strong>#fbf9f6</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--paper-200)"></div><div class="meta"><strong>paper-200</strong>#efe7df</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--blue-50)"></div><div class="meta"><strong>blue-50</strong>#f3f8ff</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--orange-50)"></div><div class="meta"><strong>orange-50</strong>#fff4ea</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--muted)"></div><div class="meta"><strong>muted</strong>#5c6678</div></div>
     </div>
   </section>
 
   <section>
     <h3>Typography</h3>
     <div class="type-card">
-      <p class="eyebrow" style="color:var(--sage-700)">Eyebrow · 0.85rem · semibold · sentence case</p>
-      <p class="display" style="font-size:clamp(2rem,4vw,3rem); margin:8px 0">Display title · Newsreader 500</p>
-      <p style="max-width:62ch; color:var(--muted); margin:0">Body copy · Manrope 400–600, 60–75ch measure. Calm, precise, empathetic language. Medical disclaimers remain visible wherever diagnostic content appears.</p>
+      <p class="eyebrow" style="color:var(--blue-700)">Eyebrow · 0.72rem · extrabold · uppercase · orange</p>
+      <p class="display" style="font-size:clamp(2rem,4vw,3rem); margin:8px 0">Heading · Inter 800</p>
+      <p style="max-width:62ch; color:var(--muted); margin:0">Body copy · Inter 400–600, 60–75ch measure. Calm, precise, empathetic language. Medical disclaimers remain visible wherever diagnostic content appears.</p>
     </div>
   </section>
 
@@ -124,11 +124,11 @@
     <h3>Surfaces, radius &amp; elevation</h3>
     <div class="swatch-grid">
       <div class="card">
-        <p class="eyebrow" style="color:var(--sage-700)">Card</p>
+        <p class="eyebrow" style="color:var(--blue-700)">Card</p>
         <p class="display" style="font-size:1.6rem; margin:8px 0">Education, not diagnosis.</p>
-        <p style="color:var(--muted); margin:0; font-size:.92rem">Radius 1rem, 1px warm border, soft forest-tinted shadow. Hover lifts with <code>--shadow-lift</code> and -2px translate.</p>
+        <p style="color:var(--muted); margin:0; font-size:.92rem">Radius 14px, 1px warm border, soft navy-tinted shadow. Hover lifts with <code>--shadow-lift</code> and -2px translate.</p>
       </div>
-      <div style="background:var(--forest-950); color:#fff; border-radius:var(--radius); padding:24px">
+      <div style="background:var(--navy-950); color:#fff; border-radius:var(--radius); padding:24px">
         <p class="eyebrow">Dark section (.on-dark)</p>
         <p class="display" style="font-size:1.6rem; margin:8px 0; color:#fff">No one should face a health crisis alone.</p>
         <p style="color:rgba(255,255,255,.72); margin:0; font-size:.92rem">Orange 500 text/focus on forest gives 6:1+ contrast; body white at 70–80% opacity.</p>

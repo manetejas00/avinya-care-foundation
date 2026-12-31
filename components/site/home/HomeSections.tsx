@@ -58,71 +58,159 @@ const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>>
 
 export function HomeHero() {
   const { open } = useModal();
+  const [titleFirst, titleRest] = HERO.title.split(' a health crisis');
 
   return (
-    <section className="on-dark relative overflow-hidden bg-forest-950 text-white">
-      <HeroVideo />
-      <div className="container-site relative z-10 pb-16 pt-14 md:pt-20 lg:pb-24 lg:pt-24">
-        <div className="grid items-end gap-12 lg:grid-cols-[1.18fr_0.82fr]">
+    <section
+      className="relative overflow-hidden border-b border-navy-900/[0.07] bg-[linear-gradient(180deg,#fcfdff_0%,#f2f6fc_100%)]"
+      aria-labelledby="hero-title"
+    >
+      <div
+        className="pointer-events-none absolute -right-40 -top-48 h-[540px] w-[680px] rounded-full bg-[radial-gradient(circle,rgba(242,107,15,.12),transparent_62%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -left-48 bottom-[-220px] h-[520px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(11,78,162,.1),transparent_60%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute right-[16%] top-[34%] hidden h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(58,157,50,.08),transparent_62%)] lg:block"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-36 -top-48 h-[520px] w-[520px] rounded-full border border-blue-700/10"
+        aria-hidden="true"
+      />
+
+      <div className="container-site relative z-10 grid items-center gap-[clamp(2rem,4.5vw,4.2rem)] py-[clamp(2.6rem,5vw,4.4rem)] lg:grid-cols-[1.04fr_0.96fr]">
+        <div className="min-w-0">
           <HeroReveal>
-            <p className="inline-flex items-center gap-2 rounded-[10px] border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.8rem] font-semibold text-white/90">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/logo-emblem.png" alt="" width={22} height={22} className="h-[1.35rem] w-[1.35rem] rounded-full" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-navy-900/10 bg-navy-900/5 px-3.5 py-1.5 text-[0.78rem] font-bold uppercase tracking-[0.065em] text-navy-900">
+              <span className="h-[7px] w-[7px] rounded-full bg-[#3a9d32] shadow-[0_0_0_4px_rgba(58,157,50,.16)]" aria-hidden="true" />
               {HERO.eyebrow}
-            </p>
-            <h1 className="display-title mt-6 text-[clamp(2.7rem,5.6vw,5rem)] leading-[1.02] text-white">
-              {HERO.title}
+            </span>
+          </HeroReveal>
+          <HeroReveal delay={0.1}>
+            <h1
+              id="hero-title"
+              className="mt-4 text-[clamp(2.35rem,4.5vw,4.05rem)] font-extrabold leading-[1.06] tracking-[-0.032em] text-navy-900"
+            >
+              {titleRest !== undefined ? (
+                <>
+                  {titleFirst}{' '}
+                  <span className="block text-orange-500">a health crisis{titleRest}</span>
+                </>
+              ) : (
+                HERO.title
+              )}
             </h1>
-            <p className="mt-6 max-w-[46ch] text-[1.06rem] leading-relaxed text-white/80">{HERO.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button variant="accent" size="lg" onClick={() => open('support')}>
+          </HeroReveal>
+          <HeroReveal delay={0.18}>
+            <p className="mt-4 max-w-[34rem] text-[clamp(1rem,1.2vw,1.12rem)] leading-relaxed text-[#41536d]">
+              {HERO.intro}
+            </p>
+          </HeroReveal>
+          <HeroReveal delay={0.26}>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button variant="primary" size="lg" onClick={() => open('support')}>
                 Get medical help
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
               </Button>
-              <Button variant="onDark" size="lg" onClick={() => open('donate', { amount: 1000 })}>
+              <Button variant="outline" size="lg" onClick={() => open('donate', { amount: 1000 })}>
                 Support us
               </Button>
             </div>
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.85rem] text-white/65">
-              <a href={BRAND.phoneTel} className="inline-flex items-center gap-2 font-semibold text-white hover:text-orange-500">
-                <Phone className="h-4 w-4 text-orange-500" aria-hidden="true" />
-                {BRAND.phoneDisplay}
-              </a>
-              <span>{BRAND.region}</span>
+          </HeroReveal>
+          <HeroReveal delay={0.34}>
+            <div className="mt-7 flex max-w-[30rem] items-center gap-3 rounded-2xl border border-navy-900/[0.08] bg-white/80 px-4 py-3 shadow-[0_12px_30px_-22px_rgba(11,28,63,.45)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3a9d32]/[0.12] text-[#2f8f28]">
+                <HeartPulse className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 leading-tight">
+                <strong className="block text-[0.95rem] font-bold text-navy-900">
+                  Support for patients and caregivers
+                </strong>
+                <small className="block text-[0.82rem] text-muted">
+                  {BRAND.region} · {BRAND.phoneDisplay}
+                </small>
+              </span>
             </div>
           </HeroReveal>
+        </div>
 
-          <div className="grid gap-2.5">
-            <p className="eyebrow">Along the care journey</p>
-            {HERO.frames.map((frame, index) => (
-              <HeroReveal key={frame.step} delay={0.14 + index * 0.06}>
-                <button
-                  type="button"
-                  onClick={() =>
-                    open(frame.modal as ModalName, {
-                      topic: 'topic' in frame ? frame.topic : undefined,
-                      amount: 'amount' in frame ? frame.amount : undefined,
-                    })
-                  }
-                  className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3.5 text-left backdrop-blur-sm transition-colors hover:border-orange-500/70 hover:bg-white/10"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-[0.78rem] font-semibold text-orange-500">
-                      {frame.step}
-                    </span>
-                    <span className="mt-1 block font-display text-[1.06rem] leading-snug text-white">{frame.title}</span>
-                    <span className="mt-0.5 block text-[0.78rem] text-white/60">{frame.action}</span>
-                  </span>
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-white/80 transition group-hover:border-orange-500 group-hover:text-orange-500"
-                    aria-hidden="true"
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </button>
-              </HeroReveal>
-            ))}
-          </div>
+        <div className="min-w-0 pb-4">
+          <HeroReveal delay={0.16}>
+            <figure className="relative m-0 rounded-[28px] bg-white p-2.5 shadow-[0_34px_70px_-34px_rgba(11,28,63,.5),0_12px_28px_-18px_rgba(11,28,63,.28)]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-navy-900">
+                <HeroVideo />
+              </div>
+            </figure>
+          </HeroReveal>
+          <HeroReveal delay={0.4}>
+            <div className="relative z-10 mx-2 -mt-7 flex max-w-[340px] items-center gap-3 rounded-2xl border border-navy-900/[0.07] bg-white px-4 py-3 shadow-[0_22px_44px_-22px_rgba(11,28,63,.5)] sm:absolute sm:-bottom-3 sm:left-[-18px] sm:mx-0 sm:-mt-0">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/[0.12] text-orange-500">
+                <Handshake className="h-[19px] w-[19px]" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <strong className="block text-[0.9rem] leading-tight text-navy-900">
+                  Care starts with connection
+                </strong>
+                <small className="mt-0.5 block text-[0.78rem] leading-snug text-muted">
+                  Awareness, care navigation and community support
+                </small>
+              </div>
+            </div>
+          </HeroReveal>
+          <p className="mt-3 text-right text-[0.72rem] text-[#7a8aa0] sm:absolute sm:-bottom-6 sm:right-1 sm:mt-0">
+            Illustrative visual · {BRAND.nameCompact}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeJourney() {
+  const { open } = useModal();
+
+  return (
+    <section className="border-b border-line bg-white py-[clamp(2.8rem,5vw,4rem)]" aria-label="Along the care journey">
+      <div className="container-site">
+        <SectionHeading
+          eyebrow="Along the care journey"
+          title={
+            <>
+              Five ways we stay <span className="text-orange-500">beside you.</span>
+            </>
+          }
+          intro="From the first question to long-term support, choose the step that fits where you are today."
+        />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {HERO.frames.map((frame, index) => (
+            <Reveal key={frame.step} delay={index * 0.05}>
+              <button
+                type="button"
+                onClick={() =>
+                  open(frame.modal as ModalName, {
+                    topic: 'topic' in frame ? frame.topic : undefined,
+                    amount: 'amount' in frame ? frame.amount : undefined,
+                  })
+                }
+                className="group flex h-full w-full flex-col rounded-card border border-line bg-white p-5 text-left shadow-soft transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-0.5 hover:border-orange-100 hover:shadow-lift"
+              >
+                <span className="text-[0.72rem] font-extrabold uppercase tracking-[0.09em] text-orange-700">
+                  {frame.step}
+                </span>
+                <span className="mt-2 text-[1rem] font-extrabold leading-snug text-navy-900">
+                  {frame.title}
+                </span>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[0.85rem] font-bold text-blue-700 transition-colors group-hover:text-orange-700">
+                  {frame.action}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </button>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -139,34 +227,32 @@ export function HomeStages() {
           eyebrow="AvinyaCareFoundation initiatives"
           title={
             <>
-              Support at <em className="not-italic text-sage-700">every step</em> of the journey.
+              Support at <span className="text-orange-500">every step</span> of the journey.
             </>
           }
-          intro="AvinyaCareFoundation helps people in Vasaiâ€“Virar and Mumbai explore healthcare information and support options. Contact the team to confirm the services, eligibility, funding and providers currently available."
+          intro="AvinyaCareFoundation helps people in Vasai–Virar and Mumbai explore healthcare information and support options. Contact the team to confirm the services, eligibility, funding and providers currently available."
         />
 
-        <div className="mt-12 grid gap-x-12 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {HOME_STAGES.map((stage, index) => {
             const Icon = STAGE_ICONS[stage.icon] ?? Droplet;
             return (
-              <Reveal key={stage.id} delay={index * 0.04} className="border-t border-line py-7 first:border-t-0 md:first:border-t md:[&:nth-child(2)]:border-t-0">
-                <article className="flex gap-5">
-                  <span className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sage-100 bg-sage-50 text-sage-700">
+              <Reveal key={stage.id} delay={index * 0.04}>
+                <article className="flex h-full flex-col rounded-card border border-line bg-white p-5 shadow-soft transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-0.5 hover:border-orange-100 hover:shadow-lift">
+                  <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[11px] bg-orange-50 text-orange-500">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-[0.78rem] font-semibold text-muted">{stage.stage}</p>
-                    <h3 className="mt-1 font-display text-[1.5rem] leading-tight text-forest-900">{stage.title}</h3>
-                    <p className="mt-2 max-w-prose text-[0.95rem] leading-relaxed text-muted">{stage.description}</p>
-                    <button
-                      type="button"
-                      onClick={() => open(stage.modal as ModalName, { topic: stage.guideTopic })}
-                      className="mt-4 inline-flex items-center gap-1.5 text-[0.9rem] font-bold text-sage-700 transition-colors hover:text-forest-900"
-                    >
-                      {stage.action}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
+                  <p className="mt-3 text-[0.72rem] font-extrabold uppercase tracking-[0.09em] text-muted">{stage.stage}</p>
+                  <h3 className="mt-1 text-[1.05rem] font-extrabold leading-snug text-navy-900">{stage.title}</h3>
+                  <p className="mt-2 text-[0.88rem] leading-relaxed text-muted">{stage.description}</p>
+                  <button
+                    type="button"
+                    onClick={() => open(stage.modal as ModalName, { topic: stage.guideTopic })}
+                    className="mt-4 inline-flex items-center gap-1.5 self-start text-[0.86rem] font-bold text-blue-700 transition-colors hover:text-orange-700"
+                  >
+                    {stage.action}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
                 </article>
               </Reveal>
             );
@@ -181,7 +267,7 @@ export function HomeWhy() {
   const { open } = useModal();
 
   return (
-    <section className="on-dark section-space bg-forest-950">
+    <section className="on-dark section-space relative overflow-hidden bg-[radial-gradient(700px_320px_at_90%_10%,rgba(242,107,15,.3),transparent_60%),linear-gradient(120deg,#0b1c3f,#122a58_58%,#0b4ea2)]">
       <div className="container-site">
         <SectionHeading
           eyebrow={WHY_IT_MATTERS.eyebrow}
@@ -195,7 +281,7 @@ export function HomeWhy() {
             <Reveal key={card.tag} delay={index * 0.07}>
               <article className="h-full rounded-2xl border border-white/12 bg-white/[0.04] p-7">
                 <Badge tone="onDark">{card.tag}</Badge>
-                <h3 className="mt-4 font-display text-[2.3rem] leading-none text-white">{card.title}</h3>
+                <h3 className="mt-4 font-extrabold text-[1.35rem] leading-none text-white">{card.title}</h3>
                 <p className="mt-4 text-[0.95rem] leading-relaxed text-white/70">{card.description}</p>
               </article>
             </Reveal>
@@ -216,12 +302,12 @@ export function HomeHealthConnect() {
   const { open } = useModal();
 
   return (
-    <section id="health-connect" className="section-space scroll-mt-20 bg-paper-100">
+    <section id="health-connect" className="section-space scroll-mt-20 border-y border-line bg-white">
       <div className="container-site">
         <SectionHeading
           eyebrow="Core healthcare services"
           title="Comprehensive care, direct access"
-          intro="Connecting families in Vasaiâ€“Virar and Mumbai with subsidized specialist doctor consultations, clinician-directed diagnostic testing, and medical fundraising enquiries."
+          intro="Connecting families in Vasai–Virar and Mumbai with subsidized specialist doctor consultations, clinician-directed diagnostic testing, and medical fundraising enquiries."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -240,17 +326,17 @@ export function HomeHealthConnect() {
                   <div>
                     <div className="flex items-start justify-between gap-4">
                       <Badge tone={service.badgeTone === 'plain' ? 'neutral' : service.badgeTone}>{service.badge}</Badge>
-                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-forest-50 text-forest-800">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-[11px] bg-orange-50 text-orange-500">
                         <Icon className="h-5 w-5" />
                       </span>
                     </div>
-                    <h3 className="mt-5 font-display text-[1.6rem] leading-tight text-forest-900">{service.title}</h3>
+                    <h3 className="mt-5 font-extrabold text-[1.15rem] leading-tight text-navy-900">{service.title}</h3>
                     <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{service.description}</p>
                     <ul className="mt-5 space-y-2.5">
                       {service.points.map((point) => (
                         <li key={point} className="flex items-start gap-2.5 text-[0.88rem] leading-snug text-ink">
-                          <span className="mt-0.5 font-bold text-sage-600" aria-hidden="true">
-                            âœ“
+                          <span className="mt-0.5 font-bold text-blue-600" aria-hidden="true">
+                            ✓
                           </span>
                           <span>{point}</span>
                         </li>
@@ -326,13 +412,13 @@ export function HomeGetInvolved() {
               <article
                 className={`flex h-full flex-col justify-between rounded-2xl border p-7 ${
                   index === 0
-                    ? 'border-forest-800 bg-forest-900 text-white'
-                    : 'border-line bg-white text-forest-900 shadow-soft'
+                    ? 'border-navy-800 bg-navy-900 text-white'
+                    : 'border-line bg-white text-navy-900 shadow-soft'
                 }`}
               >
                 <div>
                   <Badge tone={index === 0 ? 'onDark' : 'green'}>{card.tag}</Badge>
-                  <h3 className={`mt-4 font-display text-[1.6rem] leading-tight ${index === 0 ? 'text-white' : 'text-forest-900'}`}>
+                  <h3 className={`mt-4 font-extrabold text-[1.15rem] leading-tight ${index === 0 ? 'text-white' : 'text-navy-900'}`}>
                     {card.title}
                   </h3>
                   <p className={`mt-3 text-[0.95rem] leading-relaxed ${index === 0 ? 'text-white/75' : 'text-muted'}`}>
@@ -423,7 +509,7 @@ export function HomeContact() {
   };
 
   return (
-    <section id="contact" className="on-dark section-space scroll-mt-20 bg-forest-950">
+    <section id="contact" className="on-dark section-space scroll-mt-20 bg-navy-950">
       <div className="container-site">
         <SectionHeading eyebrow={CONTACT.eyebrow} title={CONTACT.title} intro={CONTACT.intro} dark />
 
@@ -442,7 +528,7 @@ export function HomeContact() {
                 </span>
                 <span className="mt-1 block text-[1.35rem] font-extrabold text-white">{BRAND.phoneDisplay}</span>
                 <span className="mt-1 block text-[0.85rem] text-white/65">{BRAND.hours}</span>
-                <span className="mt-2 inline-flex items-center gap-1 text-[0.85rem] font-bold text-sage-500">
+                <span className="mt-2 inline-flex items-center gap-1 text-[0.85rem] font-bold text-blue-500">
                   Chat on WhatsApp <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </span>
@@ -483,10 +569,10 @@ export function HomeContact() {
           <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-6 md:p-8">
             {result.stage === 'success' ? (
               <div role="status" className="text-center">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-sage-500/40 bg-sage-500/10 text-3xl text-sage-500">
-                  âœ“
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-blue-500/40 bg-blue-500/10 text-3xl text-blue-500">
+                  ✓
                 </div>
-                <h3 className="font-display text-2xl text-white">Message received</h3>
+                <h3 className="font-extrabold text-[1.2rem] text-white">Message received</h3>
                 {result.greeting ? <p className="mt-2 text-white/75">{result.greeting}</p> : null}
                 <p className="mt-3 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-sm text-white/85">
                   Reference: <strong className="font-mono">{result.submissionId}</strong>
@@ -497,7 +583,7 @@ export function HomeContact() {
               </div>
             ) : result.stage === 'error' ? (
               <div role="alert" className="text-center">
-                <h3 className="font-display text-2xl text-white">Message not sent</h3>
+                <h3 className="font-extrabold text-[1.2rem] text-white">Message not sent</h3>
                 <p className="mt-3 rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
                   {result.message}
                 </p>
@@ -507,7 +593,7 @@ export function HomeContact() {
               </div>
             ) : (
               <>
-                <h3 className="font-display text-[1.6rem] text-white">Send a message</h3>
+                <h3 className="font-extrabold text-[1.15rem] text-white">Send a message</h3>
                 <p className="mt-1 text-[0.9rem] text-white/65">
                   Fill out this form and our support team will reach out promptly.
                 </p>
@@ -576,16 +662,16 @@ export function HomeContact() {
                     <Textarea
                       id="home-contact-message"
                       rows={3}
-                      placeholder="Please describe how we can assist youâ€¦"
+                      placeholder="Please describe how we can assist you…"
                       value={message}
                       onChange={(event) => setMessage(event.target.value)}
                       aria-invalid={errors.message ? 'true' : undefined}
-                      aria-describedby={errors.message ? 'home-contact-message-error' : undefined}
+                      aria-describedby={errors.message ? 'home-contact-mesblue-error' : undefined}
                     />
-                    <FieldError id="home-contact-message-error" message={errors.message} />
+                    <FieldError id="home-contact-mesblue-error" message={errors.message} />
                   </div>
                   <Button type="submit" variant="accent" size="lg" className="w-full" disabled={submitting} aria-busy={submitting}>
-                    {submitting ? 'Sending messageâ€¦' : 'Send message â†’'}
+                    {submitting ? 'Sending message…' : 'Send message →'}
                   </Button>
                   <p className="text-[0.78rem] text-white/55">
                     We use these details to respond to your request. Share only necessary information. Read the{' '}
@@ -608,27 +694,29 @@ export function HomeFinalCta() {
   const { open } = useModal();
 
   return (
-    <section className="on-dark relative overflow-hidden bg-forest-900">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(244,117,40,.16),transparent_55%)]" aria-hidden="true" />
-      <div className="container-site relative py-16 text-center md:py-20">
-        <p className="inline-flex items-center gap-2 rounded-[10px] border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.8rem] font-semibold text-white/90">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logo-emblem.png" alt="" width={22} height={22} className="h-[1.35rem] w-[1.35rem] rounded-full" />
-          {BRAND.nameCompact}
-        </p>
-        <h2 className="display-title mx-auto mt-5 max-w-3xl text-[clamp(2.2rem,4.6vw,3.8rem)] text-white">
-          {BRAND.slogan}
-        </h2>
-        <p className="mt-3 font-display text-[1.3rem] text-orange-500">Together, we create hope.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button variant="accent" size="lg" onClick={() => open('support')}>
-            Get patient support
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-          <Button variant="onDark" size="lg" onClick={() => open('donate', { amount: 2500 })}>
-            Make a difference
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
+    <section className="bg-white py-[clamp(2.4rem,5vw,4rem)]">
+      <div className="container-site">
+        <div className="relative overflow-hidden rounded-[18px] bg-[radial-gradient(560px_280px_at_92%_8%,rgba(242,107,15,.4),transparent_62%),linear-gradient(120deg,#0b1c3f,#122a58_58%,#0b4ea2)] px-7 py-9 text-white shadow-lift md:px-10">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <p className="eyebrow">{BRAND.nameCompact}</p>
+              <h2 className="display-title mt-2 text-[clamp(1.5rem,2.8vw,2.05rem)] text-white">{BRAND.slogan}</h2>
+              <p className="mt-2 text-[1.02rem] font-semibold text-[#ffb56f]">Together, we create hope.</p>
+              <p className="mt-1 max-w-[560px] text-[0.93rem] text-[#f4e2d6]">
+                Reach out for patient support or record a donation interest — the team will follow up with next steps.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Button variant="primary" size="lg" onClick={() => open('support')}>
+                Get patient support
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button variant="onDark" size="lg" onClick={() => open('donate', { amount: 2500 })}>
+                Make a difference
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

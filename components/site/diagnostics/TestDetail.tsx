@@ -36,7 +36,7 @@ export function TestDetail({ test: initialTest }: { test: DiagnosticTest }) {
       <div className="container-site py-10 md:py-14">
         <Link
           href={TEST_DETAIL_COPY.backHref}
-          className="inline-flex items-center gap-2 text-[0.85rem] font-semibold text-sage-700 transition-colors hover:text-forest-900"
+          className="inline-flex items-center gap-2 text-[0.85rem] font-semibold text-blue-700 transition-colors hover:text-navy-900"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {TEST_DETAIL_COPY.backLabel}
@@ -48,11 +48,11 @@ export function TestDetail({ test: initialTest }: { test: DiagnosticTest }) {
               <Badge tone="green">{test.category}</Badge>
               <Badge tone="neutral">{test.reportTurnaround}</Badge>
             </div>
-            <h1 className="display-title mt-4 text-[clamp(2.2rem,4.4vw,3.4rem)]">{test.name}</h1>
-            {test.tagline ? <p className="mt-3 max-w-[60ch] text-[1.08rem] leading-relaxed text-forest-800">{test.tagline}</p> : null}
+            <h1 className="display-title mt-4 text-[clamp(1.9rem,3.6vw,2.7rem)]">{test.name}</h1>
+            {test.tagline ? <p className="mt-3 max-w-[60ch] text-[1.08rem] leading-relaxed text-navy-800">{test.tagline}</p> : null}
 
             <div className="prose-editorial mt-8 rounded-card border border-line bg-white p-6 md:p-8">
-              <h2 className="font-display text-[1.5rem] text-forest-900">About this test</h2>
+              <h2 className="font-extrabold text-[1.1rem] text-navy-900">About this test</h2>
               <p className="mt-3">{test.description || 'Laboratory panel listed for clinician-directed diagnostic testing.'}</p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -60,19 +60,19 @@ export function TestDetail({ test: initialTest }: { test: DiagnosticTest }) {
                   <span className="flex items-center gap-2 text-[0.85rem] font-semibold text-muted">
                     <FlaskConical className="h-4 w-4" aria-hidden="true" /> {TEST_DETAIL_COPY.sampleTypeTitle}
                   </span>
-                  <p className="mt-1.5 text-[0.92rem] font-semibold text-forest-900">{test.sampleType}</p>
+                  <p className="mt-1.5 text-[0.92rem] font-semibold text-navy-900">{test.sampleType}</p>
                 </div>
                 <div className="rounded-xl border border-line bg-paper-50 p-4">
                   <span className="flex items-center gap-2 text-[0.85rem] font-semibold text-muted">
                     <Clock className="h-4 w-4" aria-hidden="true" /> {TEST_DETAIL_COPY.turnaroundTitle}
                   </span>
-                  <p className="mt-1.5 text-[0.92rem] font-semibold text-forest-900">{test.reportTurnaround}</p>
+                  <p className="mt-1.5 text-[0.92rem] font-semibold text-navy-900">{test.reportTurnaround}</p>
                 </div>
                 <div className="rounded-xl border border-line bg-paper-50 p-4">
                   <span className="flex items-center gap-2 text-[0.85rem] font-semibold text-muted">
                     <Stethoscope className="h-4 w-4" aria-hidden="true" /> {TEST_DETAIL_COPY.collectionTitle}
                   </span>
-                  <p className="mt-1.5 text-[0.92rem] font-semibold text-forest-900">
+                  <p className="mt-1.5 text-[0.92rem] font-semibold text-navy-900">
                     {test.homeCollection ? TEST_DETAIL_COPY.homeCollection : TEST_DETAIL_COPY.centreVisit}
                   </p>
                 </div>
@@ -81,11 +81,11 @@ export function TestDetail({ test: initialTest }: { test: DiagnosticTest }) {
 
             {test.testsIncluded.length ? (
               <section className="mt-6 rounded-card border border-line bg-white p-6 md:p-8">
-                <h2 className="font-display text-[1.5rem] text-forest-900">{TEST_DETAIL_COPY.includedTitle}</h2>
+                <h2 className="font-extrabold text-[1.1rem] text-navy-900">{TEST_DETAIL_COPY.includedTitle}</h2>
                 <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
                   {test.testsIncluded.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-[0.93rem] leading-snug text-ink">
-                      <span className="mt-0.5 font-bold text-sage-600" aria-hidden="true">
+                      <span className="mt-0.5 font-bold text-blue-600" aria-hidden="true">
                         ✓
                       </span>
                       <span>{item}</span>
@@ -96,7 +96,7 @@ export function TestDetail({ test: initialTest }: { test: DiagnosticTest }) {
             ) : null}
 
             <section className="mt-6 rounded-card border border-line bg-white p-6 md:p-8">
-              <h2 className="font-display text-[1.5rem] text-forest-900">{TEST_DETAIL_COPY.preparationTitle}</h2>
+              <h2 className="font-extrabold text-[1.1rem] text-navy-900">{TEST_DETAIL_COPY.preparationTitle}</h2>
               <p className="mt-3 text-[0.96rem] leading-relaxed text-ink">
                 {test.preparation || TEST_DETAIL_COPY.preparationFallback}
               </p>
@@ -107,17 +107,17 @@ export function TestDetail({ test: initialTest }: { test: DiagnosticTest }) {
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-card border border-line bg-white p-6 shadow-soft">
               <p className="text-[0.82rem] font-semibold text-muted">Listed package price</p>
-              <p className="mt-1 font-display text-[2.4rem] leading-none text-forest-900">{formatCurrency(test.price)}</p>
+              <p className="mt-1 font-extrabold text-[1.9rem] leading-none text-navy-900">{formatCurrency(test.price)}</p>
               <p className="mt-2 text-[0.82rem] font-semibold text-muted">{test.avinyaSubsidy}</p>
               <p className="mt-1 text-[0.78rem] text-muted">{TEST_DETAIL_COPY.priceNote}</p>
 
               <div className="mt-5 space-y-2 text-[0.86rem] text-ink">
                 <p className="flex items-center gap-2">
-                  <Home className="h-4 w-4 text-sage-700" aria-hidden="true" />
+                  <Home className="h-4 w-4 text-blue-700" aria-hidden="true" />
                   {test.homeCollection ? TEST_DETAIL_COPY.homeCollection : 'Home collection not listed'}
                 </p>
                 <p className="flex items-center gap-2">
-                  <Stethoscope className="h-4 w-4 text-sage-700" aria-hidden="true" />
+                  <Stethoscope className="h-4 w-4 text-blue-700" aria-hidden="true" />
                   {test.centreVisit ? TEST_DETAIL_COPY.centreVisit : 'Confirm centre visit availability'}
                 </p>
               </div>

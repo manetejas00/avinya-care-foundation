@@ -1,50 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-inter), "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Forest — primary ink, dark surfaces and primary buttons */
-  --color-forest-950: #071a13;
-  --color-forest-900: #0d2a20;
-  --color-forest-800: #123a2d;
-  --color-forest-700: #184c3b;
-  --color-forest-600: #1f604a;
-  --color-forest-500: #2b775c;
-  --color-forest-200: #b9d8c8;
-  --color-forest-100: #d6e9df;
-  --color-forest-50: #eef6f1;
+  /* Navy — primary ink, dark surfaces (from the logo palette) */
+  --color-navy-950: #0b1c3f;
+  --color-navy-900: #0b1c3f;
+  --color-navy-800: #122a58;
+  --color-navy-700: #16366e;
+  --color-navy-600: #1a4286;
+  --color-navy-500: #2257a5;
+  --color-navy-200: #c3d2e8;
+  --color-navy-100: #dde7f4;
+  --color-navy-50: #f2f6fc;
 
-  /* Sage — supporting green for labels, links and soft tints */
-  --color-sage-800: #265c48;
-  --color-sage-700: #2f6f57;
-  --color-sage-600: #3c8168;
-  --color-sage-500: #4f987c;
-  --color-sage-100: #dcece3;
-  --color-sage-50: #f0f7f3;
+  /* Brand blue — links, secondary actions, info accents */
+  --color-blue-800: #083a7a;
+  --color-blue-700: #0b4ea2;
+  --color-blue-600: #0f5cc0;
+  --color-blue-500: #2f74d0;
+  --color-blue-100: #e8f0fb;
+  --color-blue-50: #f3f8ff;
 
-  /* Brand orange accent */
+  /* Brand orange — primary actions and section labels */
   --color-orange-800: #983b09;
-  --color-orange-700: #b34a0e;
-  --color-orange-600: #d9601a;
-  --color-orange-500: #f47528;
-  --color-orange-100: #fde6d5;
-  --color-orange-50: #fef4ec;
+  --color-orange-700: #c2520a;
+  --color-orange-600: #d95d06;
+  --color-orange-500: #f26b0f;
+  --color-orange-100: #ffe9d6;
+  --color-orange-50: #fff4ea;
 
-  /* Paper — warm ivory neutrals */
-  --color-paper-50: #fbf8f2;
-  --color-paper-100: #f4efe4;
-  --color-paper-200: #e9e2d2;
-  --color-paper-300: #d9d0bc;
+  /* Warm neutrals — page background and hairlines */
+  --color-paper-50: #fbf9f6;
+  --color-paper-100: #f6f1ec;
+  --color-paper-200: #efe7df;
+  --color-paper-300: #e2d8cd;
 
-  --color-ink: #16281f;
-  --color-muted: #5b6a60;
-  --color-line: #e5ddcd;
+  --color-ink: #111c36;
+  --color-muted: #5c6678;
+  --color-line: #e8dfd5;
 
-  --radius-card: 1rem;
+  --radius-card: 0.875rem;
 
-  --shadow-soft: 0 1px 2px rgba(13, 42, 32, 0.05), 0 12px 28px -16px rgba(13, 42, 32, 0.16);
-  --shadow-lift: 0 2px 4px rgba(13, 42, 32, 0.06), 0 22px 44px -18px rgba(13, 42, 32, 0.22);
+  --shadow-soft: 0 2px 6px rgba(11, 28, 63, 0.07);
+  --shadow-lift: 0 10px 30px rgba(11, 28, 63, 0.09);
 
   /* One UI easing curve everywhere */
   --ease-expo: cubic-bezier(0.23, 1, 0.32, 1);
@@ -73,7 +73,6 @@
     background-color: var(--color-paper-50);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01" on, "cv11" on;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -81,11 +80,11 @@
 
   ::selection {
     background: var(--color-orange-100);
-    color: var(--color-forest-900);
+    color: var(--color-navy-900);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-forest-900);
+    outline: 3px solid var(--color-blue-700);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -98,6 +97,9 @@
   h2,
   h3,
   h4 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     text-wrap: balance;
   }
 
@@ -148,30 +150,31 @@
   }
 
   .section-space {
-    padding-block: clamp(4rem, 8vw, 7rem);
+    padding-block: clamp(3.4rem, 6vw, 5rem);
   }
 
-  /* Quiet section label: sentence case, no tracking */
+  /* Section label: uppercase tracked orange eyebrow (diagnostics style) */
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--color-sage-700);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-orange-700);
   }
 
   .on-dark .eyebrow {
-    color: var(--color-orange-500);
+    color: #ffb56f;
   }
 
   .display-title {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.08;
-    color: var(--color-forest-900);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: var(--color-navy-900);
   }
 
   .on-dark .display-title {
@@ -180,7 +183,7 @@
 
   .prose-editorial {
     max-width: 68ch;
-    line-height: 1.75;
+    line-height: 1.7;
     color: var(--color-ink);
   }
 
@@ -189,30 +192,30 @@
   }
 
   .prose-editorial a {
-    color: var(--color-sage-700);
+    color: var(--color-blue-700);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   .prose-editorial a:hover {
-    color: var(--color-forest-900);
+    color: var(--color-blue-800);
   }
 
   .field-label {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    color: var(--color-forest-800);
+    color: #27424b;
     margin-bottom: 0.35rem;
   }
 
   .field-input {
     width: 100%;
-    border-radius: 0.625rem;
-    border: 1.5px solid var(--color-paper-300);
+    border-radius: 10px;
+    border: 1px solid var(--color-line);
     background: #ffffff;
-    padding: 0.7rem 0.9rem;
-    font-size: 1rem;
+    padding: 0.66rem 0.8rem;
+    font-size: 0.95rem;
     color: var(--color-ink);
     transition:
       border-color 150ms var(--ease-expo),
@@ -220,12 +223,12 @@
   }
 
   .field-input::placeholder {
-    color: #7d857c;
+    color: #7d8799;
   }
 
   .field-input:focus {
-    border-color: var(--color-sage-600);
-    box-shadow: 0 0 0 3px rgba(47, 111, 87, 0.18);
+    border-color: var(--color-orange-500);
+    box-shadow: 0 0 0 3px rgba(242, 107, 15, 0.18);
     outline: none;
   }
 
@@ -236,14 +239,14 @@
 
   .field-error {
     margin-top: 0.35rem;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     line-height: 1.45;
     color: #912018;
     font-weight: 600;
   }
 
   .on-dark .field-label {
-    color: #e3ece6;
+    color: #e3ecf7;
   }
 
   .on-dark .field-input {
@@ -253,12 +256,12 @@
   }
 
   .on-dark .field-input::placeholder {
-    color: #9db0a4;
+    color: #9fb0c7;
   }
 
   .on-dark .field-input:focus {
     border-color: var(--color-orange-500);
-    box-shadow: 0 0 0 3px rgba(244, 117, 40, 0.25);
+    box-shadow: 0 0 0 3px rgba(242, 107, 15, 0.25);
   }
 
   .on-dark .field-input[aria-invalid="true"] {
@@ -378,7 +381,7 @@
   .scroll-typography {
     position: relative;
     z-index: 10;
-    background-color: var(--color-forest-950);
+    background-color: #081638;
     color: #ffffff;
   }
 
@@ -389,7 +392,7 @@
     justify-content: center;
     overflow: hidden;
     padding-block: clamp(4rem, 9vw, 7rem);
-    background-color: var(--color-forest-950);
+    background-color: #081638;
   }
 
   .scroll-typography-canvas {
@@ -429,9 +432,9 @@
   .typo-word {
     display: inline-block;
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 800;
     font-size: clamp(1.9rem, 5.4vw, 5.4rem);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     line-height: 1.05;
     color: rgba(255, 255, 255, 0.94);
     transition:
@@ -542,7 +545,7 @@
 
   .scroll-typography.is-enhanced .typo-word.accent-word.is-lit {
     color: var(--color-orange-500);
-    text-shadow: 0 0 40px rgba(244, 117, 40, 0.55);
+    text-shadow: 0 0 40px rgba(242, 107, 15, 0.55);
   }
 
   .scroll-typography.is-enhanced .typo-sentence-final {
@@ -572,5 +575,23 @@
       font-size: 0.75rem;
       gap: 0.45rem;
     }
+  }
+}
+
+@layer components {
+  /* Diagnostics-style page hero banner */
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    background:
+      radial-gradient(700px 280px at 95% 0%, rgba(242, 107, 15, 0.4), transparent 60%),
+      radial-gradient(520px 280px at 5% 100%, rgba(58, 157, 50, 0.18), transparent 60%),
+      linear-gradient(120deg, #0b1c3f, #122a58 55%, #0b4ea2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .page-hero .eyebrow {
+    color: #ffb56f;
   }
 }

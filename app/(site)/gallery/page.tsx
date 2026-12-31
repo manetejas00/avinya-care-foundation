@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: 'Our Community Work | AvinyaCareFoundation',
     description:
-      'Explore the visual journey of AvinyaCareFoundation â€” healthcare drives, patient support, awareness campaigns, and community impact across Mumbai-Virar.',
+      'Explore the visual journey of AvinyaCareFoundation — healthcare drives, patient support, awareness campaigns, and community impact across Mumbai-Virar.',
     path: '/gallery',
   }),
   keywords:
@@ -37,20 +37,20 @@ export default function GalleryPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="on-dark relative overflow-hidden bg-forest-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(244,117,40,.18),transparent_55%)]" aria-hidden="true" />
+      <section className="on-dark page-hero relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(242,107,15,.18),transparent_55%)]" aria-hidden="true" />
         <div className="container-site relative py-16 md:py-24">
           <Badge tone="onDark">
             <Camera className="h-3.5 w-3.5" aria-hidden="true" /> Our community work
           </Badge>
-          <h1 className="display-title mt-5 text-[clamp(2.8rem,6vw,5rem)] text-white">
+          <h1 className="display-title mt-5 text-[clamp(1.9rem,3.6vw,2.7rem)] text-white">
             Our <span className="text-orange-500">stories</span>
           </h1>
           <p className="mt-5 max-w-[54ch] text-[1.06rem] leading-relaxed text-white/80">
             Moments of hope, awareness, and frontline healthcare impact captured across the Mumbai-Virar region.
           </p>
           <p className="mt-4 max-w-[60ch] text-[0.82rem] text-white/55">
-            Archive media â€” event details and publication permissions require foundation confirmation where noted.
+            Archive media — event details and publication permissions require foundation confirmation where noted.
           </p>
         </div>
       </section>

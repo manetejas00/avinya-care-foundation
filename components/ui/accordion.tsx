@@ -21,7 +21,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          'group flex w-full items-start justify-between gap-6 py-5 text-left text-base font-semibold text-forest-900 transition-colors hover:text-sage-700',
+          'group flex w-full items-start justify-between gap-6 py-5 text-left text-base font-semibold text-navy-900 transition-colors hover:text-blue-700',
           className,
         )}
         {...props}
@@ -29,7 +29,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
         <span>{children}</span>
         <span
           aria-hidden="true"
-          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-forest-900/15 bg-white text-forest-900 transition-transform duration-200 group-data-[state=open]:rotate-45"
+          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-navy-900/15 bg-white text-navy-900 transition-transform duration-200 group-data-[state=open]:rotate-45"
         >
           <Plus className="h-4 w-4" />
         </span>

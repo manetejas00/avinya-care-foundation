@@ -61,7 +61,7 @@ export function NewsSection() {
             <p className="eyebrow">
               <Newspaper className="h-4 w-4" aria-hidden="true" /> Healthcare &amp; oncology reading
             </p>
-            <h2 className="display-title mt-3 text-[clamp(2rem,3.6vw,3rem)]">Worldwide health &amp; cancer insights</h2>
+            <h2 className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">Worldwide health &amp; cancer insights</h2>
             <p className="mx-auto mt-5 max-w-[62ch] text-[1.04rem] leading-relaxed text-muted">
               Selected external healthcare articles, including archived reports. Check each article’s publication date
               and original source.
@@ -81,8 +81,8 @@ export function NewsSection() {
                 }}
                 className={`h-10 rounded-[10px] border px-4 text-[0.85rem] font-semibold transition ${
                   tab === category
-                    ? 'border-forest-900 bg-forest-900 text-white'
-                    : 'border-line bg-white text-forest-800 hover:border-forest-900/35'
+                    ? 'border-navy-900 bg-navy-900 text-white'
+                    : 'border-line bg-white text-navy-800 hover:border-navy-900/35'
                 }`}
               >
                 {category}
@@ -104,14 +104,14 @@ export function NewsSection() {
               </div>
             ) : error ? (
               <div className="rounded-2xl border border-line bg-white p-10 text-center">
-                <p className="text-base font-semibold text-forest-900">{error}</p>
+                <p className="text-base font-semibold text-navy-900">{error}</p>
                 <Button type="button" variant="outline" className="mt-4" onClick={load}>
                   <RefreshCw className="h-4 w-4" aria-hidden="true" /> Try again
                 </Button>
               </div>
             ) : filtered.length === 0 ? (
               <div className="rounded-2xl border border-line bg-white p-10 text-center">
-                <h3 className="font-display text-2xl text-forest-900">No stories in this category right now</h3>
+                <h3 className="font-extrabold text-[1.2rem] text-navy-900">No stories in this category right now</h3>
                 <p className="mx-auto mt-2 max-w-md text-[0.95rem] text-muted">
                   Try another topic or select All to see every available health article.
                 </p>
@@ -138,12 +138,12 @@ export function NewsSection() {
                     <div className="flex flex-col justify-between gap-5 p-6 md:p-8">
                       <div>
                         <Badge tone="green">{featured.category}</Badge>
-                        <h3 className="mt-3 font-display text-[1.6rem] leading-tight text-forest-900">{featured.title}</h3>
+                        <h3 className="mt-3 font-extrabold text-[1.15rem] leading-tight text-navy-900">{featured.title}</h3>
                         <p className="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-muted">{featured.description}</p>
                       </div>
                       <div>
                         <div className="flex flex-wrap items-center gap-3 text-[0.8rem] text-muted">
-                          {featured.source ? <span className="font-semibold text-forest-800">{featured.source}</span> : null}
+                          {featured.source ? <span className="font-semibold text-navy-800">{featured.source}</span> : null}
                           {featured.publishedAt ? (
                             <span className="inline-flex items-center gap-1">
                               <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
@@ -176,13 +176,13 @@ export function NewsSection() {
                       </div>
                       <div className="flex flex-1 flex-col p-5">
                         <Badge tone="orange">{article.category}</Badge>
-                        <h3 className="mt-3 font-display text-[1.18rem] leading-snug text-forest-900">{article.title}</h3>
+                        <h3 className="mt-3 font-extrabold text-[1.18rem] leading-snug text-navy-900">{article.title}</h3>
                         <p className="mt-2 line-clamp-3 flex-1 text-[0.9rem] leading-relaxed text-muted">{article.description}</p>
                         <div className="mt-4 flex items-center justify-between gap-3 text-[0.78rem] text-muted">
-                          <span className="truncate font-semibold text-forest-800">{article.source || 'Health desk'}</span>
+                          <span className="truncate font-semibold text-navy-800">{article.source || 'Health desk'}</span>
                           <button
                             type="button"
-                            className="shrink-0 font-semibold text-sage-700 underline underline-offset-4 hover:text-forest-900"
+                            className="shrink-0 font-semibold text-blue-700 underline underline-offset-4 hover:text-navy-900"
                             onClick={() => setReading(article)}
                             aria-label={`Read more: ${article.title}`}
                           >

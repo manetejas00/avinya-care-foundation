@@ -21,7 +21,7 @@ export function SocialDock() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/15 bg-white/95 text-forest-900 shadow-soft transition-colors hover:border-forest-900/40"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 bg-white/95 text-navy-900 shadow-soft transition-colors hover:border-navy-900/40"
           aria-label="Back to top"
         >
           <ArrowUp className="h-4 w-4" aria-hidden="true" />
@@ -29,7 +29,7 @@ export function SocialDock() {
       ) : null}
       <a
         href={BRAND.phoneTel}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/15 bg-white/95 text-forest-900 shadow-soft transition-colors hover:border-sage-600 hover:text-sage-700 sm:hidden"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 bg-white/95 text-navy-900 shadow-soft transition-colors hover:border-blue-600 hover:text-blue-700 sm:hidden"
         aria-label={`Call ${BRAND.phoneDisplay}`}
       >
         <Phone className="h-4 w-4" aria-hidden="true" />
@@ -38,7 +38,7 @@ export function SocialDock() {
         href={BRAND.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-13 w-13 items-center justify-center rounded-full bg-sage-700 text-white shadow-lift transition-colors hover:bg-sage-800"
+        className="inline-flex h-13 w-13 items-center justify-center rounded-full bg-blue-700 text-white shadow-lift transition-colors hover:bg-blue-800"
         aria-label={`Chat with ${BRAND.name} on WhatsApp`}
         title="WhatsApp"
       >

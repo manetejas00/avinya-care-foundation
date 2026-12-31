@@ -64,8 +64,8 @@ export function PillTabs<T extends string>({
           onClick={() => onChange(option.id)}
           className={`inline-flex h-10 items-center gap-1.5 rounded-[10px] border px-4 text-[0.83rem] font-semibold transition ${
             value === option.id
-              ? 'border-forest-900 bg-forest-900 text-white'
-              : 'border-line bg-white text-forest-800 hover:border-forest-900/35'
+              ? 'border-navy-900 bg-navy-900 text-white'
+              : 'border-line bg-white text-navy-800 hover:border-navy-900/35'
           }`}
         >
           {option.label}
@@ -145,12 +145,12 @@ export function StatusPill({ status }: { status: string }) {
   const key = status.toLowerCase();
   const tone =
     ['paid', 'confirmed', 'completed', 'active', 'sent', 'ok', 'published'].includes(key)
-      ? 'bg-sage-50 text-sage-800 border-sage-100'
+      ? 'bg-blue-50 text-blue-800 border-blue-100'
       : ['cancelled', 'failed', 'error', 'inactive'].includes(key)
         ? 'bg-red-50 text-red-800 border-red-200'
         : ['pending', 'rescheduled', 'partial'].includes(key)
           ? 'bg-orange-50 text-orange-700 border-orange-100'
-          : 'bg-paper-100 text-forest-800 border-line';
+          : 'bg-paper-100 text-navy-800 border-line';
   return (
     <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[0.82rem] font-semibold ${tone}`}>
       {status || '—'}
@@ -161,7 +161,7 @@ export function StatusPill({ status }: { status: string }) {
 export function AdminEmpty({ title, description }: { title: string; description?: string }) {
   return (
     <div className="rounded-card border border-dashed border-line bg-white p-10 text-center">
-      <p className="font-display text-xl text-forest-900">{title}</p>
+      <p className="font-display text-xl text-navy-900">{title}</p>
       {description ? <p className="mt-2 text-sm text-muted">{description}</p> : null}
     </div>
   );

@@ -44,7 +44,7 @@ export function DonationGuideModal({ onClose }: { onClose: () => void }) {
           <div className="space-y-4">
             {SECTIONS.map((section) => (
               <section key={section.heading}>
-                <h3 className="text-[0.98rem] font-bold text-forest-900">{section.heading}</h3>
+                <h3 className="text-[0.98rem] font-bold text-navy-900">{section.heading}</h3>
                 <p className="mt-1 text-[0.92rem] leading-relaxed text-muted">{section.body}</p>
               </section>
             ))}

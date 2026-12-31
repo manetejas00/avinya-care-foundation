@@ -33,7 +33,7 @@ Accounts are created through the backend workflows. Authentication tokens live i
 
 ## Technology
 
-- **Frontend:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict), Tailwind CSS v4, shadcn-style UI primitives (Radix UI: dialog, accordion, label, slot), Lucide icons, Motion (Framer Motion), sonner toasts. Palette: warm ivory surfaces, deep forest-green ink/primary, brand orange accent.
+- **Frontend:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict), Tailwind CSS v4, shadcn-style UI primitives (Radix UI: dialog, accordion, label, slot), Lucide icons, Motion (Framer Motion), sonner toasts. Palette: off-white surfaces, brand navy ink/top bar, orange primary actions, blue secondary accents, Inter typography (aligned with the Avinya Diagnostics UI system).
 - **Static content pipeline:** `scripts/snapshot-content.mjs` builds `content/catalogue.snapshot.json` from seed data (`data/`) with safer copy overrides merged; `scripts/optimize-images.mjs` generates responsive WebP derivatives + `content/image-manifest.json`.
 - **Local API:** `server.mjs` (Node) — same endpoints/response shapes as PHP. Next dev proxies `/api` to it via `scripts/dev-api.mjs` (port 3100).
 - **Production API:** PHP endpoints in `api/` on Hostinger shared hosting (LiteSpeed/Apache) + MySQL + SMTP.

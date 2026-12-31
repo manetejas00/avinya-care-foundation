@@ -100,7 +100,7 @@ export function ComingSoonClient() {
           height={96}
           className="mx-auto h-24 w-24 rounded-full object-contain"
         />
-        <h1 className="display-title mt-6 bg-gradient-to-r from-forest-900 via-sage-700 to-orange-700 bg-clip-text text-[clamp(2.8rem,7vw,4.8rem)] text-transparent">
+        <h1 className="display-title mt-5 text-[clamp(2rem,4.2vw,2.9rem)] text-navy-900">
           Coming soon
         </h1>
         <p className="mx-auto mt-4 max-w-lg text-[1.05rem] leading-relaxed text-muted">
@@ -109,7 +109,7 @@ export function ComingSoonClient() {
 
         <div className="mt-10 flex flex-wrap justify-center gap-3" aria-live="polite" aria-label="Countdown to launch">
           {launched ? (
-            <p className="font-display text-2xl text-forest-900">We are live!</p>
+            <p className="font-extrabold text-[1.2rem] text-navy-900">We are live!</p>
           ) : (
             (
               [
@@ -120,7 +120,7 @@ export function ComingSoonClient() {
               ] as const
             ).map(([label, value]) => (
               <div key={label} className="min-w-[4.8rem] rounded-card border border-line bg-white px-4 py-4 shadow-soft">
-                <span className="font-display text-[2.2rem] font-medium leading-none text-forest-900">
+                <span className="font-extrabold text-[2rem] leading-none text-navy-900">
                   {ready ? String(value).padStart(2, '0') : '--'}
                 </span>
                 <span className="mt-1 block text-[0.82rem] font-semibold text-muted">{label}</span>
@@ -159,7 +159,7 @@ export function ComingSoonClient() {
           <p
             role="alert"
             aria-live="assertive"
-            className={`mt-3 text-[0.9rem] font-semibold ${message.type === 'success' ? 'text-sage-700' : 'text-red-700'}`}
+            className={`mt-3 text-[0.9rem] font-semibold ${message.type === 'success' ? 'text-blue-700' : 'text-red-700'}`}
           >
             {message.text}
           </p>
@@ -168,7 +168,7 @@ export function ComingSoonClient() {
 
         <Link
           href="/"
-          className="mt-10 inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-forest-900/15 bg-white px-5 text-[0.88rem] font-semibold text-forest-900 transition-colors hover:border-forest-900/35"
+          className="mt-10 inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-navy-900/15 bg-white px-5 text-[0.88rem] font-semibold text-navy-900 transition-colors hover:border-navy-900/35"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Return to website
         </Link>

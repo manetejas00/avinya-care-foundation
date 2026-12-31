@@ -136,12 +136,12 @@ export default function AdminBookingsPage() {
           <tbody>
             {filtered.slice(0, 200).map((booking) => (
               <tr key={booking.id}>
-                <Td className="font-mono text-[0.8rem] text-forest-900">
+                <Td className="font-mono text-[0.8rem] text-navy-900">
                   {booking.id}
                   <span className="mt-1 block text-[0.72rem] text-muted">{formatAdminDate(booking.createdAt)}</span>
                 </Td>
                 <Td>
-                  <span className="block font-semibold text-forest-900">{booking.patientName || '—'}</span>
+                  <span className="block font-semibold text-navy-900">{booking.patientName || '—'}</span>
                   <span className="block text-[0.78rem] text-muted">{booking.patientPhone}</span>
                   <span className="block break-all text-[0.78rem] text-muted">{booking.patientEmail}</span>
                 </Td>
@@ -154,7 +154,7 @@ export default function AdminBookingsPage() {
                   {booking.collectionMethod === 'home_collection' ? 'Home sample' : 'Centre visit'}
                   {booking.city ? <span className="block text-[0.78rem]">{booking.city}{booking.pincode ? ` · ${booking.pincode}` : ''}</span> : null}
                 </Td>
-                <Td className="whitespace-nowrap font-semibold text-forest-900">{formatCurrency(booking.price)}</Td>
+                <Td className="whitespace-nowrap font-semibold text-navy-900">{formatCurrency(booking.price)}</Td>
                 <Td><StatusPill status={booking.status} /></Td>
                 <Td>
                   <Button type="button" variant="outline" size="sm" onClick={() => setSelected(booking)} aria-label={`View booking ${booking.id}`}>

@@ -88,7 +88,7 @@ export default function AdminLogsPage() {
             <tbody>
               {filteredEmails.slice(0, 200).map((log) => (
                 <tr key={log.id}>
-                  <Td className="font-mono text-[0.78rem] text-forest-900">{log.referenceId || log.id}</Td>
+                  <Td className="font-mono text-[0.78rem] text-navy-900">{log.referenceId || log.id}</Td>
                   <Td className="text-muted">{log.type || '—'}</Td>
                   <Td className="text-muted">
                     {log.recipientEmail || '—'}
@@ -117,7 +117,7 @@ export default function AdminLogsPage() {
           <tbody>
             {filteredActivity.slice(0, 200).map((log) => (
               <tr key={log.id}>
-                <Td className="font-semibold text-forest-900">{log.action || '—'}</Td>
+                <Td className="font-semibold text-navy-900">{log.action || '—'}</Td>
                 <Td className="text-muted">
                   {log.actorRole || '—'}
                   {log.actor ? <span className="block break-all text-[0.74rem]">{log.actor}</span> : null}

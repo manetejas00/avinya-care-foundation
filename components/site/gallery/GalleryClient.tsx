@@ -12,7 +12,7 @@ import { Reveal } from '@/components/site/Reveal';
 
 function MediaThumb({ item }: { item: GalleryItem }) {
   return (
-    <div className="relative h-full w-full bg-forest-900">
+    <div className="relative h-full w-full bg-navy-900">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={item.image}
@@ -22,8 +22,8 @@ function MediaThumb({ item }: { item: GalleryItem }) {
         className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
       />
       {isVideoItem(item) ? (
-        <span className="absolute inset-0 flex items-center justify-center bg-forest-950/25">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-forest-900 shadow-lift">
+        <span className="absolute inset-0 flex items-center justify-center bg-navy-950/25">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-lift">
             <Play className="h-5 w-5" aria-hidden="true" />
           </span>
         </span>
@@ -84,8 +84,8 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
                 }}
                 className={`h-10 rounded-[10px] border px-4 text-[0.85rem] font-semibold transition ${
                   category === name
-                    ? 'border-forest-900 bg-forest-900 text-white'
-                    : 'border-line bg-white text-forest-800 hover:border-forest-900/35'
+                    ? 'border-navy-900 bg-navy-900 text-white'
+                    : 'border-line bg-white text-navy-800 hover:border-navy-900/35'
                 }`}
               >
                 {name}
@@ -99,7 +99,7 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
 
         {filtered.length === 0 ? (
           <div className="mt-10 rounded-card border border-line bg-white p-12 text-center">
-            <h2 className="font-display text-2xl text-forest-900">No photos found</h2>
+            <h2 className="font-extrabold text-[1.2rem] text-navy-900">No photos found</h2>
             <p className="mx-auto mt-2 max-w-md text-[0.95rem] text-muted">
               There are currently no published photos in this category. Check back soon for updates.
             </p>
@@ -119,11 +119,11 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
                         aria-label={`Open ${item.title} in the gallery viewer`}
                       >
                         <MediaThumb item={item} />
-                        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/90 via-forest-950/50 to-transparent p-5 text-white">
+                        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/50 to-transparent p-5 text-white">
                           <span className="block text-[0.78rem] font-semibold text-orange-500">
                             Featured · {item.category}
                           </span>
-                          <span className="mt-1 block font-display text-[1.45rem] leading-tight">{item.title}</span>
+                          <span className="mt-1 block font-extrabold text-[1.05rem] leading-tight">{item.title}</span>
                           <span className="mt-1 line-clamp-2 block text-[0.84rem] text-white/75">{item.short_description}</span>
                         </span>
                       </button>
@@ -151,7 +151,7 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
                         </span>
                       </span>
                       <span className="flex flex-1 flex-col p-5">
-                        <span className="font-display text-[1.2rem] leading-snug text-forest-900">{item.title}</span>
+                        <span className="font-extrabold text-[1rem] leading-snug text-navy-900">{item.title}</span>
                         <span className="mt-1.5 line-clamp-2 flex-1 text-[0.86rem] leading-relaxed text-muted">
                           {item.short_description}
                         </span>
@@ -182,7 +182,7 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
       <Dialog open={openIndex !== null} onOpenChange={(open) => (!open ? setOpenIndex(null) : undefined)}>
         {activeItem ? (
           <DialogContent
-            className="max-w-5xl bg-forest-950 text-white"
+            className="max-w-5xl bg-navy-950 text-white"
             closeLabel="Close gallery viewer"
             showClose={false}
             onKeyDown={(event) => {
@@ -229,7 +229,7 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
                   type="button"
                   onClick={() => setOpenIndex(null)}
                   aria-label="Close gallery viewer"
-                  className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-forest-900 transition-colors hover:bg-paper-100"
+                  className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy-900 transition-colors hover:bg-paper-100"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>

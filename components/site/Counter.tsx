@@ -48,8 +48,8 @@ export function Counter({ value, suffix = '', label, dark = false }: CounterProp
   return (
     <div ref={ref}>
       <div
-        className={`font-display text-[clamp(2.6rem,5vw,4rem)] font-medium leading-none ${
-          dark ? 'text-white' : 'text-forest-900'
+        className={`font-extrabold text-[clamp(2.6rem,5vw,4rem)] font-extrabold leading-none ${
+          dark ? 'text-white' : 'text-navy-900'
         }`}
       >
         {display}
