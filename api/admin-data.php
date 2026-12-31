@@ -1129,9 +1129,6 @@ foreach ($doctorBookings as $db) {
     $doctorStatusCounts[$st] = ($doctorStatusCounts[$st] ?? 0) + 1;
 }
 
-    $st = strtolower((string) ($db['status'] ?? 'pending'));
-}
-
 echo json_encode([
     'status' => 'ok',
     'timestamp' => date(DATE_ATOM),
