@@ -116,8 +116,8 @@ export function HomeHero() {
                 Get medical help
                 <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
               </Button>
-              <Button variant="outline" size="lg" onClick={() => open('donate', { amount: 1000 })}>
-                Support us
+              <Button asChild variant="outline" size="lg">
+                <Link href="/donate?amount=1000">Support us</Link>
               </Button>
             </div>
           </HeroReveal>
@@ -288,9 +288,11 @@ export function HomeWhy() {
           ))}
         </div>
         <div className="mt-12 text-center">
-          <Button variant="accent" size="lg" onClick={() => open('donate', { amount: 1000 })}>
-            Support an early screening
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <Button asChild variant="primary" size="lg">
+            <Link href="/donate?amount=1000">
+              Support an early screening
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </Button>
         </div>
       </div>
@@ -711,9 +713,11 @@ export function HomeFinalCta() {
                 Get patient support
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button variant="onDark" size="lg" onClick={() => open('donate', { amount: 2500 })}>
-                Make a difference
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Button asChild variant="onDark" size="lg">
+                <Link href="/donate?amount=2500">
+                  Make a difference
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </Button>
             </div>
           </div>

@@ -8,10 +8,14 @@ import {
   AdminError,
   AdminTable,
   ConfirmButton,
+  ExportCsvButton,
+  Pagination,
   SearchField,
+  SortableTh,
   StatusPill,
   Td,
   Th,
+  useSortedRows,
 } from '@/components/admin/AdminUi';
 import { useAdminData } from '@/components/admin/useAdminData';
 import { useAdmin } from '@/components/admin/AdminProvider';
@@ -24,6 +28,8 @@ export default function AdminUsersPage() {
   const { user } = useAdmin();
   const [search, setSearch] = React.useState('');
   const [roleFilter, setRoleFilter] = React.useState('all');
+  const [page, setPage] = React.useState(1);
+  const PAGE_SIZE = 20;
 
   const isAdmin = String(user?.role || '').toLowerCase() === 'admin';
   const users = overview?.data.usersCatalog ?? [];
@@ -42,6 +48,21 @@ export default function AdminUsersPage() {
       return [item.name, item.email, item.phone, item.role, item.status, item.userId].join(' ').toLowerCase().includes(query);
     });
   }, [users, search, roleFilter]);
+
+  const { sorted, sort, toggleSort } = useSortedRows(
+    filtered,
+    {
+      name: (u) => u.name || u.email || '',
+      role: (u) => u.role || '',
+      status: (u) => u.status || '',
+      lastLogin: (u) => (u.last_login ? new Date(u.last_login).getTime() : 0),
+    },
+    { key: 'name', dir: 'asc' },
+  );
+  const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  React.useEffect(() => { setPage(1); }, [search, roleFilter]);
+  React.useEffect(() => { if (page > pageCount) setPage(pageCount); }, [page, pageCount]);
+  const pageRows = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const deactivate = async (userId: string, name: string) => {
     if (!token) return;
@@ -62,9 +83,25 @@ export default function AdminUsersPage() {
         title="Users"
         description="Staff and patient accounts stored in the backend. Accounts are created through the backend workflows; deactivating a user prevents sign-in."
         actions={
-          <Button type="button" variant="outline" size="sm" onClick={reload} disabled={loading}>
-            <RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh
-          </Button>
+          <>
+            <ExportCsvButton
+              rows={sorted}
+              filename="admin-users.csv"
+              disabled={loading}
+              columns={[
+                { label: 'User ID', value: (u) => u.userId || '' },
+                { label: 'Name', value: (u) => u.name || '' },
+                { label: 'Email', value: (u) => u.email || '' },
+                { label: 'Phone', value: (u) => u.phone || '' },
+                { label: 'Role', value: (u) => u.role || '' },
+                { label: 'Status', value: (u) => u.status || '' },
+                { label: 'Last login', value: (u) => (u.last_login ? formatAdminDate(u.last_login) : '') },
+              ]}
+            />
+            <Button type="button" variant="outline" size="sm" onClick={reload} disabled={loading}>
+              <RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh
+            </Button>
+          </>
         }
       />
 
@@ -100,15 +137,15 @@ export default function AdminUsersPage() {
         <AdminTable caption="System users">
           <thead>
             <tr>
-              <Th>User</Th>
-              <Th>Role</Th>
-              <Th>Status</Th>
-              <Th>Last login</Th>
+              <SortableTh label="User" sortKey="name" sort={sort} onSort={toggleSort} />
+              <SortableTh label="Role" sortKey="role" sort={sort} onSort={toggleSort} />
+              <SortableTh label="Status" sortKey="status" sort={sort} onSort={toggleSort} />
+              <SortableTh label="Last login" sortKey="lastLogin" sort={sort} onSort={toggleSort} />
               <Th><span className="sr-only">Actions</span></Th>
             </tr>
           </thead>
           <tbody>
-            {filtered.slice(0, 200).map((item) => {
+            {pageRows.map((item) => {
               const isSelf = Boolean(user?.userId && item.userId === user.userId);
               return (
                 <tr key={item.userId || item.email}>
@@ -141,6 +178,9 @@ export default function AdminUsersPage() {
           </tbody>
         </AdminTable>
       )}
+      {!loading && filtered.length > 0 ? (
+        <Pagination page={page} pageCount={pageCount} total={sorted.length} pageSize={PAGE_SIZE} onPageChange={setPage} />
+      ) : null}
     </div>
   );
 }

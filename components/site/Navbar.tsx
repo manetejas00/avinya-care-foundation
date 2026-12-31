@@ -135,8 +135,8 @@ export function Navbar() {
                 <HeartHandshake className="h-4 w-4" aria-hidden="true" />
                 Get help
               </Button>
-              <Button variant="primary" size="sm" onClick={() => open('donate', { amount: 1000 })}>
-                Support us
+              <Button asChild variant="primary" size="sm">
+                <Link href="/donate">Donate</Link>
               </Button>
               <button
                 type="button"
@@ -219,16 +219,10 @@ export function Navbar() {
               >
                 Get medical help
               </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full"
-                onClick={() => {
-                  setMobileOpen(false);
-                  open('donate', { amount: 1000 });
-                }}
-              >
-                Record donation interest
+              <Button asChild variant="outline" size="lg" className="w-full">
+                <Link href="/donate" onClick={() => setMobileOpen(false)}>
+                  Donate
+                </Link>
               </Button>
               <div className="rounded-[14px] border border-line bg-paper-50 px-4 py-3 text-center">
                 <p className="text-[0.78rem] font-semibold uppercase tracking-[0.09em] text-orange-700">

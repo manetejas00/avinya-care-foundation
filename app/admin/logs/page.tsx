@@ -7,11 +7,15 @@ import {
   AdminEmpty,
   AdminError,
   AdminTable,
+  ExportCsvButton,
+  Pagination,
   PillTabs,
   SearchField,
+  SortableTh,
   StatusPill,
   Td,
   Th,
+  useSortedRows,
 } from '@/components/admin/AdminUi';
 import { useAdminData } from '@/components/admin/useAdminData';
 import { formatAdminDate } from '@/lib/admin';
@@ -21,6 +25,8 @@ export default function AdminLogsPage() {
   const { overview, loading, error, reload } = useAdminData();
   const [tab, setTab] = React.useState<'emails' | 'activity'>('emails');
   const [search, setSearch] = React.useState('');
+  const [page, setPage] = React.useState(1);
+  const PAGE_SIZE = 25;
 
   const emailLogs = overview?.data.emailLogs ?? [];
   const activityLogs = overview?.data.activityLogs ?? [];
@@ -41,6 +47,34 @@ export default function AdminLogsPage() {
     );
   }, [activityLogs, search]);
 
+  const emailTable = useSortedRows(
+    filteredEmails,
+    {
+      created: (log) => (log.createdAt ? new Date(log.createdAt).getTime() : 0),
+      status: (log) => log.status || '',
+      recipient: (log) => log.recipientEmail || '',
+      type: (log) => log.type || '',
+    },
+    { key: 'created', dir: 'desc' },
+  );
+  const activityTable = useSortedRows(
+    filteredActivity,
+    {
+      created: (log) => (log.createdAt ? new Date(log.createdAt).getTime() : 0),
+      action: (log) => log.action || '',
+      actor: (log) => log.actor || '',
+    },
+    { key: 'created', dir: 'desc' },
+  );
+  const activeRows = tab === 'emails' ? emailTable.sorted : activityTable.sorted;
+  const activeSort = tab === 'emails' ? emailTable.sort : activityTable.sort;
+  const activeToggle = tab === 'emails' ? emailTable.toggleSort : activityTable.toggleSort;
+  const pageCount = Math.max(1, Math.ceil(activeRows.length / PAGE_SIZE));
+  React.useEffect(() => { setPage(1); }, [tab, search]);
+  React.useEffect(() => { if (page > pageCount) setPage(pageCount); }, [page, pageCount]);
+  const emailRows = emailTable.sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const activityRows = activityTable.sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
   if (error) return <AdminError message={error} onRetry={reload} />;
 
   return (
@@ -49,9 +83,39 @@ export default function AdminLogsPage() {
         title="Email &amp; activity logs"
         description="Read-only audit records for confirmation emails and administrative activity."
         actions={
-          <Button type="button" variant="outline" size="sm" onClick={reload} disabled={loading}>
-            <RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh
-          </Button>
+          <>
+            {tab === 'emails' ? (
+              <ExportCsvButton
+                rows={emailTable.sorted}
+                filename="email-logs.csv"
+                disabled={loading}
+                columns={[
+                  { label: 'Reference', value: (log) => log.referenceId || log.id },
+                  { label: 'Type', value: (log) => log.type || '' },
+                  { label: 'Recipient', value: (log) => log.recipientEmail || '' },
+                  { label: 'Subject', value: (log) => log.subject || '' },
+                  { label: 'Status', value: (log) => log.status || '' },
+                  { label: 'Created', value: (log) => formatAdminDate(log.createdAt) },
+                ]}
+              />
+            ) : (
+              <ExportCsvButton
+                rows={activityTable.sorted}
+                filename="activity-logs.csv"
+                disabled={loading}
+                columns={[
+                  { label: 'Action', value: (log) => log.action || '' },
+                  { label: 'Actor', value: (log) => log.actor || '' },
+                  { label: 'Role', value: (log) => log.actorRole || '' },
+                  { label: 'Description', value: (log) => log.description || '' },
+                  { label: 'Created', value: (log) => formatAdminDate(log.createdAt) },
+                ]}
+              />
+            )}
+            <Button type="button" variant="outline" size="sm" onClick={reload} disabled={loading}>
+              <RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh
+            </Button>
+          </>
         }
       />
 
@@ -78,15 +142,15 @@ export default function AdminLogsPage() {
             <thead>
               <tr>
                 <Th>Reference</Th>
-                <Th>Type</Th>
-                <Th>Recipient</Th>
+                <SortableTh label="Type" sortKey="type" sort={activeSort} onSort={activeToggle} />
+                <SortableTh label="Recipient" sortKey="recipient" sort={activeSort} onSort={activeToggle} />
                 <Th>Subject</Th>
-                <Th>Status</Th>
-                <Th>Created</Th>
+                <SortableTh label="Status" sortKey="status" sort={activeSort} onSort={activeToggle} />
+                <SortableTh label="Created" sortKey="created" sort={activeSort} onSort={activeToggle} />
               </tr>
             </thead>
             <tbody>
-              {filteredEmails.slice(0, 200).map((log) => (
+              {emailRows.map((log) => (
                 <tr key={log.id}>
                   <Td className="font-mono text-[0.78rem] text-navy-900">{log.referenceId || log.id}</Td>
                   <Td className="text-muted">{log.type || '—'}</Td>
@@ -108,14 +172,14 @@ export default function AdminLogsPage() {
         <AdminTable caption="Administrative activity logs">
           <thead>
             <tr>
-              <Th>Action</Th>
-              <Th>Actor</Th>
+              <SortableTh label="Action" sortKey="action" sort={activeSort} onSort={activeToggle} />
+              <SortableTh label="Actor" sortKey="actor" sort={activeSort} onSort={activeToggle} />
               <Th>Description</Th>
-              <Th>Created</Th>
+              <SortableTh label="Created" sortKey="created" sort={activeSort} onSort={activeToggle} />
             </tr>
           </thead>
           <tbody>
-            {filteredActivity.slice(0, 200).map((log) => (
+            {activityRows.map((log) => (
               <tr key={log.id}>
                 <Td className="font-semibold text-navy-900">{log.action || '—'}</Td>
                 <Td className="text-muted">
@@ -129,6 +193,9 @@ export default function AdminLogsPage() {
           </tbody>
         </AdminTable>
       )}
+      {!loading && activeRows.length > 0 ? (
+        <Pagination page={page} pageCount={pageCount} total={activeRows.length} pageSize={PAGE_SIZE} onPageChange={setPage} />
+      ) : null}
     </div>
   );
 }

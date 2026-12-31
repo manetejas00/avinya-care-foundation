@@ -8,11 +8,15 @@ import {
   AdminError,
   AdminTable,
   DetailRow,
+  ExportCsvButton,
+  Pagination,
   PillTabs,
   SearchField,
+  SortableTh,
   StatusPill,
   Td,
   Th,
+  useSortedRows,
 } from '@/components/admin/AdminUi';
 import { useAdminData } from '@/components/admin/useAdminData';
 import { useAdmin } from '@/components/admin/AdminProvider';
@@ -30,6 +34,8 @@ export default function AdminBookingsPage() {
   const [statusFilter, setStatusFilter] = React.useState('all');
   const [selected, setSelected] = React.useState<AdminDiagnosticBooking | null>(null);
   const [updating, setUpdating] = React.useState(false);
+  const [page, setPage] = React.useState(1);
+  const PAGE_SIZE = 20;
 
   const canManage = ['admin', 'manager'].includes(String(user?.role || '').toLowerCase());
   const bookings = overview?.data.diagnosticBookings ?? [];
@@ -62,6 +68,23 @@ export default function AdminBookingsPage() {
     });
   }, [bookings, search, statusFilter]);
 
+  const { sorted, sort, toggleSort } = useSortedRows(
+    filtered,
+    {
+      id: (b) => b.id,
+      patient: (b) => b.patientName || '',
+      test: (b) => b.testName || '',
+      date: (b) => b.date || '',
+      price: (b) => Number(b.price) || 0,
+      status: (b) => b.status || '',
+    },
+    { key: 'date', dir: 'desc' },
+  );
+  const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  React.useEffect(() => { setPage(1); }, [search, statusFilter]);
+  React.useEffect(() => { if (page > pageCount) setPage(pageCount); }, [page, pageCount]);
+  const pageRows = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
   const updateStatus = async (booking: AdminDiagnosticBooking, status: string) => {
     if (!token || status === booking.status) return;
     setUpdating(true);
@@ -85,9 +108,30 @@ export default function AdminBookingsPage() {
         title="Diagnostic bookings"
         description="Test booking requests submitted from the diagnostics page. Confirm the provider, slot and final charges before a patient attends."
         actions={
-          <Button type="button" variant="outline" size="sm" onClick={reload} disabled={loading}>
-            <RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh
-          </Button>
+          <>
+            <ExportCsvButton
+              rows={sorted}
+              filename="diagnostic-bookings.csv"
+              disabled={loading}
+              columns={[
+                { label: 'Booking ID', value: (b) => b.id },
+                { label: 'Patient', value: (b) => b.patientName || '' },
+                { label: 'Phone', value: (b) => b.patientPhone || '' },
+                { label: 'Email', value: (b) => b.patientEmail || '' },
+                { label: 'Test', value: (b) => b.testName || '' },
+                { label: 'Date', value: (b) => b.date || '' },
+                { label: 'Slot', value: (b) => b.timeSlot || '' },
+                { label: 'Collection', value: (b) => b.collectionMethod || '' },
+                { label: 'City', value: (b) => b.city || '' },
+                { label: 'Price', value: (b) => b.price },
+                { label: 'Status', value: (b) => b.status || '' },
+                { label: 'Received', value: (b) => formatAdminDate(b.createdAt) },
+              ]}
+            />
+            <Button type="button" variant="outline" size="sm" onClick={reload} disabled={loading}>
+              <RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh
+            </Button>
+          </>
         }
       />
 
@@ -123,18 +167,18 @@ export default function AdminBookingsPage() {
         <AdminTable caption="Diagnostic bookings">
           <thead>
             <tr>
-              <Th>Booking</Th>
-              <Th>Patient</Th>
-              <Th>Test</Th>
-              <Th>Date &amp; slot</Th>
+              <SortableTh label="Booking" sortKey="id" sort={sort} onSort={toggleSort} />
+              <SortableTh label="Patient" sortKey="patient" sort={sort} onSort={toggleSort} />
+              <SortableTh label="Test" sortKey="test" sort={sort} onSort={toggleSort} />
+              <SortableTh label="Date & slot" sortKey="date" sort={sort} onSort={toggleSort} />
               <Th>Collection</Th>
-              <Th>Price</Th>
-              <Th>Status</Th>
+              <SortableTh label="Price" sortKey="price" sort={sort} onSort={toggleSort} />
+              <SortableTh label="Status" sortKey="status" sort={sort} onSort={toggleSort} />
               <Th><span className="sr-only">Actions</span></Th>
             </tr>
           </thead>
           <tbody>
-            {filtered.slice(0, 200).map((booking) => (
+            {pageRows.map((booking) => (
               <tr key={booking.id}>
                 <Td className="font-mono text-[0.8rem] text-navy-900">
                   {booking.id}
@@ -166,6 +210,9 @@ export default function AdminBookingsPage() {
           </tbody>
         </AdminTable>
       )}
+      {!loading && filtered.length > 0 ? (
+        <Pagination page={page} pageCount={pageCount} total={sorted.length} pageSize={PAGE_SIZE} onPageChange={setPage} />
+      ) : null}
 
       <Dialog open={Boolean(selected)} onOpenChange={(open) => (!open ? setSelected(null) : undefined)}>
         {selected ? (

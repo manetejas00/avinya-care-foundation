@@ -9,11 +9,15 @@ import {
   AdminTable,
   ConfirmButton,
   DetailRow,
+  ExportCsvButton,
+  Pagination,
   PillTabs,
   SearchField,
+  SortableTh,
   StatusPill,
   Td,
   Th,
+  useSortedRows,
 } from '@/components/admin/AdminUi';
 import { useAdminData } from '@/components/admin/useAdminData';
 import { useAdmin } from '@/components/admin/AdminProvider';
@@ -45,7 +49,8 @@ export default function AdminSubmissionsPage() {
   const [type, setType] = React.useState('all');
   const [selected, setSelected] = React.useState<AdminSubmission | null>(null);
   const [updating, setUpdating] = React.useState(false);
-  const [visible, setVisible] = React.useState(40);
+  const [page, setPage] = React.useState(1);
+  const PAGE_SIZE = 25;
 
   const role = String(user?.role || '').toLowerCase();
   const canDelete = ['admin', 'manager'].includes(role);
@@ -97,6 +102,23 @@ export default function AdminSubmissionsPage() {
     });
   }, [submissions, search, type]);
 
+  const { sorted, sort, toggleSort } = useSortedRows(
+    filtered,
+    {
+      type: (item) => submissionTypeLabel(item.formType),
+      id: (item) => item.id,
+      name: (item) => item.name || '',
+      contact: (item) => [item.email, item.phone].filter(Boolean).join(' '),
+      status: (item) => (item.formType === 'donation' ? item.paymentStatus || 'PENDING' : item.deliveryStatus || ''),
+      created: (item) => (item.createdAt ? new Date(item.createdAt).getTime() : 0),
+    },
+    { key: 'created', dir: 'desc' },
+  );
+  const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  React.useEffect(() => { setPage(1); }, [search, type]);
+  React.useEffect(() => { if (page > pageCount) setPage(pageCount); }, [page, pageCount]);
+  const pageRows = sorted.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
   const deleteSubmission = async (item: AdminSubmission) => {
     if (!token) return;
     try {
@@ -138,15 +160,30 @@ export default function AdminSubmissionsPage() {
         }
       />
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <SearchField value={search} onChange={setSearch} placeholder="Search name, email, phone, message…" />
+        <ExportCsvButton
+          rows={sorted}
+          filename="form-submissions.csv"
+          disabled={loading}
+          columns={[
+            { label: 'Reference', value: (item) => item.id },
+            { label: 'Type', value: (item) => submissionTypeLabel(item.formType) },
+            { label: 'Name', value: (item) => item.name || '' },
+            { label: 'Email', value: (item) => item.email || '' },
+            { label: 'Phone', value: (item) => item.phone || '' },
+            { label: 'Category', value: (item) => item.category || item.interest || '' },
+            { label: 'Amount', value: (item) => (item.formType === 'donation' ? item.amount : '') },
+            { label: 'Payment status', value: (item) => (item.formType === 'donation' ? item.paymentStatus || 'PENDING' : '') },
+            { label: 'Received', value: (item) => formatAdminDate(item.createdAt) },
+          ]}
+        />
       </div>
       <PillTabs
         label="Filter submissions by type"
         value={type}
         onChange={(value) => {
           setType(value);
-          setVisible(40);
         }}
         options={tabs}
       />
@@ -167,18 +204,18 @@ export default function AdminSubmissionsPage() {
           <AdminTable caption="Form submissions">
             <thead>
               <tr>
-                <Th>Type</Th>
-                <Th>Reference</Th>
-                <Th>Name</Th>
-                <Th>Contact</Th>
+                <SortableTh label="Type" sortKey="type" sort={sort} onSort={toggleSort} />
+                <SortableTh label="Reference" sortKey="id" sort={sort} onSort={toggleSort} />
+                <SortableTh label="Name" sortKey="name" sort={sort} onSort={toggleSort} />
+                <SortableTh label="Contact" sortKey="contact" sort={sort} onSort={toggleSort} />
                 <Th>Summary</Th>
-                <Th>Status</Th>
-                <Th>Received</Th>
+                <SortableTh label="Status" sortKey="status" sort={sort} onSort={toggleSort} />
+                <SortableTh label="Received" sortKey="created" sort={sort} onSort={toggleSort} />
                 <Th><span className="sr-only">Actions</span></Th>
               </tr>
             </thead>
             <tbody>
-              {filtered.slice(0, visible).map((item) => (
+              {pageRows.map((item) => (
                 <tr key={item.id}>
                   <Td><Badge tone={item.formType === 'donation' ? 'orange' : 'green'}>{submissionTypeLabel(item.formType)}</Badge></Td>
                   <Td className="font-mono text-[0.78rem] text-navy-900">{item.id}</Td>
@@ -208,13 +245,7 @@ export default function AdminSubmissionsPage() {
               ))}
             </tbody>
           </AdminTable>
-          {filtered.length > visible ? (
-            <div className="text-center">
-              <Button type="button" variant="outline" onClick={() => setVisible((count) => count + 40)}>
-                Show more ({filtered.length - visible} remaining)
-              </Button>
-            </div>
-          ) : null}
+          <Pagination page={page} pageCount={pageCount} total={sorted.length} pageSize={PAGE_SIZE} onPageChange={setPage} />
         </>
       )}
 

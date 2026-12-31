@@ -17,6 +17,7 @@ const EXPLORE_LINKS = [
 ];
 
 const INVOLVED_LINKS = [
+  { label: 'Donate', href: '/donate' },
   { label: 'Request support', href: '/assistance' },
   { label: 'Volunteer with us', href: BRAND.volunteerFormUrl, external: true },
   { label: 'CSR & partnerships', href: '/get-involved#partnerships' },

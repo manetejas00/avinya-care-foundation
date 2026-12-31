@@ -1,7 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowRight, MapPin, Megaphone, Share2 } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, MapPin, Megaphone, Search, Share2 } from 'lucide-react';
 import type { CrowdfundingCampaign, CrowdfundingSnapshot } from '@/content/crowdfunding';
 import {
   CROWDFUNDING_CALCULATOR,
@@ -48,6 +49,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
   // Pledge presets mirror the legacy proposal cards.
   const [data, setData] = React.useState<CrowdfundingSnapshot>(initial);
   const [filter, setFilter] = React.useState('all');
+  const [query, setQuery] = React.useState('');
   const [calcInput, setCalcInput] = React.useState('2500');
   const [totalRaised, setTotalRaised] = React.useState<number | null>(null);
   const [recent, setRecent] = React.useState<RecentDonation[]>([]);
@@ -90,7 +92,15 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
   const calcValid = Number.isFinite(calcAmount) && calcAmount >= 100 && Number.isInteger(calcAmount);
 
   const spotlight = data.spotlight;
-  const visibleCampaigns = data.campaigns.filter((campaign) => filter === 'all' || campaign.category === filter);
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleCampaigns = data.campaigns.filter((campaign) => {
+    if (filter !== 'all' && campaign.category !== filter) return false;
+    if (!normalizedQuery) return true;
+    return [campaign.title, campaign.description, campaign.location, campaign.category_label, campaign.hospital_name]
+      .join(' ')
+      .toLowerCase()
+      .includes(normalizedQuery);
+  });
   const counts = CROWDFUNDING_FILTERS.map((item) => ({
     ...item,
     count: item.id === 'all' ? data.campaigns.length : data.campaigns.filter((c) => c.category === item.id).length,
@@ -138,20 +148,13 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
                       Proposed initiative. Budget, funding figures and dates require confirmation.
                     </p>
                     <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-                      <Button
-                        type="button"
-                        variant="accent"
-                        size="lg"
-                        className="flex-1"
-                        onClick={() =>
-                          open('donate', {
-                            amount: 5000,
-                            category: spotlight.donation_category || 'Mobile Medical Ambulance',
-                          })
-                        }
-                      >
-                        Enquire about this project
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <Button asChild variant="primary" size="lg" className="flex-1">
+                        <Link
+                          href={`/donate?campaign=${encodeURIComponent(spotlight.donation_category || 'Mobile Medical Ambulance')}&amount=5000`}
+                        >
+                          Donate now
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
                       </Button>
                       <Button
                         type="button"
@@ -185,7 +188,19 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
             <p className="text-[0.88rem] font-semibold text-blue-700">Project proposals · Ask for supporting documents</p>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter project proposals">
+          <div className="relative mt-6 max-w-md">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search project proposals…"
+              aria-label="Search project proposals"
+              className="field-input h-11 pl-10"
+            />
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter project proposals">
             {counts.map((item) => (
               <button
                 key={item.id}
@@ -205,8 +220,17 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
 
           {visibleCampaigns.length === 0 ? (
             <div className="mt-8 rounded-card border border-line bg-paper-50 p-10 text-center">
-              <h3 className="font-extrabold text-[1.2rem] text-navy-900">No project proposals in this category</h3>
-              <p className="mt-2 text-[0.95rem] text-muted">Choose another category or ask the team about current initiatives.</p>
+              <h3 className="font-extrabold text-[1.2rem] text-navy-900">
+                {query.trim() ? 'No project proposals match your search' : 'No project proposals in this category'}
+              </h3>
+              <p className="mt-2 text-[0.95rem] text-muted">
+                {query.trim() ? 'Try a different keyword or clear the search.' : 'Choose another category or ask the team about current initiatives.'}
+              </p>
+              {query.trim() ? (
+                <button type="button" onClick={() => setQuery('')} className="mt-4 text-[0.86rem] font-bold text-blue-700 underline underline-offset-4">
+                  Clear search
+                </button>
+              ) : null}
             </div>
           ) : (
             <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -238,19 +262,15 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
                           Proposed initiative. Budget, funding figures and dates require confirmation.
                         </p>
                         <div className="mt-4 flex gap-2.5">
-                          <Button
-                            type="button"
-                            variant="accent"
-                            className="flex-1"
-                            onClick={() =>
-                              open('donate', {
-                                amount: PLEDGE_AMOUNTS[campaign.campaign_id] ?? 1000,
-                                category: campaign.donation_category,
-                              })
-                            }
-                          >
-                            Pledge interest
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          <Button asChild variant="primary" className="flex-1">
+                            <Link
+                              href={`/donate?campaign=${encodeURIComponent(
+                                campaign.donation_category || campaign.title,
+                              )}&amount=${PLEDGE_AMOUNTS[campaign.campaign_id] ?? 1000}`}
+                            >
+                              Donate now
+                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </Link>
                           </Button>
                           <Button
                             type="button"
@@ -338,17 +358,18 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
             </div>
             <div className="flex flex-col justify-between rounded-2xl border border-line bg-paper-50 p-5">
               <p className="text-[0.92rem] leading-relaxed text-muted">{CROWDFUNDING_CALCULATOR.impactText}</p>
-              <Button
-                type="button"
-                variant="accent"
-                size="lg"
-                className="mt-5 w-full"
-                disabled={!calcValid}
-                onClick={() => open('donate', { amount: calcAmount })}
-              >
-                Record interest for {calcValid ? formatCurrency(calcAmount, { maximumFractionDigits: 0 }) : '₹—'}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+              {calcValid ? (
+                <Button asChild variant="primary" size="lg" className="mt-5 w-full">
+                  <Link href={`/donate?amount=${calcAmount}`}>
+                    Contribute {formatCurrency(calcAmount, { maximumFractionDigits: 0 })}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+              ) : (
+                <Button type="button" variant="primary" size="lg" className="mt-5 w-full" disabled>
+                  Enter an amount to continue
+                </Button>
+              )}
             </div>
           </div>
         </div>

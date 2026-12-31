@@ -9,6 +9,7 @@ Avinya Care Foundation helps people in Vasai–Virar and Mumbai with healthcare 
 - `/` — homepage (hero, programmes, Health Connect services, impact, health news, contact)
 - `/about` — purpose, values, team profiles
 - `/test/<id>` — individual diagnostic test detail pages (static export; `/test/view` fallback for ids added later). The retired catalogue URLs `/diagnostic-tests`, `/doctors` and `/diagnostics` 301-redirect to `/`.
+- `/donate` — guided donation journey (cause, amount, donor details, UPI payment reference, review, confirmation with downloadable acknowledgement)
 - `/crowdfunding` — project proposals, contribution calculator, FAQ
 - `/gallery` — community work gallery with lightbox
 - `/assistance`, `/transparency`, `/events`, `/privacy`, `/terms`, `/get-involved`
