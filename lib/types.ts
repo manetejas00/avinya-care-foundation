@@ -35,6 +35,3 @@ export interface SnapshotData {
   galleries: GalleryItem[];
 }
 
-export function adminUnusedFields(campaign: CrowdfundingCampaign): CrowdfundingCampaign {
-  return campaign;
-}

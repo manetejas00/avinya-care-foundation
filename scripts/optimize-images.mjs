@@ -16,12 +16,7 @@ const WIDTH_SETS = [
     match: /^(mobile_ambulance_clinic|eye_hospital_construction|pediatric_ward_setup|dialysis_center_setup|rural_medical_camp)\.jpg$/,
     widths: [480, 800, 1200],
   },
-  { match: /^cancer-screening-lab\.jpg$/, widths: [640, 960] },
-  { match: /^hero-telehealth\.jpg$/, widths: [640, 960] },
   { match: /^team\/.+\.(jpg|jpeg|png)$/i, widths: [400, 700], folder: 'team' },
-  { match: /^stories\/.+\.(jpg|jpeg|png)$/i, widths: [400, 800], folder: 'stories' },
-  { match: /^initiatives\/.+\.(jpg|jpeg|png)$/i, widths: [640, 960], folder: 'initiatives' },
-  { match: /^health-camp\/.+\.(jpg|jpeg|png)$/i, widths: [640, 960], folder: 'health-camp' },
   { match: /^docs\/.+\.(jpg|jpeg|png)$/i, widths: [160], folder: 'docs' },
 ];
 

@@ -1,14 +1,14 @@
 import type { MetadataRoute } from 'next';
+import { BRAND } from '@/content/brand';
 
 export const dynamic = 'force-static';
-import { BRAND } from '@/content/brand';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/'],
+      disallow: ['/api/', '/admin'],
     },
     sitemap: `${BRAND.siteUrl}/sitemap.xml`,
   };

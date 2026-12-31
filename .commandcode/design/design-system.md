@@ -70,3 +70,16 @@ Focus ring: `--color-navy-900` on light surfaces, `--color-orange-500` inside `.
 - Forms use visible labels, `aria-invalid`, `aria-describedby` error ids, `role="alert"` errors, server reference in `role="status"`.
 - Reduced-motion paths for all animation; content visible by default (no JS-gated visibility).
 - Contrast: body ≥ 4.5:1, large ≥ 3:1; status never color-only (icons/text accompany).
+
+
+## Admin panel shell
+
+The operations admin panel (`/admin`) reuses the same tokens with a compact application shell:
+
+- Dark navy sidebar (`navy-950`) with orange uppercase eyebrow, white nav links and an active state using a white pill (`bg-white text-navy-900`) mirroring the public navbar's brand mark.
+- Warm sand content background (`sand-50`) with white data tables/cards (`rounded-card`, `border-line`, `shadow-soft`).
+- Status pills use the semantic palette: green for paid/confirmed/completed/published, orange for pending/rescheduled, red for cancelled/failed.
+- Destructive actions use a two-step `ConfirmButton` (armed state switches to the accent colour) instead of browser dialogs.
+- Forms reuse `.field-label`, `.field-input` and `.field-error` with the same aria-invalid/aria-describedby pattern as public modals.
+- Tables sit in horizontal scroll containers with `min-w-0` parents so mobile layouts never overflow the viewport.
+- Admin pages export `noindex` metadata; the login page uses the split brand mark + card composition.

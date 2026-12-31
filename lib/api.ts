@@ -2,7 +2,7 @@ import { ApiError, fetchJson, fetchWithFallback } from '@/lib/http';
 import type { DiagnosticTest } from '@/content/diagnostics';
 import type { CrowdfundingCampaign, CrowdfundingSnapshot } from '@/content/crowdfunding';
 import { normalizeDiagnosticTests } from '@/lib/diagnostics';
-import { loadGalleryWithFetcher, normalizeGalleryItems } from '@/lib/gallery';
+import { loadGalleryWithFetcher } from '@/lib/gallery';
 import { loadDonationData, type DonationStats, type RecentDonation } from '@/lib/donations';
 import type { GalleryItem } from '@/lib/types';
 
@@ -18,10 +18,6 @@ export async function loadGalleryClient(): Promise<GalleryItem[]> {
   return loadGalleryWithFetcher(fetch);
 }
 
-export async function loadGalleryItemsFromPayload(payload: unknown): Promise<GalleryItem[]> {
-  const data = payload && typeof payload === 'object' ? (payload as { data?: unknown }).data : undefined;
-  return normalizeGalleryItems(data);
-}
 
 export interface CrowdfundingApiResponse {
   status: string;

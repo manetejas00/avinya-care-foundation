@@ -37,6 +37,8 @@ test('confirmation dispatch is single and failed requests cannot fabricate booki
 test('public sign-in surfaces do not publish default credentials', () => {
   const layouts = [read('app/layout.tsx'), read('components/site/Navbar.tsx'), read('components/site/Footer.tsx')].join('\n');
   assert.doesNotMatch(layouts, /Demo@|defaultPassword|quickAccountSelect/);
-  const htaccess = read('.htaccess');
-  assert.match(htaccess, /\^admin/);
+  const robots = read('app/robots.ts');
+  assert.match(robots, /'\/admin'/);
+  const adminLogin = read('app/admin/login/page.tsx');
+  assert.match(adminLogin, /autoComplete="current-password"/);
 });

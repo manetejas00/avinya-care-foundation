@@ -1,6 +1,6 @@
 # AvinyaCareFoundation
 
-AvinyaCareFoundation is a healthcare-awareness and community-support website built with a **Next.js (App Router) static export frontend**, a **PHP API for Hostinger shared hosting**, and a compatible **Node.js API adapter for local development**.
+AvinyaCareFoundation is a healthcare-awareness and community-support website built with a **Next.js (App Router) static export frontend**, an **admin panel at `/admin`**, a **PHP API for Hostinger shared hosting**, and a compatible **Node.js API adapter for local development**.
 
 Avinya Care Foundation helps people in Vasai–Virar and Mumbai with healthcare information, care navigation, diagnostic test enquiries, community support and project contribution enquiries. **No one should face a health crisis alone.**
 
@@ -16,13 +16,27 @@ Avinya Care Foundation helps people in Vasai–Virar and Mumbai with healthcare 
 - `/coming-soon` — launch countdown and notify form
 - Custom 404 page
 
-The previous legacy operations admin dashboard is **retired** and no longer part of the public frontend. Backend admin/API files under `api/` are unchanged.
+## Admin panel (`/admin`)
+
+The operational admin panel is part of the Next.js app (noindex, excluded from the sitemap and disallowed in robots.txt). It uses the existing admin APIs (`/api/admin-auth.php` and `/api/admin-data.php`) with bearer-token sessions and role checks enforced server-side.
+
+- `/admin/login` — email/username + password sign-in, remember me, forgot-password request, forced password change for temporary passwords
+- `/admin` — overview dashboard (submissions, donation interest totals, diagnostic bookings, catalogue counts, recent activity)
+- `/admin/bookings` — diagnostic test bookings with detail view and status updates (admin/manager)
+- `/admin/submissions` — all website form submissions with type filters, search, detail view, donation payment verification (admin) and two-step delete (admin/manager)
+- `/admin/tests` — diagnostic test catalogue create/edit/delete (admin)
+- `/admin/gallery` — publish toggle, reorder and delete gallery media (admin/manager)
+- `/admin/users` — user directory with account deactivation (admin)
+- `/admin/settings` — public organization/contact settings (admin)
+- `/admin/logs` — email delivery and activity audit logs
+
+Accounts are created through the backend workflows. Authentication tokens live in browser storage under `avinya_admin_token` (session storage by default, local storage with "Remember me").
 
 ## Technology
 
-- **Frontend:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict), Tailwind CSS v4, shadcn-style UI primitives (Radix UI), Lucide icons, Motion (Framer Motion), react-hook-form/zod dependencies, sonner.
+- **Frontend:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict), Tailwind CSS v4, shadcn-style UI primitives (Radix UI: dialog, accordion, label, slot), Lucide icons, Motion (Framer Motion), sonner toasts.
 - **Static content pipeline:** `scripts/snapshot-content.mjs` builds `content/catalogue.snapshot.json` from seed data (`data/`) with safer copy overrides merged; `scripts/optimize-images.mjs` generates responsive WebP derivatives + `content/image-manifest.json`.
-- **Local API:** `server.mjs` (Node) — same endpoints/response shapes as PHP. Next dev proxies `/api` to it.
+- **Local API:** `server.mjs` (Node) — same endpoints/response shapes as PHP. Next dev proxies `/api` to it via `scripts/dev-api.mjs` (port 3100).
 - **Production API:** PHP endpoints in `api/` on Hostinger shared hosting (LiteSpeed/Apache) + MySQL + SMTP.
 - **No Node runtime is required in production** — the static export in `out/` is deployed with the PHP API.
 
@@ -39,14 +53,14 @@ The previous legacy operations admin dashboard is **retired** and no longer part
 3. Start both local servers (two terminals):
 
    ```bash
-   # Terminal 1 — local Node API adapter (port 3000)
+   # Terminal 1 — local Node API adapter (port 3100)
    npm run dev:api
 
-   # Terminal 2 — Next.js dev server (port 3001, proxies /api to :3000)
+   # Terminal 2 — Next.js dev server (port 3001, proxies /api to :3100)
    npm run dev
    ```
 
-4. Open `http://localhost:3001`.
+4. Open `http://localhost:3001` (admin panel at `http://localhost:3001/admin`).
 
 ## Build & verification
 
@@ -60,7 +74,7 @@ npm run check      # preflight only
 
 ## Authentication and user management
 
-There is no public registration. Backend accounts are created only by an authorized administrator (API/admin workflows). Bootstrap values are set once via server environment and then removed. The public website does not expose an admin panel.
+There is no public registration. Backend accounts are created only by an authorized administrator (API/admin workflows). Bootstrap values are set once via server environment and then removed.
 
 ## Environment configuration
 
@@ -71,11 +85,11 @@ Never store passwords, access tokens, private keys, database credentials, or pro
 ## Project structure
 
 ```text
-app/             Next.js App Router pages, layout, sitemap/robots
-components/      UI primitives (components/ui) and site components (components/site)
+app/             Next.js App Router: (site) public pages, admin pages, layouts, sitemap/robots, 404
+components/      UI primitives (ui), public site components (site), admin components (admin)
 content/         Brand facts, page copy, generated catalogue snapshot + image manifest
-lib/             API/client helpers, validation, normalisation, SEO, analytics, formatting
-public/          Static assets (logos, images, videos, optimised WebP, gallery media, admin-free favicon set)
+lib/             API/client helpers (http, api, admin), validation, normalisation, SEO, analytics, formatting
+public/          Static assets (logos, images, videos, optimised WebP, gallery media, favicons, llms.txt)
 api/             PHP API endpoints and database helpers (shared hosting)
 data/            Seed JSON + copy overrides (also deployed for PHP API)
 services/        Node domain logic, HTTP helpers, email, AI and healthcare services
@@ -83,7 +97,6 @@ config/          Node environment loading and static content types
 server.mjs       Local Node.js API adapter (not deployed in production)
 scripts/         Snapshot/image generation, validation, deployment and maintenance scripts
 test/            Node test suites
-archive/legacy-frontend/  Archived pre-redesign HTML/CSS/JS (reference only — NOT deployed)
 docs/            Project documentation and setup guides
 ```
 

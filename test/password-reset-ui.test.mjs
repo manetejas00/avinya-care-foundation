@@ -8,20 +8,25 @@ const phpAvailable = [process.env.PHP_BINARY, 'php'].filter(Boolean).some(
   (binary) => spawnSync(binary, ['--version'], { stdio: 'ignore' }).status === 0,
 );
 
-test('the retired admin dashboard is not present in the public frontend', async () => {
-  const outFiles = await import('node:fs/promises').then((fs) =>
-    fs.readdir(new URL('../out/', import.meta.url)).catch(() => []),
-  );
-  const publicFiles = await import('node:fs/promises').then((fs) =>
-    fs.readdir(new URL('../public/', import.meta.url)).catch(() => []),
-  );
-  for (const name of [...outFiles, ...publicFiles]) {
-    assert.notEqual(String(name).toLowerCase(), 'admin.html');
+test('admin panel pages are exported as noindex static pages', async () => {
+  const fs = await import('node:fs/promises');
+  const outFiles = await fs.readdir(new URL('../out/', import.meta.url)).catch(() => []);
+  if (outFiles.includes('admin.html')) {
+    const adminHtml = await readFile(new URL('../out/admin.html', import.meta.url), 'utf8');
+    assert.match(adminHtml, /noindex/i);
+    await fs.stat(new URL('../out/admin/login.html', import.meta.url));
+    const loginHtml = await readFile(new URL('../out/admin/login.html', import.meta.url), 'utf8');
+    assert.match(loginHtml, /noindex/i);
   }
-  const layout = await readFile(new URL('../app/layout.tsx', import.meta.url), 'utf8');
-  assert.match(layout, /<html lang="en"/);
-  assert.doesNotMatch(layout, /admin\.html/);
+  const layout = await readFile(new URL('../app/admin/layout.tsx', import.meta.url), 'utf8');
+  assert.match(layout, /robots: \{ index: false, follow: false \}/);
+  const publicFiles = await fs.readdir(new URL('../public/', import.meta.url)).catch(() => []);
+  assert.ok(!mediumIncludes(publicFiles, 'admin.html'));
 });
+
+function mediumIncludes(list, value) {
+  return list.some((entry) => String(entry).toLowerCase() === value);
+}
 
 test('password reset store persists a verifiable hash and atomically revokes the link and sessions', { skip: !phpAvailable }, () => {
   const result = execFileSync(phpAvailable ? process.env.PHP_BINARY || 'php' : 'php', [fileURLToPath(new URL('./password-reset-store.test.php', import.meta.url))], {

@@ -107,12 +107,15 @@ test('booking, log and campaign deletion persists without changing unrelated rec
   }
 });
 
-test('admin dashboard is retired from the public frontend', async () => {
+test('admin panel is wired to the existing admin APIs', async () => {
+  const layout = await readFile(new URL('../app/admin/layout.tsx', import.meta.url), 'utf8');
+  assert.match(layout, /AdminProvider/);
+  assert.match(layout, /robots/);
+  const login = await readFile(new URL('../app/admin/login/page.tsx', import.meta.url), 'utf8');
+  assert.match(login, /adminLogin|login\(/);
+  const client = await readFile(new URL('../lib/admin.ts', import.meta.url), 'utf8');
+  assert.match(client, /\/api\/admin-auth\.php/);
+  assert.match(client, /\/api\/admin-data\.php/);
   const htaccess = await readFile(new URL('../.htaccess', import.meta.url), 'utf8');
-  assert.match(htaccess, /\^admin\(\?:\\\.html\)\?\/\?\$ \/ \[R=301,L\]/);
-  const fs = await import('node:fs/promises');
-  await assert.rejects(fs.stat(new URL('../public/admin.html', import.meta.url)));
-  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.equal(Boolean(pkg.scripts.dev), true);
-  assert.equal(Boolean(pkg.dependencies.next), true);
+  assert.doesNotMatch(htaccess, /RewriteRule \^admin/);
 });

@@ -46,9 +46,6 @@ Options -Indexes
   RewriteRule ^(?:health-camp|preregistration)(?:\.html)?/?$ https://docs.google.com/forms/d/e/1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/viewform [R=302,L,NE,QSD,NC]
   RewriteRule ^donation-guide(?:\.html)?/?$ /#donation-guide [R=302,L,NE]
 
-  # Admin dashboard has been retired from the public frontend.
-  RewriteRule ^admin(?:\.html)?/?$ / [R=301,L]
-
   # Redirect .html to clean URLs (only for direct requests, except components)
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
   RewriteCond %{REQUEST_URI} !^/components/ [NC]
