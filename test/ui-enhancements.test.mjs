@@ -59,13 +59,17 @@ test('admin tables support sorting, pagination, CSV export and confirmation-safe
   assert.match(ui, /export function Pagination/);
   assert.match(ui, /export function ExportCsvButton/);
   assert.match(ui, /text\/csv/);
-  for (const page of ['app/admin/bookings/page.tsx', 'app/admin/submissions/page.tsx', 'app/admin/users/page.tsx', 'app/admin/logs/page.tsx']) {
+  for (const page of ['app/admin/submissions/page.tsx', 'app/admin/users/page.tsx', 'app/admin/logs/page.tsx']) {
     const source = await read(page);
     assert.match(source, /ExportCsvButton/, `${page} should export CSV`);
     assert.match(source, /Pagination/, `${page} should paginate`);
     assert.match(source, /SortableTh/, `${page} should sort`);
   }
+  assert.equal(await read('app/admin/bookings/page.tsx').then(() => true, () => false), false, 'admin bookings page should be removed');
   const dashboard = await read('app/admin/page.tsx');
+  assert.doesNotMatch(dashboard, /Diagnostic bookings|\/admin\/bookings/);
+  const shell = await read('components/admin/AdminShell.tsx');
+  assert.doesNotMatch(shell, /\/admin\/bookings|Diagnostic bookings/);
   assert.match(dashboard, /Verified donations/);
   assert.match(dashboard, /Pending tasks/);
   assert.match(dashboard, /last 7 days/i);

@@ -4,7 +4,6 @@ import * as React from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  CalendarCheck,
   CircleAlert,
   FileText,
   FlaskConical,
@@ -63,8 +62,8 @@ export default function AdminDashboardPage() {
             <div key={item} className="h-28 animate-pulse rounded-card bg-paper-200" />
           ))}
         </div>
-        <div className="grid gap-4 lg:grid-cols-3">
-          {[0, 1, 2].map((item) => (
+        <div className="grid gap-4 lg:grid-cols-2">
+          {[0, 1].map((item) => (
             <div key={item} className="h-64 animate-pulse rounded-card bg-paper-200" />
           ))}
         </div>
@@ -76,16 +75,13 @@ export default function AdminDashboardPage() {
 
   const { analytics, data } = overview;
   const allSubmissions = data.formSubmissions;
-  const allBookings = data.diagnosticBookings;
   const submissions = allSubmissions.filter((item) => isWithinRange(item.createdAt, rangeDays));
-  const bookings = allBookings.filter((item) => isWithinRange(item.createdAt, rangeDays));
   const donations = submissions.filter((item) => item.formType === 'donation');
   const verifiedStatuses = ['PAID', 'CONFIRMED', 'SUCCESS'];
   const verifiedDonations = donations.filter((item) => verifiedStatuses.includes(String(item.paymentStatus || '').toUpperCase()));
   const verifiedTotal = verifiedDonations.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
   const pendingDonations = donations.filter((item) => String(item.paymentStatus || 'PENDING').toUpperCase() === 'PENDING');
   const pendingWithUtr = pendingDonations.filter((item) => Boolean(item.transactionId));
-  const pendingBookings = bookings.filter((item) => String(item.status || '').toLowerCase() === 'pending');
 
   const stats = [
     {
@@ -110,11 +106,11 @@ export default function AdminDashboardPage() {
       icon: Inbox,
     },
     {
-      label: 'Diagnostic bookings',
-      value: String(bookings.length),
-      hint: `${pendingBookings.length} pending confirmation`,
-      href: '/admin/bookings',
-      icon: CalendarCheck,
+      label: 'Other enquiries',
+      value: String(submissions.filter((item) => item.formType !== 'donation').length),
+      hint: 'Contact, support, volunteer and partnership forms',
+      href: '/admin/submissions',
+      icon: FileText,
     },
   ];
 
@@ -129,33 +125,19 @@ export default function AdminDashboardPage() {
     status,
     count: donations.filter((item) => String(item.paymentStatus || 'PENDING').toUpperCase() === status).length,
   }));
-  const bookingStatusCounts = (() => {
-    const map: Record<string, number> = {};
-    bookings.forEach((item) => {
-      const key = String(item.status || 'pending');
-      map[key] = (map[key] || 0) + 1;
-    });
-    return Object.entries(map).sort((a, b) => b[1] - a[1]);
-  })();
 
   const pendingTaskItems = [
-    ...pendingWithUtr.slice(0, 4).map((item) => ({
+    ...pendingWithUtr.slice(0, 5).map((item) => ({
       id: item.id,
       label: `Verify UPI reference from ${item.name || 'donor'}`,
       meta: `${formatCurrency(Number(item.amount) || 0, { maximumFractionDigits: 0 })} · UTR ${item.transactionId}`,
       href: '/admin/submissions?type=donation',
     })),
-    ...pendingDonations.filter((item) => !item.transactionId).slice(0, 2).map((item) => ({
+    ...pendingDonations.filter((item) => !item.transactionId).slice(0, 4).map((item) => ({
       id: item.id,
       label: `Follow up donation interest from ${item.name || 'donor'}`,
       meta: `${formatCurrency(Number(item.amount) || 0, { maximumFractionDigits: 0 })} · no payment claimed`,
       href: '/admin/submissions?type=donation',
-    })),
-    ...pendingBookings.slice(0, 3).map((booking) => ({
-      id: booking.id,
-      label: `Confirm booking for ${booking.patientName || 'patient'}`,
-      meta: `${booking.testName || 'Diagnostic test'} · ${booking.date || 'date to confirm'}`,
-      href: '/admin/bookings',
     })),
   ].slice(0, 8);
 
@@ -163,7 +145,7 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <AdminSectionTitle
         title="Overview"
-        description="Verified donation totals, enquiry queues and diagnostic requests from the existing PHP/Node admin APIs."
+        description="Verified donation totals, enquiry queues and content managed through the existing PHP/Node admin APIs."
         actions={
           <>
             <div className="flex items-center gap-1 rounded-[10px] border border-line bg-white p-1" role="group" aria-label="Filter dashboard by date range">
@@ -234,7 +216,7 @@ export default function AdminDashboardPage() {
         })}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3 [&>*]:min-w-0">
+      <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
         <AdminPanel>
           <h2 className="text-[1.05rem] font-extrabold text-navy-900">Donation payment status</h2>
           <p className="mt-1 text-[0.8rem] text-muted">
@@ -254,32 +236,18 @@ export default function AdminDashboardPage() {
         </AdminPanel>
 
         <AdminPanel>
-          <h2 className="text-[1.05rem] font-extrabold text-navy-900">Booking status summary</h2>
-          <p className="mt-1 text-[0.8rem] text-muted">{bookings.length} diagnostic {bookings.length === 1 ? 'booking' : 'bookings'} loaded.</p>
-          {bookingStatusCounts.length === 0 ? (
-            <p className="mt-4 text-sm text-muted">No diagnostic bookings in this range.</p>
-          ) : (
-            <div className="mt-4 space-y-3">
-              {bookingStatusCounts.map(([status, count]) => (
-                <BarRow key={status} label={status.charAt(0).toUpperCase() + status.slice(1)} count={count} total={bookings.length} tone="bg-blue-700" />
-              ))}
-            </div>
-          )}
-        </AdminPanel>
-
-        <AdminPanel>
           <h2 className="text-[1.05rem] font-extrabold text-navy-900">Pending tasks</h2>
-          <p className="mt-1 text-[0.8rem] text-muted">Items that need a human follow-up.</p>
+          <p className="mt-1 text-[0.8rem] text-muted">Donation records that need a human follow-up.</p>
           {pendingTaskItems.length === 0 ? (
             <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-line bg-paper-50 p-4 text-sm text-muted">
               <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#2f8f28]" aria-hidden="true" />
-              Nothing pending right now. Verified payments and confirmed bookings show up under all time.
+              Nothing pending right now. Verified payments show up under all time.
             </div>
           ) : (
             <ul className="mt-3 divide-y divide-line/70">
               {pendingTaskItems.map((task) => (
                 <li key={`${task.href}-${task.id}`} className="py-2.5 first:pt-0">
-                  <Link href={task.href} className="group block rounded-lg p-1.5 -mx-1.5 hover:bg-orange-50">
+                  <Link href={task.href} className="group -mx-1.5 block rounded-lg p-1.5 hover:bg-orange-50">
                     <span className="block text-[0.86rem] font-semibold text-navy-900 group-hover:text-orange-700">{task.label}</span>
                     <span className="mt-0.5 block text-[0.78rem] text-muted">{task.meta}</span>
                   </Link>
@@ -326,30 +294,35 @@ export default function AdminDashboardPage() {
 
         <AdminPanel>
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-[1.05rem] font-extrabold text-navy-900">Recent diagnostic bookings</h2>
-            <Link href="/admin/bookings" className="inline-flex items-center gap-1 text-[0.82rem] font-bold text-blue-700 hover:text-orange-700">
+            <h2 className="text-[1.05rem] font-extrabold text-navy-900">Recent donation records</h2>
+            <Link href="/admin/submissions?type=donation" className="inline-flex items-center gap-1 text-[0.82rem] font-bold text-blue-700 hover:text-orange-700">
               View all <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          {bookings.length === 0 ? (
-            <AdminEmpty title="No diagnostic bookings yet" description="Test requests submitted from the diagnostics page appear here." />
+          {donations.length === 0 ? (
+            <AdminEmpty title="No donation records yet" description="Donation interests and UPI payment references appear here." />
           ) : (
-            <AdminTable caption="Recent diagnostic bookings">
+            <AdminTable caption="Recent donation records">
               <thead>
                 <tr>
-                  <Th>Booking</Th>
-                  <Th>Patient</Th>
-                  <Th>Test</Th>
-                  <Th>Status</Th>
+                  <Th>Donor</Th>
+                  <Th>Amount</Th>
+                  <Th>Payment status</Th>
+                  <Th>Received</Th>
                 </tr>
               </thead>
               <tbody>
-                {bookings.slice(0, 6).map((booking) => (
-                  <tr key={booking.id}>
-                    <Td className="font-mono text-[0.78rem] text-navy-900">{booking.id}</Td>
-                    <Td className="font-semibold text-navy-900">{booking.patientName || '—'}</Td>
-                    <Td className="text-muted">{booking.testName || '—'}</Td>
-                    <Td><StatusPill status={booking.status} /></Td>
+                {donations.slice(0, 6).map((item) => (
+                  <tr key={item.id}>
+                    <Td>
+                      <span className="block font-semibold text-navy-900">{item.isAnonymous ? 'Anonymous donor' : item.name || '—'}</span>
+                      <span className="block text-[0.76rem] text-muted">{item.category || item.interest || 'General Fund'}</span>
+                    </Td>
+                    <Td className="whitespace-nowrap font-semibold text-navy-900">
+                      {formatCurrency(Number(item.amount) || 0, { maximumFractionDigits: 0 })}
+                    </Td>
+                    <Td><StatusPill status={item.paymentStatus || 'PENDING'} /></Td>
+                    <Td className="whitespace-nowrap text-muted">{formatAdminDate(item.createdAt)}</Td>
                   </tr>
                 ))}
               </tbody>

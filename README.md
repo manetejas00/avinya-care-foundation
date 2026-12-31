@@ -25,8 +25,7 @@ Avinya Care Foundation helps people in Vasai–Virar and Mumbai with healthcare 
 The operational admin panel is part of the Next.js app (noindex, excluded from the sitemap and disallowed in robots.txt). It uses the existing admin APIs (`/api/admin-auth.php` and `/api/admin-data.php`) with bearer-token sessions and role checks enforced server-side.
 
 - `/admin/login` — email/username + password sign-in, remember me, forgot-password request, forced password change for temporary passwords
-- `/admin` — overview dashboard (submissions, donation interest totals, diagnostic bookings, catalogue counts, recent activity)
-- `/admin/bookings` — diagnostic test bookings with detail view and status updates (admin/manager)
+- `/admin` — overview dashboard (verified donations, pending payment verification, form submissions, catalogue counts, recent activity)
 - `/admin/submissions` — all website form submissions with type filters, search, detail view, donation payment verification (admin) and two-step delete (admin/manager)
 - `/admin/tests` — diagnostic test catalogue create/edit/delete (admin)
 - `/admin/gallery` — publish toggle, reorder and delete gallery media (admin/manager)

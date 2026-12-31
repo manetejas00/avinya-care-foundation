@@ -6,7 +6,7 @@ AvinyaCareFoundation is a **Next.js App Router static export** frontend with two
 
 - `app/layout.tsx` — root layout: fonts (Manrope + Newsreader), global CSS, base JSON-LD, providers.
 - `app/(site)/layout.tsx` — public site chrome (skip link, Navbar, Footer, SocialDock). Public pages live under `app/(site)/`: home, about, test/[id], test/view, crowdfunding, gallery, assistance, transparency, events, privacy, terms, get-involved, coming-soon. Route groups do not change URLs.
-- `app/admin/` — admin panel with its own layout/shell (no public navbar/footer): login, overview, bookings, submissions, tests, gallery, users, settings, logs. `noindex` metadata; excluded from the sitemap and disallowed in robots.
+- `app/admin/` — admin panel with its own layout/shell (no public navbar/footer): login, overview, submissions, tests, gallery, users, settings, logs. The diagnostic bookings admin module has been removed; backend booking endpoints remain for public test requests. `noindex` metadata; excluded from the sitemap and disallowed in robots.
 - `app/not-found.tsx` — custom 404 rendered with the public chrome.
 - `components/ui/` — shadcn-style primitives (Radix dialog/accordion, button, fields, badge).
 - `components/site/` — public layout, sections, modals (single `ModalProvider` + `ModalHost`), feature clients (diagnostics, crowdfunding, gallery, news, team, coming-soon).
@@ -31,7 +31,7 @@ AvinyaCareFoundation is a **Next.js App Router static export** frontend with two
 
 - Auth: `AdminProvider` reads the bearer token from `avinya_admin_token` (sessionStorage or localStorage) and verifies it through `POST /api/admin-auth.php` (`action: verify`). Only 401/403 responses clear the stored token; transient failures (rate limits, network) retry before giving up. Sign-in also supports `forgot_password` and `change_password` (including the forced-change flow for temporary passwords).
 - Data: `GET /api/admin-data.php?action=get_admin_data` returns `currentUser`, `analytics`, and `data` (`formSubmissions`, `diagnosticBookings`, `doctorBookings`, `emailLogs`, `activityLogs`, `diagnosticTestsCatalog`, `usersCatalog`, `galleriesCatalog`, `crowdfundingCatalog`). Rows are normalised from both PHP snake_case and Node camelCase shapes in `lib/admin.ts`.
-- Actions: `POST /api/admin-data.php` with `action` — `update_status` (diagnostic bookings), `delete_record` (form submissions), `update_donation_payment_status` (admin only), `save_test` / `delete_test` (admin), `toggle_gallery_published` / `reorder_galleries` / `delete_gallery`, `delete_user` (admin), `save_site_settings` (admin). Role restrictions are enforced server-side; the UI hides actions the signed-in role cannot perform. Public settings load from `GET /api/site-settings`.
+- Actions: `POST /api/admin-data.php` with `action` — `delete_record` (form submissions), `update_donation_payment_status` (admin only), `save_test` / `delete_test` (admin), `toggle_gallery_published` / `reorder_galleries` / `delete_gallery`, `delete_user` (admin), `save_site_settings` (admin). Role restrictions are enforced server-side; the UI hides actions the signed-in role cannot perform. Public settings load from `GET /api/site-settings`.
 
 ## Request flow
 
