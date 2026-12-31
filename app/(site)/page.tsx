@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Quote } from 'lucide-react';
-import { BRAND } from '@/content/brand';
-import { COMMUNITY_VOICES, IMPACT, TRANSITION_LINES } from '@/content/home';
+import { COMMUNITY_VOICES, IMPACT } from '@/content/home';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMeta, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { Counter } from '@/components/site/Counter';
 import { Reveal } from '@/components/site/Reveal';
 import { NewsSection } from '@/components/site/NewsSection';
+import { ScrollTypography } from '@/components/site/home/ScrollTypography';
 import {
   HomeContact,
   HomeFinalCta,
@@ -38,29 +38,7 @@ export default function HomePage() {
 
       <HomeHero />
 
-      <section className="bg-paper-50 py-16 md:py-24" aria-label="Our shared purpose">
-        <div className="container-narrow text-center">
-          {TRANSITION_LINES.map((line, index) => {
-            const isFinal = index === TRANSITION_LINES.length - 1;
-            return (
-              <Reveal key={line} delay={index * 0.06}>
-                <p
-                  className={
-                    isFinal
-                      ? 'mt-6 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-medium leading-tight text-forest-900'
-                      : 'font-display text-[clamp(1.35rem,2.5vw,1.95rem)] leading-snug text-forest-800/80'
-                  }
-                >
-                  {isFinal ? <span className="text-sage-700">{line}</span> : line}
-                </p>
-              </Reveal>
-            );
-          })}
-          <p className="eyebrow mt-8 justify-center">
-            {BRAND.nameCompact} · Awareness · Early detection · Compassionate care
-          </p>
-        </div>
-      </section>
+      <ScrollTypography />
 
       <HomeStages />
       <HomeWhy />
