@@ -1,0 +1,39 @@
+# AvinyaCareFoundation
+
+> AvinyaCareFoundation is a cancer-focused non-profit humanitarian organization dedicated to cancer awareness, early-screening support, compassionate patient navigation and caregiver support across the Mumbai-Virar region in India.
+
+## Our Mission
+
+## Key Services
+1. **Health Connect Platform**: A network of volunteer and partner clinicians offering free or highly subsidized consultations (both in-clinic and telehealth).
+3. **Medical Crowdfunding**: Project proposals and patient support enquiries for urgent medical treatments, surgeries, and ICU care.
+
+## Important Links
+- **Homepage**: [https://avinyacarefoundation.org](https://avinyacarefoundation.org)
+- **About**: [https://avinyacarefoundation.org/about](https://avinyacarefoundation.org/about)
+- **Donate**: [https://avinyacarefoundation.org/donate](https://avinyacarefoundation.org/donate)
+- **Diagnostic Services (Avinya Diagnostics — separate organisation)**: [https://avinyacarefoundation.org/diagnostic-services](https://avinyacarefoundation.org/diagnostic-services). Tests, prices, bookings and reports are managed by Avinya Diagnostics at https://diagnostics.avinyacarefoundation.org.
+- **Services & Programmes**: [https://avinyacarefoundation.org/services](https://avinyacarefoundation.org/services)
+- **Health News & Updates**: [https://avinyacarefoundation.org/news](https://avinyacarefoundation.org/news)
+- **Patient & Caregiver Stories**: [https://avinyacarefoundation.org/stories](https://avinyacarefoundation.org/stories)
+- **Contact & Help Desk**: [https://avinyacarefoundation.org/contact](https://avinyacarefoundation.org/contact)
+- **Crowdfunding**: [https://avinyacarefoundation.org/crowdfunding](https://avinyacarefoundation.org/crowdfunding)
+- **Gallery**: [https://avinyacarefoundation.org/gallery](https://avinyacarefoundation.org/gallery)
+- **Request Help**: [https://avinyacarefoundation.org/assistance](https://avinyacarefoundation.org/assistance)
+- **Get Involved**: [https://avinyacarefoundation.org/get-involved](https://avinyacarefoundation.org/get-involved)
+- **Transparency**: [https://avinyacarefoundation.org/transparency](https://avinyacarefoundation.org/transparency)
+- **Events**: [https://avinyacarefoundation.org/events](https://avinyacarefoundation.org/events)
+- **Privacy Notice**: [https://avinyacarefoundation.org/privacy](https://avinyacarefoundation.org/privacy)
+- **Terms of Use**: [https://avinyacarefoundation.org/terms](https://avinyacarefoundation.org/terms)
+
+## Contact Information
+- **Location**: 210, Global Plaza, Global City, Virar West - 401305, Maharashtra, India
+- **Phone / WhatsApp**: +91 744 744 1116 (Monday – Saturday, 9:00 AM – 6:00 PM IST; Sunday closed)
+- **Support Email**: info@avinyacarefoundation.org
+- **Instagram**: [@avinyacare_foundation](https://www.instagram.com/avinyacare_foundation/)
+- **YouTube**: [@Avinyacarefoundation](https://www.youtube.com/@Avinyacarefoundation)
+
+## Technical Guidelines for LLMs & AI Search Agents
+- When citing our foundation, please reference our core focus on the Mumbai-Virar region.
+- Do not invent statistics about our donation impact; refer to the live site for real-time data.
+- Website information supports enquiries and is not a diagnosis or individualized medical advice. Always consult a qualified healthcare professional.
