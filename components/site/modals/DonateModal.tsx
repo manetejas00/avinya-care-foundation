@@ -15,12 +15,12 @@ import { BRAND } from '@/content/brand';
 const PRESETS = [500, 1000, 2500, 5000, 10000];
 
 const PROJECTS = [
-  { value: 'Mobile Medical Ambulance', label: 'ðŸš‘ Mobile Medical Ambulance (proposed)' },
-  { value: 'Multi-Speciality Hospital', label: 'ðŸ—ï¸ Virar Multi-Speciality Hospital (proposed)' },
-  { value: 'Children Care Hospital', label: 'ðŸ‘¶ Children Care Hospital & NICU (proposed)' },
-  { value: 'Free Dialysis Center', label: 'ðŸ’‰ Dialysis Centre (proposed; charges unconfirmed)' },
-  { value: 'Mega Health Camp', label: 'ðŸ¥ Mega Health & Diagnostics Camp' },
-  { value: 'General Fund', label: 'ðŸŒŸ General NGO fund (where needed most)' },
+  { value: 'Mobile Medical Ambulance', label: 'Mobile Medical Ambulance (proposed)' },
+  { value: 'Multi-Speciality Hospital', label: 'Virar Multi-Speciality Hospital (proposed)' },
+  { value: 'Children Care Hospital', label: 'Children Care Hospital & NICU (proposed)' },
+  { value: 'Free Dialysis Center', label: 'Dialysis Centre (proposed; charges unconfirmed)' },
+  { value: 'Mega Health Camp', label: 'Mega Health & Diagnostics Camp' },
+  { value: 'General Fund', label: 'General NGO fund (where needed most)' },
 ];
 
 interface DonateModalProps {
@@ -31,7 +31,16 @@ interface DonateModalProps {
 
 type State =
   | { stage: 'form' }
-  | { stage: 'success'; submissionId: string; paymentStatus: string; greeting?: string; confirmed: boolean }
+  | {
+      stage: 'success';
+      submissionId: string;
+      paymentStatus: string;
+      greeting?: string;
+      confirmed: boolean;
+      claim: 'interest' | 'paid';
+      amount: number;
+      reference: string;
+    }
   | { stage: 'error'; message: string };
 
 export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: DonateModalProps) {
@@ -70,10 +79,13 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
     [name, email, phone, effectiveAmount, category, claim, reference, anonymous],
   );
 
-  const amountValid = Number.isFinite(effectiveAmount) && effectiveAmount >= 100;
-  const statement = amountValid
-    ? `Donation interest: ${formatCurrency(effectiveAmount)}. No payment is taken here. Confirm payment arrangements and receipt eligibility with the foundation.`
-    : 'Enter a whole-rupee amount of at least ₹100.';
+  const amountValid =
+    Number.isFinite(effectiveAmount) && effectiveAmount >= 100 && effectiveAmount <= 10000000;
+  const statement = !amountValid
+    ? 'Enter an amount between ₹100 and ₹1,00,00,000.'
+    : claim === 'paid'
+      ? `You have paid ${formatCurrency(effectiveAmount)} by UPI. Enter the 12-digit UPI reference from your successful transaction — the team verifies it before marking your donation as paid.`
+      : `Your interest in donating ${formatCurrency(effectiveAmount)} will be recorded. No payment is received yet; use the UPI details below if you wish to pay now, or the team will follow up.`;
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -115,6 +127,9 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
         paymentStatus,
         greeting: response.userEmail?.greeting,
         confirmed,
+        claim,
+        amount: Number(effectiveAmount) || initialAmount || 0,
+        reference: reference.trim(),
       });
     } catch (error) {
       setState({ stage: 'error', message: error instanceof Error ? error.message : 'Could not submit your request.' });
@@ -139,7 +154,9 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
             note={
               state.confirmed
                 ? 'Contact the foundation with your reference to request a verified payment receipt or applicable tax certificate.'
-                : 'Your contribution details have been recorded. Any UPI payment is pending bank verification. Payment has not been confirmed. This is an acknowledgement of your interest, not a donation receipt.'
+                : state.claim === 'paid'
+                  ? `We received your UPI reference${state.reference ? ` (UTR ${state.reference})` : ''} for ${formatCurrency(state.amount)}. Your donation is not confirmed yet — the team verifies the reference against the bank transaction. This is an acknowledgement, not a receipt.`
+                  : `Your donation interest of ${formatCurrency(state.amount)} has been recorded, but no payment has been received yet. To pay now, use UPI ID ${BRAND.upiId} or call ${BRAND.phoneDisplay}. This is an acknowledgement, not a donation receipt.`
             }
             onClose={onClose}
           />
@@ -169,8 +186,8 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
                     }}
                     className={`h-11 rounded-xl border text-sm font-bold transition ${
                       !customMode && amount === preset
-                        ? 'border-navy-900 bg-navy-900 text-white'
-                        : 'border-line bg-white text-navy-900 hover:border-navy-900/40'
+                        ? 'border-orange-500 bg-orange-500 text-white'
+                        : 'border-line bg-white text-navy-900 hover:border-orange-200'
                     }`}
                   >
                     {preset === 10000 ? '₹10k' : formatCurrency(preset, { maximumFractionDigits: 0 })}
@@ -185,8 +202,8 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
                   }}
                   className={`h-11 rounded-xl border text-sm font-bold transition ${
                     customMode
-                      ? 'border-navy-900 bg-navy-900 text-white'
-                      : 'border-line bg-white text-navy-900 hover:border-navy-900/40'
+                      ? 'border-orange-500 bg-orange-500 text-white'
+                      : 'border-line bg-white text-navy-900 hover:border-orange-200'
                   }`}
                 >
                   Custom
@@ -235,6 +252,8 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
 
             <UpiPanel
               withReference
+              amount={amountValid ? effectiveAmount : undefined}
+              category={category}
               claim={claim}
               onClaimChange={setClaim}
               reference={reference}
@@ -320,11 +339,16 @@ export function DonateModal({ onClose, initialAmount = 1000, initialCategory }: 
               </p>
             </div>
 
-            <Button type="submit" variant="accent" size="lg" className="w-full" disabled={submitting} aria-busy={submitting}>
-              {submitting ? 'Recording your interest…' : 'Record donation interest →'}
+            <Button type="submit" variant="primary" size="lg" className="w-full" disabled={submitting} aria-busy={submitting}>
+              {submitting
+                ? 'Submitting…'
+                : claim === 'paid'
+                  ? 'Submit UPI payment reference →'
+                  : 'Record donation interest →'}
             </Button>
             <p className="text-center text-[0.78rem] text-muted">
-              This form records interest only. No payment is taken here. Reach the helpline at{' '}
+              This form does not process payments or collect card/bank credentials. UPI payments are verified manually
+              against the bank transaction before confirmation. Reach the helpline at{' '}
               <a href={BRAND.phoneTel} className="font-semibold text-navy-900 underline underline-offset-2">
                 {BRAND.phoneDisplay}
               </a>

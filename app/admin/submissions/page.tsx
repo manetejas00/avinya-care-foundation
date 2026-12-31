@@ -239,7 +239,7 @@ export default function AdminSubmissionsPage() {
                     <DetailRow label="Donation interest">{formatCurrency(selected.amount)}</DetailRow>
                     <DetailRow label="Payment status"><StatusPill status={selected.paymentStatus || 'PENDING'} /></DetailRow>
                     <DetailRow label="Payment claim">
-                      {selected.transactionId ? `Paid by UPI · UTR ${selected.transactionId}` : 'Interest only — not paid yet'}
+                      {selected.transactionId ? `Paid by UPI claim · UTR ${selected.transactionId}` : 'Interest only — no payment claimed yet'}
                     </DetailRow>
                     <DetailRow label="Anonymous">{selected.isAnonymous ? 'Yes' : 'No'}</DetailRow>
                     <DetailRow label="PAN">{selected.pan}</DetailRow>
@@ -275,8 +275,9 @@ export default function AdminSubmissionsPage() {
                     ))}
                   </div>
                   <p className="mt-2 text-[0.8rem] text-muted">
-                    Only confirm a donation after verifying the bank/UPI receipt. An interest acknowledgement is not a
-                    payment receipt.
+                    Match the UTR (if claimed) against the bank/UPI statement before marking CONFIRMED or PAID. Use
+                    FAILED for failed/chargeback payments and PENDING when verification is still open. An interest
+                    acknowledgement is not a payment receipt.
                   </p>
                 </div>
               ) : null}

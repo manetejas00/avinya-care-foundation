@@ -1,8 +1,12 @@
 'use client';
 
 import * as React from 'react';
+import { ArrowUpRight, Smartphone } from 'lucide-react';
 import { BRAND } from '@/content/brand';
+import { Button } from '@/components/ui/button';
 import { Label, Select, Input, FieldError } from '@/components/ui/field';
+import { buildUpiPaymentUri, sanitizeUpiReference } from '@/lib/donations';
+import { formatCurrency } from '@/lib/format';
 
 interface UpiPanelProps {
   withReference?: boolean;
@@ -11,6 +15,8 @@ interface UpiPanelProps {
   reference?: string;
   onReferenceChange?: (value: string) => void;
   referenceError?: string;
+  amount?: number;
+  category?: string;
 }
 
 export function UpiPanel({
@@ -20,9 +26,16 @@ export function UpiPanel({
   reference = '',
   onReferenceChange,
   referenceError,
+  amount,
+  category,
 }: UpiPanelProps) {
   const [status, setStatus] = React.useState('');
   const inputRef = React.useRef<HTMLInputElement | null>(null);
+
+  const amountNumber = Number(amount);
+  const hasAmount = Number.isFinite(amountNumber) && amountNumber >= 100 && amountNumber <= 10000000;
+  const paymentNote = `AvinyaCare donation${category ? ` - ${category}` : ''}`;
+  const upiLink = buildUpiPaymentUri(BRAND.upiId, hasAmount ? amountNumber : null, paymentNote);
 
   const copyUpi = async () => {
     try {
@@ -65,18 +78,25 @@ export function UpiPanel({
               aria-label="Foundation UPI ID"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button asChild variant="primary" size="md" className="w-full sm:w-auto">
+              <a href={upiLink} aria-label={hasAmount ? `Pay ${formatCurrency(amountNumber)} in your UPI app` : 'Open UPI app'}>
+                <Smartphone className="h-4 w-4" aria-hidden="true" />
+                {hasAmount ? `Pay ${formatCurrency(amountNumber)} in UPI app` : 'Open UPI app'}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
             <button
               type="button"
               onClick={copyUpi}
-              className="inline-flex h-10 items-center rounded-[10px] border border-navy-900/20 bg-white px-4 text-sm font-semibold text-navy-900 hover:bg-paper-100"
+              className="inline-flex h-11 items-center rounded-[10px] border border-navy-900/20 bg-white px-4 text-sm font-semibold text-navy-900 transition-colors hover:bg-orange-50"
             >
               Copy UPI ID
             </button>
             <a
               href="/assets/payments/avinya-upi-payment-card.png"
               download
-              className="text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-navy-900"
+              className="inline-flex h-11 items-center text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-navy-900"
             >
               Download payment QR
             </a>
@@ -87,27 +107,29 @@ export function UpiPanel({
         </div>
       </div>
       <p className="mt-2 text-[0.82rem] leading-relaxed text-muted">
-        Pay using your UPI app. Confirm the amount and recipient before approving. Never share your UPI PIN or OTP. A
-        payment reference is subject to bank verification.
+        On mobile, the pay button opens your UPI app with the payee{hasAmount ? ', amount' : ''} and note pre-filled. On
+        desktop, scan the QR or copy the UPI ID — enter the amount in your app if it is not pre-filled. Confirm the amount
+        and recipient before approving, and never share your UPI PIN or OTP. A payment reference is subject to bank
+        verification.
       </p>
 
       {withReference ? (
         <div className="mt-5 space-y-4 border-t border-line pt-4">
           <div>
-            <Label htmlFor="donor-payment-claim">Payment details</Label>
+            <Label htmlFor="donor-payment-claim">Payment status</Label>
             <Select
               id="donor-payment-claim"
               name="payment_claim"
               value={claim}
               onChange={(event) => onClaimChange?.(event.target.value === 'paid' ? 'paid' : 'interest')}
             >
-              <option value="interest">Donation interest only — not paid yet</option>
-              <option value="paid">I have paid by UPI</option>
+              <option value="interest">I will pay later — record my interest only</option>
+              <option value="paid">I have already paid via UPI</option>
             </Select>
           </div>
           {claim === 'paid' ? (
             <div>
-              <Label htmlFor="donor-transaction-id">12-digit UPI reference / UTR *</Label>
+              <Label htmlFor="donor-transaction-id">UPI reference / UTR (12 digits) *</Label>
               <Input
                 id="donor-transaction-id"
                 name="transaction_id"
@@ -117,14 +139,15 @@ export function UpiPanel({
                 autoComplete="off"
                 placeholder="12-digit UPI reference"
                 value={reference}
-                onChange={(event) => onReferenceChange?.(event.target.value.replace(/\D/g, '').slice(0, 12))}
+                onChange={(event) => onReferenceChange?.(sanitizeUpiReference(event.target.value))}
                 aria-invalid={referenceError ? 'true' : undefined}
                 aria-describedby={referenceError ? 'donor-transaction-id-error' : undefined}
+                required
               />
               <FieldError id="donor-transaction-id-error" message={referenceError} />
               <p className="mt-1 text-[0.8rem] text-muted">
-                Copy the 12-digit reference from your successful bank transaction. We verify receipt before issuing a
-                paid receipt.
+                Copy the 12-digit reference from your successful UPI transaction. The team verifies it against the bank
+                transaction before marking your donation as paid and issuing a receipt.
               </p>
             </div>
           ) : null}
