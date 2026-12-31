@@ -10,6 +10,8 @@ import { SocialIcon, SOCIAL_ICON_NAMES } from '@/components/site/SocialIcon';
 const EXPLORE_LINKS = [
   { label: 'About us', href: '/about' },
   { label: 'Our services', href: '/services' },
+  { label: 'Diagnostic services (Avinya Diagnostics)', href: '/diagnostic-services' },
+  { label: 'Book a diagnostic test', href: 'https://diagnostics.avinyacarefoundation.org/book', external: true },
   { label: 'Health news & updates', href: '/news' },
   { label: 'Patient support', href: '/stories' },
   { label: 'Our team', href: '/about#our-team' },

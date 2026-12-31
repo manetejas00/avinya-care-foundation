@@ -12,6 +12,7 @@
 - **Homepage**: [https://avinyacarefoundation.org](https://avinyacarefoundation.org)
 - **About**: [https://avinyacarefoundation.org/about](https://avinyacarefoundation.org/about)
 - **Donate**: [https://avinyacarefoundation.org/donate](https://avinyacarefoundation.org/donate)
+- **Diagnostic Services (Avinya Diagnostics — separate organisation)**: [https://avinyacarefoundation.org/diagnostic-services](https://avinyacarefoundation.org/diagnostic-services). Tests, prices, bookings and reports are managed by Avinya Diagnostics at https://diagnostics.avinyacarefoundation.org.
 - **Services & Programmes**: [https://avinyacarefoundation.org/services](https://avinyacarefoundation.org/services)
 - **Health News & Updates**: [https://avinyacarefoundation.org/news](https://avinyacarefoundation.org/news)
 - **Patient & Caregiver Stories**: [https://avinyacarefoundation.org/stories](https://avinyacarefoundation.org/stories)

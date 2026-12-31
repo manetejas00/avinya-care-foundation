@@ -9,6 +9,7 @@ import { Counter } from '@/components/site/Counter';
 import { Reveal } from '@/components/site/Reveal';
 import { NewsSection } from '@/components/site/NewsSection';
 import { ScrollTypography } from '@/components/site/home/ScrollTypography';
+import { DiagnosticsBridge } from '@/components/site/home/DiagnosticsBridge';
 import {
   HomeContact,
   HomeFinalCta,
@@ -45,6 +46,7 @@ export default function HomePage() {
       <HomeStages />
       <HomeWhy />
       <HomeHealthConnect />
+      <DiagnosticsBridge />
 
       <section id="stories" className="scroll-mt-20 bg-white py-16 md:py-20" aria-labelledby="stories-title">
         <div className="container-site">

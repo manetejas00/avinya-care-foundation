@@ -9,6 +9,7 @@ Avinya Care Foundation is a cancer-focused NGO helping people in Vasai–Virar a
 - `/` — homepage (hero, programmes, Health Connect services, impact, health news, contact)
 - `/about` — purpose, values, team profiles
 - `/services` — healthcare programmes and Health Connect services
+- `/diagnostic-services` — selected public diagnostic tests/packages from Avinya Diagnostics via secure server-side integration API (with fallback), plus cross-links for booking
 - `/news` — external health & oncology news reading section
 - `/stories` — patient & caregiver stories and how to request support
 - `/contact` — contact details and enquiry form

@@ -68,6 +68,66 @@ import {
   dispatchAppointmentStatusEmail
 } from './services/healthcare/healthcareEmailService.mjs';
 
+const diagnosticIntegrationCache = new Map();
+const DIAGNOSTIC_FILTERS = {
+  tests: (t) => ({
+    id: Number(t.id) || 0,
+    name: String(t.name || ''),
+    category: String(t.category || 'Diagnostic test'),
+    description: String(t.description || ''),
+    price: typeof t.price === 'number' ? t.price : null,
+    sampleType: String(t.sample_type || ''),
+    reportTurnaroundHours: typeof t.report_turnaround_hours === 'number' ? t.report_turnaround_hours : null,
+    homeCollectionAvailable: Boolean(t.home_collection_available),
+  }),
+  packages: (p) => ({
+    id: Number(p.id) || 0,
+    name: String(p.name || ''),
+    slug: String(p.slug || ''),
+    description: String(p.description || ''),
+    price: typeof p.price === 'number' ? p.price : null,
+    testCount: Number(p.test_count) || 0,
+    reportTurnaroundHours: typeof p.report_turnaround_hours === 'number' ? p.report_turnaround_hours : null,
+    homeCollectionAvailable: Boolean(p.home_collection_available),
+  }),
+};
+
+async function fetchDiagnosticCatalogue(resource) {
+  const base = String(process.env.DIAGNOSTICS_API_BASE_URL || 'https://diagnostics.avinyacarefoundation.org').replace(/\/+$/, '');
+  const key = String(process.env.DIAGNOSTICS_INTEGRATION_KEY || '').trim();
+  const cached = diagnosticIntegrationCache.get(resource);
+  if (!key) return { available: false, stale: false, updatedAt: null, items: [] };
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    let response;
+    try {
+      response = await fetch(`${base}/api/v1/integration/${resource}`, {
+        headers: { Accept: 'application/json', 'X-Integration-Key': key },
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!response.ok) throw new Error(`Diagnostics API HTTP ${response.status}`);
+    const payload = await response.json();
+    if (!payload || payload.status !== 'ok' || !Array.isArray(payload[resource])) throw new Error('Invalid diagnostics catalogue response');
+    const transform = DIAGNOSTIC_FILTERS[resource];
+    const data = {
+      available: true,
+      stale: false,
+      updatedAt: payload.updated_at || new Date().toISOString(),
+      items: payload[resource].map(transform),
+    };
+    diagnosticIntegrationCache.set(resource, data);
+    return data;
+  } catch (error) {
+    console.warn(`[Integration] Diagnostics ${resource} unavailable: ${error.message}`);
+    if (cached) return { ...cached, stale: true };
+    return { available: false, stale: false, updatedAt: null, items: [] };
+  }
+}
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -879,6 +939,14 @@ const server = createServer(async (req, res) => {
   if (urlPath === '/api/news/generate') {
     res.writeHead(410, {'Content-Type': 'application/json'});
     res.end(JSON.stringify({status: 'error', message: 'Generated news is not published.'})); return;
+  }
+
+  if (req.method === 'GET' && ['/api/v1/integration/tests', '/api/v1/integration/packages'].includes(urlPath)) {
+    const resource = urlPath.endsWith('/tests') ? 'tests' : 'packages';
+    const data = await fetchDiagnosticCatalogue(resource);
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ status: 'ok', resource, source: 'avinya-diagnostics', ...data }));
+    return;
   }
 
   // API Endpoint: /api/camp-status (Check & manage camp registration auto-closure)

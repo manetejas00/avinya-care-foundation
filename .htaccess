@@ -82,6 +82,7 @@ Options -Indexes
   # Route /api/submit-form to submit-form.php on Apache/PHP hosts
   RewriteRule ^api/submit-form/?$ api/submit-form.php [L,NC]
   RewriteRule ^api/security-health/?$ api/security-health.php [L,NC]
+  RewriteRule ^api/v1/integration/(tests|packages|health)/?$ api/integration/index.php?resource=$1 [QSA,L,NC]
   RewriteRule ^api/gallery/?$ api/gallery.php [L,NC]
   RewriteRule ^api/crowdfunding(\.php)?/?$ api/crowdfunding.php [L,NC]
   RewriteRule ^api/reset-gallery(\.php)?/?$ api/reset-gallery.php [L,NC]

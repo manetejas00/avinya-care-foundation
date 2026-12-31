@@ -51,6 +51,7 @@ export const BRAND = {
 export const NAV_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
+  { label: 'Diagnostics', href: '/diagnostic-services' },
   { label: 'Crowdfunding', href: '/crowdfunding' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'News', href: '/news' },
@@ -61,6 +62,8 @@ export const MOBILE_NAV_LINKS = [
   { label: 'About us', href: '/about' },
   { label: 'Healthcare programs', href: '/services' },
   { label: 'Health Connect (doctor consultations)', href: '/services#health-connect' },
+  { label: 'Diagnostic tests & packages (Avinya Diagnostics)', href: '/diagnostic-services' },
+  { label: 'Book a diagnostic test (Avinya Diagnostics)', href: 'https://diagnostics.avinyacarefoundation.org/book', external: true },
   { label: 'Mega Health & Screening Camp', href: BRAND.campFormUrl, external: true },
   { label: 'Project & contribution enquiries', href: '/crowdfunding' },
   { label: 'Photo gallery', href: '/gallery' },
