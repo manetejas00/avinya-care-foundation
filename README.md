@@ -8,8 +8,7 @@ Avinya Care Foundation helps people in Vasai–Virar and Mumbai with healthcare 
 
 - `/` — homepage (hero, programmes, Health Connect services, impact, health news, contact)
 - `/about` — purpose, values, team profiles
-- `/diagnostic-tests` — diagnostic tests & screening packages (also served at `/doctors`, `/diagnostics`)
-- `/test/<id>` — individual diagnostic test detail pages (static export; `/test/view` fallback for ids added later)
+- `/test/<id>` — individual diagnostic test detail pages (static export; `/test/view` fallback for ids added later). The retired catalogue URLs `/diagnostic-tests`, `/doctors` and `/diagnostics` 301-redirect to `/`.
 - `/crowdfunding` — project proposals, contribution calculator, FAQ
 - `/gallery` — community work gallery with lightbox
 - `/assistance`, `/transparency`, `/events`, `/privacy`, `/terms`, `/get-involved`
@@ -34,7 +33,7 @@ Accounts are created through the backend workflows. Authentication tokens live i
 
 ## Technology
 
-- **Frontend:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict), Tailwind CSS v4, shadcn-style UI primitives (Radix UI: dialog, accordion, label, slot), Lucide icons, Motion (Framer Motion), sonner toasts.
+- **Frontend:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict), Tailwind CSS v4, shadcn-style UI primitives (Radix UI: dialog, accordion, label, slot), Lucide icons, Motion (Framer Motion), sonner toasts. Palette: warm ivory surfaces, deep forest-green ink/primary, brand orange accent.
 - **Static content pipeline:** `scripts/snapshot-content.mjs` builds `content/catalogue.snapshot.json` from seed data (`data/`) with safer copy overrides merged; `scripts/optimize-images.mjs` generates responsive WebP derivatives + `content/image-manifest.json`.
 - **Local API:** `server.mjs` (Node) — same endpoints/response shapes as PHP. Next dev proxies `/api` to it via `scripts/dev-api.mjs` (port 3100).
 - **Production API:** PHP endpoints in `api/` on Hostinger shared hosting (LiteSpeed/Apache) + MySQL + SMTP.

@@ -20,7 +20,7 @@ export function TeamGrid() {
   };
 
   return (
-    <section id="our-team" className="section-space scroll-mt-20 bg-sand-100" aria-labelledby="team-title">
+    <section id="our-team" className="section-space scroll-mt-20 bg-paper-100" aria-labelledby="team-title">
       <div className="container-site">
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
@@ -46,21 +46,21 @@ export function TeamGrid() {
                 aria-label={`View profile: ${member.name}, ${member.role}`}
                 aria-haspopup="dialog"
               >
-                <span className="relative block aspect-[4/5] w-full overflow-hidden bg-sand-200">
+                <span className="relative block aspect-[4/5] w-full overflow-hidden bg-paper-200">
                   <SmartImage
                     src={member.image}
                     alt={`${member.name}, ${member.role}`}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                     sizes="(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 100vw"
                   />
-                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-sm" aria-hidden="true">
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-forest-900 shadow-sm" aria-hidden="true">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </span>
                 <span className="flex flex-1 flex-col p-5">
-                  <span className="font-display text-[1.3rem] leading-tight text-navy-900">{member.name}</span>
-                  <span className="mt-1 text-[0.85rem] font-semibold text-green-700">{member.role}</span>
-                  <span className="mt-3 text-[0.85rem] font-semibold text-navy-800 underline decoration-navy-900/20 underline-offset-4 group-hover:text-navy-900">
+                  <span className="font-display text-[1.3rem] leading-tight text-forest-900">{member.name}</span>
+                  <span className="mt-1 text-[0.85rem] font-semibold text-sage-700">{member.role}</span>
+                  <span className="mt-3 text-[0.85rem] font-semibold text-forest-800 underline decoration-forest-900/20 underline-offset-4 group-hover:text-forest-900">
                     Meet {member.name.split(' ')[0]} →
                   </span>
                 </span>
@@ -85,7 +85,7 @@ export function TeamGrid() {
             }}
           >
             <div className="grid overflow-y-auto md:grid-cols-[0.85fr_1.15fr]">
-              <div className="relative min-h-64 bg-sand-200 md:min-h-full">
+              <div className="relative min-h-64 bg-paper-200 md:min-h-full">
                 <SmartImage
                   src={active.image}
                   alt={`${active.name}, ${active.role}`}
@@ -95,15 +95,15 @@ export function TeamGrid() {
               </div>
               <div className="p-6 md:p-8">
                 <Badge tone="green">{ABOUT_TEAM.eyebrow}</Badge>
-                <p className="mt-3 text-[0.78rem] font-bold uppercase tracking-[0.14em] text-orange-700">{active.role}</p>
+                <p className="mt-3 text-[0.85rem] font-semibold text-orange-700">{active.role}</p>
                 <DialogTitle className="mt-1">{active.name}</DialogTitle>
                 <DialogDescription className="mt-3 text-[0.95rem] leading-relaxed">{active.summary}</DialogDescription>
-                <div className="mt-5 rounded-xl border border-line bg-sand-50 p-4">
-                  <h3 className="text-[0.74rem] font-bold uppercase tracking-[0.14em] text-muted">Role focus</h3>
+                <div className="mt-5 rounded-xl border border-line bg-paper-50 p-4">
+                  <h3 className="text-[0.82rem] font-semibold text-muted">Role focus</h3>
                   <ul className="mt-2 space-y-1.5 text-[0.9rem] text-ink">
                     {active.focus.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="mt-0.5 text-green-600" aria-hidden="true">
+                        <span className="mt-0.5 text-sage-600" aria-hidden="true">
                           ✓
                         </span>
                         {item}
@@ -116,7 +116,7 @@ export function TeamGrid() {
                     type="button"
                     onClick={() => go(-1)}
                     aria-label="Previous team member"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 text-navy-900 transition hover:bg-sand-100"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:bg-paper-100"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -127,7 +127,7 @@ export function TeamGrid() {
                     type="button"
                     onClick={() => go(1)}
                     aria-label="Next team member"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 text-navy-900 transition hover:bg-sand-100"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/15 text-forest-900 transition-colors hover:bg-paper-100"
                   >
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>

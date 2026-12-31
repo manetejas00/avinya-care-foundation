@@ -65,26 +65,3 @@ export function normalizeDiagnosticTests(input: unknown): DiagnosticTest[] {
     .map((item) => normalizeDiagnosticTest(item as Partial<DiagnosticTest> & { id: string }));
 }
 
-export function testCategoriesOf(tests: DiagnosticTest[]): string[] {
-  const seen: string[] = [];
-  tests.forEach((test) => {
-    if (test.category && !seen.includes(test.category)) seen.push(test.category);
-  });
-  return seen;
-}
-
-export function searchTests(tests: DiagnosticTest[], query: string, category: string): DiagnosticTest[] {
-  const q = query.trim().toLowerCase();
-  return tests.filter((test) => {
-    const matchesCategory = !category || category === 'all' || test.category === category;
-    if (!matchesCategory) return false;
-    if (!q) return true;
-    return (
-      test.name.toLowerCase().includes(q) ||
-      test.tagline.toLowerCase().includes(q) ||
-      test.description.toLowerCase().includes(q) ||
-      test.category.toLowerCase().includes(q) ||
-      test.testsIncluded.some((item) => item.toLowerCase().includes(q))
-    );
-  });
-}

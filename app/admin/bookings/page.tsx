@@ -109,7 +109,7 @@ export default function AdminBookingsPage() {
       </div>
 
       {loading && bookings.length === 0 ? (
-        <div className="h-48 animate-pulse rounded-card bg-sand-200" aria-label="Loading bookings" />
+        <div className="h-48 animate-pulse rounded-card bg-paper-200" aria-label="Loading bookings" />
       ) : filtered.length === 0 ? (
         <AdminEmpty
           title={bookings.length === 0 ? 'No diagnostic bookings yet' : 'No bookings match your filters'}
@@ -136,12 +136,12 @@ export default function AdminBookingsPage() {
           <tbody>
             {filtered.slice(0, 200).map((booking) => (
               <tr key={booking.id}>
-                <Td className="font-mono text-[0.8rem] text-navy-900">
+                <Td className="font-mono text-[0.8rem] text-forest-900">
                   {booking.id}
                   <span className="mt-1 block text-[0.72rem] text-muted">{formatAdminDate(booking.createdAt)}</span>
                 </Td>
                 <Td>
-                  <span className="block font-semibold text-navy-900">{booking.patientName || '—'}</span>
+                  <span className="block font-semibold text-forest-900">{booking.patientName || '—'}</span>
                   <span className="block text-[0.78rem] text-muted">{booking.patientPhone}</span>
                   <span className="block break-all text-[0.78rem] text-muted">{booking.patientEmail}</span>
                 </Td>
@@ -154,7 +154,7 @@ export default function AdminBookingsPage() {
                   {booking.collectionMethod === 'home_collection' ? 'Home sample' : 'Centre visit'}
                   {booking.city ? <span className="block text-[0.78rem]">{booking.city}{booking.pincode ? ` · ${booking.pincode}` : ''}</span> : null}
                 </Td>
-                <Td className="whitespace-nowrap font-semibold text-navy-900">{formatCurrency(booking.price)}</Td>
+                <Td className="whitespace-nowrap font-semibold text-forest-900">{formatCurrency(booking.price)}</Td>
                 <Td><StatusPill status={booking.status} /></Td>
                 <Td>
                   <Button type="button" variant="outline" size="sm" onClick={() => setSelected(booking)} aria-label={`View booking ${booking.id}`}>
@@ -170,7 +170,7 @@ export default function AdminBookingsPage() {
       <Dialog open={Boolean(selected)} onOpenChange={(open) => (!open ? setSelected(null) : undefined)}>
         {selected ? (
           <DialogContent className="max-w-2xl">
-            <div className="border-b border-line/80 bg-sand-50 px-6 pb-5 pt-6">
+            <div className="border-b border-line/80 bg-paper-50 px-6 pb-5 pt-6">
               <DialogHeader>
                 <DialogTitle>Booking {selected.id}</DialogTitle>
                 <DialogDescription>
@@ -202,7 +202,7 @@ export default function AdminBookingsPage() {
               </dl>
 
               {canManage ? (
-                <div className="mt-5 rounded-xl border border-line bg-sand-50 p-4">
+                <div className="mt-5 rounded-xl border border-line bg-paper-50 p-4">
                   <label htmlFor="booking-status-update" className="field-label">
                     Update booking status
                   </label>

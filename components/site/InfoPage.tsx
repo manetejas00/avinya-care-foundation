@@ -14,7 +14,7 @@ interface InfoPageViewProps {
 export function InfoPageView({ page, children, actions }: InfoPageViewProps) {
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-navy-950 text-white">
+      <section className="on-dark relative overflow-hidden bg-forest-950 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(28,114,88,.32),transparent_55%)]" aria-hidden="true" />
         <div className="container-narrow relative py-14 md:py-20">
           <Reveal>
@@ -35,16 +35,16 @@ export function InfoPageView({ page, children, actions }: InfoPageViewProps) {
         </div>
       </section>
 
-      <section className="section-space bg-sand-50">
+      <section className="section-space bg-paper-50">
         <div className="container-narrow space-y-6">
           {children}
           {page.sections.map((section, index) => (
             <Reveal key={section.heading} delay={index * 0.04}>
               <article className="rounded-card border border-line bg-white p-7 shadow-soft md:p-9">
-                <p className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-green-700">
+                <p className="text-[0.82rem] font-semibold text-sage-700">
                   {String(index + 1).padStart(2, '0')}
                 </p>
-                <h2 className="mt-2 font-display text-[1.6rem] leading-tight text-navy-900">{section.heading}</h2>
+                <h2 className="mt-2 font-display text-[1.6rem] leading-tight text-forest-900">{section.heading}</h2>
                 <div className="prose-editorial mt-3 text-[0.98rem] text-ink">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
@@ -54,7 +54,7 @@ export function InfoPageView({ page, children, actions }: InfoPageViewProps) {
             </Reveal>
           ))}
           <p className="pt-4 text-center text-[0.82rem] text-muted">
-            <Link href="/" className="inline-flex items-center gap-1 font-semibold text-green-700 underline-offset-4 hover:underline">
+            <Link href="/" className="inline-flex items-center gap-1 font-semibold text-sage-700 underline-offset-4 hover:underline">
               Back to home <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </p>

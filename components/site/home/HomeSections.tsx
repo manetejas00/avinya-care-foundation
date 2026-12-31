@@ -60,12 +60,12 @@ export function HomeHero() {
   const { open } = useModal();
 
   return (
-    <section className="on-dark relative overflow-hidden bg-navy-950 text-white">
+    <section className="on-dark relative overflow-hidden bg-forest-950 text-white">
       <HeroVideo />
       <div className="container-site relative z-10 pb-16 pt-14 md:pt-20 lg:pb-24 lg:pt-24">
         <div className="grid items-end gap-12 lg:grid-cols-[1.18fr_0.82fr]">
           <HeroReveal>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white/90">
+            <p className="inline-flex items-center gap-2 rounded-[10px] border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.8rem] font-semibold text-white/90">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/assets/logo-emblem.png" alt="" width={22} height={22} className="h-[1.35rem] w-[1.35rem] rounded-full" />
               {HERO.eyebrow}
@@ -78,9 +78,6 @@ export function HomeHero() {
               <Button variant="accent" size="lg" onClick={() => open('support')}>
                 Get medical help
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button asChild variant="onDark" size="lg">
-                <Link href="/diagnostic-tests">Diagnostic tests</Link>
               </Button>
               <Button variant="onDark" size="lg" onClick={() => open('donate', { amount: 1000 })}>
                 Support us
@@ -107,10 +104,10 @@ export function HomeHero() {
                       amount: 'amount' in frame ? frame.amount : undefined,
                     })
                   }
-                  className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3.5 text-left backdrop-blur-sm transition hover:border-orange-500/70 hover:bg-white/10"
+                  className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3.5 text-left backdrop-blur-sm transition-colors hover:border-orange-500/70 hover:bg-white/10"
                 >
                   <span className="min-w-0">
-                    <span className="block text-[0.64rem] font-bold uppercase tracking-[0.18em] text-orange-500">
+                    <span className="block text-[0.78rem] font-semibold text-orange-500">
                       {frame.step}
                     </span>
                     <span className="mt-1 block font-display text-[1.06rem] leading-snug text-white">{frame.title}</span>
@@ -136,13 +133,13 @@ export function HomeStages() {
   const { open } = useModal();
 
   return (
-    <section id="what-we-do" className="section-space scroll-mt-20 bg-sand-50">
+    <section id="what-we-do" className="section-space scroll-mt-20 bg-paper-50">
       <div className="container-site">
         <SectionHeading
           eyebrow="AvinyaCareFoundation initiatives"
           title={
             <>
-              Support at <em className="not-italic text-green-700">every step</em> of the journey.
+              Support at <em className="not-italic text-sage-700">every step</em> of the journey.
             </>
           }
           intro="AvinyaCareFoundation helps people in Vasaiâ€“Virar and Mumbai explore healthcare information and support options. Contact the team to confirm the services, eligibility, funding and providers currently available."
@@ -154,17 +151,17 @@ export function HomeStages() {
             return (
               <Reveal key={stage.id} delay={index * 0.04} className="border-t border-line py-7 first:border-t-0 md:first:border-t md:[&:nth-child(2)]:border-t-0">
                 <article className="flex gap-5">
-                  <span className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-green-100 bg-green-50 text-green-700">
+                  <span className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sage-100 bg-sage-50 text-sage-700">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-muted">{stage.stage}</p>
-                    <h3 className="mt-1 font-display text-[1.5rem] leading-tight text-navy-900">{stage.title}</h3>
+                    <p className="text-[0.78rem] font-semibold text-muted">{stage.stage}</p>
+                    <h3 className="mt-1 font-display text-[1.5rem] leading-tight text-forest-900">{stage.title}</h3>
                     <p className="mt-2 max-w-prose text-[0.95rem] leading-relaxed text-muted">{stage.description}</p>
                     <button
                       type="button"
                       onClick={() => open(stage.modal as ModalName, { topic: stage.guideTopic })}
-                      className="mt-4 inline-flex items-center gap-1.5 text-[0.9rem] font-bold text-green-700 transition hover:text-navy-900"
+                      className="mt-4 inline-flex items-center gap-1.5 text-[0.9rem] font-bold text-sage-700 transition-colors hover:text-forest-900"
                     >
                       {stage.action}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -184,7 +181,7 @@ export function HomeWhy() {
   const { open } = useModal();
 
   return (
-    <section className="on-dark section-space bg-navy-950">
+    <section className="on-dark section-space bg-forest-950">
       <div className="container-site">
         <SectionHeading
           eyebrow={WHY_IT_MATTERS.eyebrow}
@@ -219,7 +216,7 @@ export function HomeHealthConnect() {
   const { open } = useModal();
 
   return (
-    <section id="health-connect" className="section-space scroll-mt-20 bg-sand-100">
+    <section id="health-connect" className="section-space scroll-mt-20 bg-paper-100">
       <div className="container-site">
         <SectionHeading
           eyebrow="Core healthcare services"
@@ -243,16 +240,16 @@ export function HomeHealthConnect() {
                   <div>
                     <div className="flex items-start justify-between gap-4">
                       <Badge tone={service.badgeTone === 'plain' ? 'neutral' : service.badgeTone}>{service.badge}</Badge>
-                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-50 text-navy-800">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-forest-50 text-forest-800">
                         <Icon className="h-5 w-5" />
                       </span>
                     </div>
-                    <h3 className="mt-5 font-display text-[1.6rem] leading-tight text-navy-900">{service.title}</h3>
+                    <h3 className="mt-5 font-display text-[1.6rem] leading-tight text-forest-900">{service.title}</h3>
                     <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{service.description}</p>
                     <ul className="mt-5 space-y-2.5">
                       {service.points.map((point) => (
                         <li key={point} className="flex items-start gap-2.5 text-[0.88rem] leading-snug text-ink">
-                          <span className="mt-0.5 font-bold text-green-600" aria-hidden="true">
+                          <span className="mt-0.5 font-bold text-sage-600" aria-hidden="true">
                             âœ“
                           </span>
                           <span>{point}</span>
@@ -315,7 +312,7 @@ export function HomeGetInvolved() {
   const { open } = useModal();
 
   return (
-    <section id="get-involved" className="section-space scroll-mt-20 bg-sand-50">
+    <section id="get-involved" className="section-space scroll-mt-20 bg-paper-50">
       <div className="container-site">
         <SectionHeading
           eyebrow={GET_INVOLVED.eyebrow}
@@ -329,13 +326,13 @@ export function HomeGetInvolved() {
               <article
                 className={`flex h-full flex-col justify-between rounded-2xl border p-7 ${
                   index === 0
-                    ? 'border-navy-800 bg-navy-900 text-white'
-                    : 'border-line bg-white text-navy-900 shadow-soft'
+                    ? 'border-forest-800 bg-forest-900 text-white'
+                    : 'border-line bg-white text-forest-900 shadow-soft'
                 }`}
               >
                 <div>
                   <Badge tone={index === 0 ? 'onDark' : 'green'}>{card.tag}</Badge>
-                  <h3 className={`mt-4 font-display text-[1.6rem] leading-tight ${index === 0 ? 'text-white' : 'text-navy-900'}`}>
+                  <h3 className={`mt-4 font-display text-[1.6rem] leading-tight ${index === 0 ? 'text-white' : 'text-forest-900'}`}>
                     {card.title}
                   </h3>
                   <p className={`mt-3 text-[0.95rem] leading-relaxed ${index === 0 ? 'text-white/75' : 'text-muted'}`}>
@@ -346,7 +343,7 @@ export function HomeGetInvolved() {
                       {card.payPills.map((pill) => (
                         <span
                           key={pill}
-                          className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[0.72rem] font-bold text-white/85"
+                          className="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[0.72rem] font-semibold text-white/85"
                         >
                           {pill}
                         </span>
@@ -426,7 +423,7 @@ export function HomeContact() {
   };
 
   return (
-    <section id="contact" className="on-dark section-space scroll-mt-20 bg-navy-950">
+    <section id="contact" className="on-dark section-space scroll-mt-20 bg-forest-950">
       <div className="container-site">
         <SectionHeading eyebrow={CONTACT.eyebrow} title={CONTACT.title} intro={CONTACT.intro} dark />
 
@@ -434,18 +431,18 @@ export function HomeContact() {
           <div className="space-y-4">
             <a
               href={BRAND.phoneTel}
-              className="flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-6 transition hover:border-orange-500/60"
+              className="flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-6 transition-colors hover:border-orange-500/60"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-500">
                 <Phone className="h-5 w-5" aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-[0.72rem] font-bold uppercase tracking-[0.16em] text-orange-500">
+                <span className="block text-[0.82rem] font-semibold text-orange-500">
                   Confidential helpline
                 </span>
                 <span className="mt-1 block text-[1.35rem] font-extrabold text-white">{BRAND.phoneDisplay}</span>
                 <span className="mt-1 block text-[0.85rem] text-white/65">{BRAND.hours}</span>
-                <span className="mt-2 inline-flex items-center gap-1 text-[0.85rem] font-bold text-green-500">
+                <span className="mt-2 inline-flex items-center gap-1 text-[0.85rem] font-bold text-sage-500">
                   Chat on WhatsApp <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </span>
@@ -453,13 +450,13 @@ export function HomeContact() {
 
             <a
               href={`mailto:${BRAND.email}`}
-              className="flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-6 transition hover:border-orange-500/60"
+              className="flex items-start gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-6 transition-colors hover:border-orange-500/60"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/[0.06] text-white">
                 <Mail className="h-5 w-5" aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white/60">Official email</span>
+                <span className="block text-[0.82rem] font-semibold text-white/60">Official email</span>
                 <span className="mt-1 block break-all text-[1.05rem] font-bold text-white">{BRAND.email}</span>
                 <span className="mt-1 block text-[0.85rem] text-white/65">Response times depend on team availability.</span>
               </span>
@@ -470,7 +467,7 @@ export function HomeContact() {
                 <MapPin className="h-5 w-5" aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white/60">
+                <span className="block text-[0.82rem] font-semibold text-white/60">
                   Registered office &amp; clinic
                 </span>
                 <span className="mt-1 block text-[0.98rem] font-semibold leading-relaxed text-white">
@@ -486,7 +483,7 @@ export function HomeContact() {
           <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-6 md:p-8">
             {result.stage === 'success' ? (
               <div role="status" className="text-center">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-green-500/40 bg-green-500/10 text-3xl text-green-500">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-sage-500/40 bg-sage-500/10 text-3xl text-sage-500">
                   âœ“
                 </div>
                 <h3 className="font-display text-2xl text-white">Message received</h3>
@@ -611,10 +608,10 @@ export function HomeFinalCta() {
   const { open } = useModal();
 
   return (
-    <section className="on-dark relative overflow-hidden bg-navy-900">
+    <section className="on-dark relative overflow-hidden bg-forest-900">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(244,117,40,.16),transparent_55%)]" aria-hidden="true" />
       <div className="container-site relative py-16 text-center md:py-20">
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white/90">
+        <p className="inline-flex items-center gap-2 rounded-[10px] border border-white/20 bg-white/10 px-3.5 py-1.5 text-[0.8rem] font-semibold text-white/90">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/assets/logo-emblem.png" alt="" width={22} height={22} className="h-[1.35rem] w-[1.35rem] rounded-full" />
           {BRAND.nameCompact}
@@ -622,7 +619,7 @@ export function HomeFinalCta() {
         <h2 className="display-title mx-auto mt-5 max-w-3xl text-[clamp(2.2rem,4.6vw,3.8rem)] text-white">
           {BRAND.slogan}
         </h2>
-        <p className="mt-3 font-display text-[1.3rem] italic text-orange-500">Together, we create hope.</p>
+        <p className="mt-3 font-display text-[1.3rem] text-orange-500">Together, we create hope.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button variant="accent" size="lg" onClick={() => open('support')}>
             Get patient support

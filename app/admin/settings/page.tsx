@@ -137,7 +137,7 @@ export default function AdminSettingsPage() {
                 onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
                 aria-invalid={errors[key] ? 'true' : undefined}
                 aria-describedby={errors[key] ? `setting-${key}-error` : undefined}
-                className={isAdmin ? '' : 'bg-sand-100 text-muted'}
+                className={isAdmin ? '' : 'bg-paper-100 text-muted'}
               />
               <FieldError id={`setting-${key}-error`} message={errors[key]} />
               {hint ? <p className="mt-1 text-[0.76rem] text-muted">{hint}</p> : null}

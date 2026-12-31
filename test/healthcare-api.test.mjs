@@ -67,12 +67,11 @@ test('API client preserves primary and fallback behavior', async () => {
   }
 });
 
-test('diagnostic catalogue client loads endpoints through the shared API client', async () => {
-  const source = await readFile(new URL('../components/site/diagnostics/DiagnosticTestsClient.tsx', import.meta.url), 'utf8');
-  assert.match(source, /loadDiagnosticTestsClient/);
-  assert.match(source, /from '@\/lib\/api'/);
+test('test detail loads endpoints through the shared API client', async () => {
   const detail = await readFile(new URL('../components/site/diagnostics/TestDetail.tsx', import.meta.url), 'utf8');
   assert.match(detail, /loadDiagnosticTestsClient/);
+  const fallback = await readFile(new URL('../components/site/diagnostics/TestFallbackView.tsx', import.meta.url), 'utf8');
+  assert.match(fallback, /loadDiagnosticTestsClient/);
   const api = await readFile(new URL('../lib/api.ts', import.meta.url), 'utf8');
   assert.match(api, /\/api\/healthcare\/tests/);
   assert.match(api, /\/api\/healthcare\/tests\.php/);

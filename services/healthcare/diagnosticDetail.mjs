@@ -8,7 +8,7 @@ export function diagnosticDetailArticle(test) {
   const parameters = Array.isArray(test.testsIncluded) ? test.testsIncluded : [];
   const tumorMarker = /tumor|cancer/i.test(`${test.category || ''} ${test.id}`);
   return `<article class="diagnostic-detail" style="max-width:960px; margin:120px auto 60px; padding:0 24px;">
-    <nav aria-label="Breadcrumb" style="font-size:0.85rem; color:#94A3B8; margin-bottom:1.5rem;"><a href="/" style="color:#087F73; text-decoration:none;">Home</a> / <a href="/diagnostic-tests" style="color:#087F73; text-decoration:none;">Diagnostic Tests</a> / <span style="color:#334155;">${e(test.name)}</span></nav>
+    <nav aria-label="Breadcrumb" style="font-size:0.85rem; color:#94A3B8; margin-bottom:1.5rem;"><a href="/" style="color:#087F73; text-decoration:none;">Home</a> / <span style="color:#334155;">${e(test.name)}</span></nav>
     <h1 style="font-size:clamp(1.8rem, 3.2vw, 2.5rem); font-weight:800; color:#0F172A; margin-bottom:1rem;">${e(test.name)}</h1>
     <p style="font-size:1.1rem; line-height:1.7; color:#475569; margin-bottom:2rem;">${e(test.description)}</p>
     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:16px; padding:28px 32px; margin-bottom:2rem;">
@@ -16,7 +16,7 @@ export function diagnosticDetailArticle(test) {
       <ul style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin:0 0 1.5rem; padding-left:1.25rem; color:#334155;">${parameters.map(item => `<li>${e(item)}</li>`).join('')}</ul>
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:1.25rem; border-top:1px solid #E2E8F0;">
         <div style="font-size:1.25rem; font-weight:800; color:#087F73;">Listed Package Fee: ₹${e(test.price)}</div>
-        <a href="/doctors?test=${encodeURIComponent(test.id)}" style="display:none;" aria-hidden="true">Request</a><a href="/diagnostic-tests?test=${encodeURIComponent(test.id)}" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; background:#087F73; color:#fff; padding:12px 24px; border-radius:999px; text-decoration:none; font-weight:700;">Request this Test →</a>
+        <a href="/#contact" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; background:#087F73; color:#fff; padding:12px 24px; border-radius:999px; text-decoration:none; font-weight:700;">Request this Test →</a>
       </div>
     </div>
     <div style="background:#FFF; border:1px solid #E2E8F0; border-radius:16px; padding:24px 28px; margin-bottom:2rem; line-height:1.7; color:#475569;">
@@ -27,7 +27,6 @@ export function diagnosticDetailArticle(test) {
     </div>
     ${tumorMarker ? '<div style="background:#FEF3C7; border:1px solid #FDE68A; border-radius:12px; padding:16px 20px; font-size:0.9rem; color:#92400E; margin-bottom:2rem;">Tumor marker tests are not reliable general population cancer screens. Background information: <a href="https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-markers-fact-sheet" target="_blank" rel="noopener noreferrer" style="color:#B45309; text-decoration:underline;">National Cancer Institute: Tumor Markers Fact Sheet</a>.</div>' : ''}
     <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.92rem;">
-      <a href="/diagnostic-tests" style="color:#087F73; font-weight:600; text-decoration:none;">← Browse All Diagnostic Packages</a>
       <a href="/assistance" style="color:#64748B; text-decoration:none;">Medical Assistance Desk</a>
       <a href="/privacy" style="color:#64748B; text-decoration:none;">Privacy Notice</a>
     </div>

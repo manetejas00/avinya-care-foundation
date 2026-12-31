@@ -25,7 +25,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])) }}
       />
 
-      <section className="on-dark relative overflow-hidden bg-navy-950 text-white">
+      <section className="on-dark relative overflow-hidden bg-forest-950 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(28,114,88,.35),transparent_55%)]" aria-hidden="true" />
         <div className="container-site relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
@@ -33,7 +33,7 @@ export default function AboutPage() {
             <h1 className="display-title mt-4 text-[clamp(2.6rem,5.4vw,4.6rem)] text-white">
               {ABOUT_HERO.titleLines[0]}
               <br />
-              with <em className="font-medium italic text-orange-500">connection.</em>
+              with <em className="font-medium not-italic text-orange-500">connection.</em>
             </h1>
             <p className="mt-6 font-display text-[1.3rem] leading-snug text-white/90">
               {ABOUT_HERO.intro[0]}
@@ -44,13 +44,13 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/assistance"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-orange-700 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-orange-600"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-orange-700 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-orange-600"
               >
                 Find support <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="#our-purpose"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-white/25 bg-white/5 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-white/10"
               >
                 Get to know us <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -68,20 +68,20 @@ export default function AboutPage() {
               <div className="mt-6 space-y-3">
                 {ABOUT_HERO.artLabels.map((label) => (
                   <div key={label.index} className="rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3">
-                    <span className="block text-[0.66rem] font-bold uppercase tracking-[0.18em] text-orange-500">
+                    <span className="block text-[0.78rem] font-semibold text-orange-500">
                       {label.index}
                     </span>
                     <span className="mt-1 block font-display text-[1.15rem] text-white">{label.label}</span>
                   </div>
                 ))}
               </div>
-              <p className="mt-5 text-[0.82rem] italic text-white/60">{ABOUT_HERO.artCaption}</p>
+              <p className="mt-5 text-[0.82rem] text-white/65">{ABOUT_HERO.artCaption}</p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section id="our-purpose" className="section-space scroll-mt-20 bg-sand-50">
+      <section id="our-purpose" className="section-space scroll-mt-20 bg-paper-50">
         <div className="container-site grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <p className="eyebrow">{ABOUT_PURPOSE.eyebrow}</p>
@@ -94,7 +94,7 @@ export default function AboutPage() {
               ))}
               <Link
                 href={ABOUT_PURPOSE.linkHref}
-                className="mt-5 inline-flex items-center gap-1.5 font-bold text-green-700 no-underline transition hover:text-navy-900"
+                className="mt-5 inline-flex items-center gap-1.5 font-bold text-sage-700 no-underline transition-colors hover:text-forest-900"
               >
                 {ABOUT_PURPOSE.linkLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -114,15 +114,15 @@ export default function AboutPage() {
               <Reveal key={card.number} delay={index * 0.06}>
                 <Link
                   href={card.href}
-                  className="group flex h-full flex-col rounded-card border border-line bg-sand-50 p-7 transition hover:-translate-y-0.5 hover:border-navy-900/25 hover:bg-white hover:shadow-soft"
+                  className="group flex h-full flex-col rounded-card border border-line bg-paper-50 p-7 transition hover:-translate-y-0.5 hover:border-forest-900/25 hover:bg-white hover:shadow-soft"
                 >
-                  <span className="flex items-center justify-between text-[0.78rem] font-bold uppercase tracking-[0.16em] text-muted">
+                  <span className="flex items-center justify-between text-[0.85rem] font-semibold text-muted">
                     {card.number}
-                    <ArrowUpRight className="h-4 w-4 text-green-700 transition group-hover:text-navy-900" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-sage-700 transition group-hover:text-forest-900" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 font-display text-[1.6rem] leading-tight text-navy-900">{card.title}</h3>
+                  <h3 className="mt-5 font-display text-[1.6rem] leading-tight text-forest-900">{card.title}</h3>
                   <p className="mt-3 flex-1 text-[0.94rem] leading-relaxed text-muted">{card.description}</p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-[0.88rem] font-bold text-green-700 transition group-hover:text-navy-900">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-[0.88rem] font-bold text-sage-700 transition group-hover:text-forest-900">
                     {card.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </Link>
@@ -132,7 +132,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-space bg-navy-900 on-dark">
+      <section className="section-space bg-forest-900 on-dark">
         <div className="container-site grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <p className="eyebrow">{ABOUT_VALUES.eyebrow}</p>
@@ -159,7 +159,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-space bg-sand-50">
+      <section className="section-space bg-paper-50">
         <div className="container-narrow text-center">
           <Reveal>
             <p className="eyebrow justify-center">{ABOUT_FINAL.eyebrow}</p>
@@ -172,7 +172,7 @@ export default function AboutPage() {
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <a
                 href={BRAND.phoneTel}
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-navy-900 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-navy-800"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-forest-900 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-forest-800"
               >
                 Call 744 744 1116 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -180,7 +180,7 @@ export default function AboutPage() {
                 href={BRAND.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-navy-900/15 bg-white px-6 text-[0.95rem] font-semibold text-navy-900 transition hover:border-navy-900/35"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-forest-900/15 bg-white px-6 text-[0.95rem] font-semibold text-forest-900 transition-colors hover:border-forest-900/35"
               >
                 Message on WhatsApp <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>

@@ -9,15 +9,15 @@ export default function NotFound() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-navy-900 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-forest-900 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
       <Navbar />
       <main id="main" tabIndex={-1}>
-        <section className="bg-sand-50 py-20 md:py-28">
+        <section className="bg-paper-50 py-20 md:py-28">
           <div className="container-narrow text-center">
-            <p className="font-display text-[clamp(5rem,14vw,9rem)] leading-none text-navy-900/10">404</p>
+            <p className="font-display text-[clamp(5rem,14vw,9rem)] leading-none text-forest-900/10">404</p>
             <p className="eyebrow justify-center">Page not found</p>
             <h1 className="display-title mt-3 text-[clamp(2.2rem,4.4vw,3.2rem)]">We couldn’t find that page.</h1>
             <p className="mx-auto mt-4 max-w-md text-[1rem] leading-relaxed text-muted">
@@ -27,19 +27,19 @@ export default function NotFound() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-navy-900 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-navy-800"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-forest-900 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-forest-800"
               >
                 <Home className="h-4 w-4" aria-hidden="true" /> Back to home
               </Link>
               <Link
-                href="/diagnostic-tests"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-navy-900/15 bg-white px-6 text-[0.95rem] font-semibold text-navy-900 transition hover:border-navy-900/35"
+                href="/services"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-forest-900/15 bg-white px-6 text-[0.95rem] font-semibold text-forest-900 transition-colors hover:border-forest-900/35"
               >
-                Diagnostic tests <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Our services <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/assistance"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-navy-900/15 bg-white px-6 text-[0.95rem] font-semibold text-navy-900 transition hover:border-navy-900/35"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-forest-900/15 bg-white px-6 text-[0.95rem] font-semibold text-forest-900 transition-colors hover:border-forest-900/35"
               >
                 Request support
               </Link>

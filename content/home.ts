@@ -30,11 +30,11 @@ export const HERO = {
   videoDesktop: '/assets/hero-video.mp4',
   videoMobile: '/assets/hero-video-mobile.mp4',
   frames: [
-    { step: '01 / AWARENESS', title: 'Awareness sparks early action.', action: 'Explore Awareness Toolkit', modal: 'guide', topic: 'Health Awareness Toolkit' },
-    { step: '02 / EARLY SCREENING', title: 'Catching signs before symptoms appear.', action: 'View Screening Guide', modal: 'guide', topic: 'Early Screening' },
-    { step: '03 / PATIENT NAVIGATION', title: 'Guiding every step of the medical journey.', action: 'Talk to Care Navigator', modal: 'support' },
-    { step: '04 / CAREGIVER SUPPORT', title: 'Standing beside those who care.', action: 'Join Care Network', modal: 'volunteer' },
-    { step: '05 / SURVIVORSHIP & HOPE', title: 'A united community creates hope.', action: 'Make a Difference', modal: 'donate', amount: 1000 },
+    { step: 'Awareness', title: 'Awareness sparks early action.', action: 'Explore awareness toolkit', modal: 'guide', topic: 'Health Awareness Toolkit' },
+    { step: 'Early screening', title: 'Catching signs before symptoms appear.', action: 'View screening guide', modal: 'guide', topic: 'Early Screening' },
+    { step: 'Patient navigation', title: 'Guiding every step of the medical journey.', action: 'Talk to care navigator', modal: 'support' },
+    { step: 'Caregiver support', title: 'Standing beside those who care.', action: 'Join care network', modal: 'volunteer' },
+    { step: 'Survivorship & hope', title: 'A united community creates hope.', action: 'Make a difference', modal: 'donate', amount: 1000 },
   ],
 } as const;
 
@@ -155,7 +155,7 @@ export const HEALTH_CONNECT: HomeService[] = [
       'Dedicated patient advocate for hospital visits',
     ],
     primary: { label: 'Get medical help', modal: 'support' },
-    secondary: { label: 'Explore diagnostic tests', href: '/diagnostic-tests' },
+    secondary: { label: 'View screening panel', href: '/test/test-comprehensive-cancer-biomarker' },
     icon: 'stethoscope',
   },
   {
@@ -170,7 +170,7 @@ export const HEALTH_CONNECT: HomeService[] = [
       'Confirm home collection availability and charges',
       'Ask who will interpret your report and arrange follow-up',
     ],
-    primary: { label: 'Book diagnostic test', href: '/diagnostic-tests' },
+    primary: { label: 'Book diagnostic test', href: '/test/test-comprehensive-cancer-biomarker' },
     secondary: { label: 'View screening guide', modal: 'guide', topic: 'Early Screening' },
     icon: 'microscope',
     featured: true,

@@ -19,7 +19,8 @@ test('crawlable diagnostic content escapes stored text and keeps test selection'
   const content = diagnosticDetailArticle({id:'test-cancer-psa-prostate',name:'<img src=x onerror=alert(1)>',testsIncluded:['A & B'],description:'"Cancer"',price:100});
   assert.ok(!content.includes('<img'));
   assert.ok(content.includes('&lt;img'));
-  assert.ok(content.includes('/doctors?test=test-cancer-psa-prostate'));
+  assert.ok(content.includes('href="/#contact"'));
+  assert.ok(!content.includes('/diagnostic-tests'));
   assert.ok(content.includes('A &amp; B'));
 });
 

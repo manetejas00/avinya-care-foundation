@@ -5,7 +5,7 @@ AvinyaCareFoundation is a **Next.js App Router static export** frontend with two
 ## Frontend boundaries
 
 - `app/layout.tsx` — root layout: fonts (Manrope + Newsreader), global CSS, base JSON-LD, providers.
-- `app/(site)/layout.tsx` — public site chrome (skip link, Navbar, Footer, SocialDock). Public pages live under `app/(site)/`: home, about, diagnostic-tests, test/[id], test/view, crowdfunding, gallery, assistance, transparency, events, privacy, terms, get-involved, coming-soon. Route groups do not change URLs.
+- `app/(site)/layout.tsx` — public site chrome (skip link, Navbar, Footer, SocialDock). Public pages live under `app/(site)/`: home, about, test/[id], test/view, crowdfunding, gallery, assistance, transparency, events, privacy, terms, get-involved, coming-soon. Route groups do not change URLs.
 - `app/admin/` — admin panel with its own layout/shell (no public navbar/footer): login, overview, bookings, submissions, tests, gallery, users, settings, logs. `noindex` metadata; excluded from the sitemap and disallowed in robots.
 - `app/not-found.tsx` — custom 404 rendered with the public chrome.
 - `components/ui/` — shadcn-style primitives (Radix dialog/accordion, button, fields, badge).
@@ -23,9 +23,9 @@ AvinyaCareFoundation is a **Next.js App Router static export** frontend with two
 ## Rendering model
 
 - `output: 'export'` with `trailingSlash: false`. `npm run build` emits `out/index.html`, `out/<route>.html`, `out/admin/*.html`, `out/test/<id>.html`, `out/404.html`, `out/sitemap.xml`, `out/robots.txt`.
-- `.htaccess` maps clean URLs (`/about` → `about.html`, `/admin/login` → `admin/login.html`), aliases (`/doctors`, `/diagnostics` → `diagnostic-tests.html`), diagnostic detail routes (static `test/<slug>.html` first, otherwise `test/view.html?test_id=<slug>`), and Next client segment prefetch payloads (`.../__next.<segment>.__PAGE__.txt` → nested files).
+- `.htaccess` maps clean URLs (`/about` → `about.html`, `/admin/login` → `admin/login.html`), 301s the retired diagnostic catalogue URLs (`/diagnostic-tests`, `/doctors`, `/diagnostics`) to `/`, serves diagnostic detail routes (static `test/<slug>.html` first, otherwise `test/view.html?test_id=<slug>`), and Next client segment prefetch payloads (`.../__next.<segment>.__PAGE__.txt` → nested files).
 - Build-time content (tests, crowdfunding snapshot, galleries, sitemap, structured data) comes from `content/catalogue.snapshot.json`, generated from `data/seed_*.json` (with copy overrides applied) or optionally refreshed from a live API via `SNAPSHOT_API_URL`.
-- Interactive data (catalogue search/filter, booking, gallery refresh, crowdfunding refresh, news, donation stats, forms, admin panel) is fetched client-side from `/api/*`. Public loaders in `lib/api.ts` use PHP paths with Node adapter fallbacks; admin uses `/api/admin-auth.php` and `/api/admin-data.php`.
+- Interactive data (test detail/booking, gallery refresh, crowdfunding refresh, news, donation stats, forms, admin panel) is fetched client-side from `/api/*`. Public loaders in `lib/api.ts` use PHP paths with Node adapter fallbacks; admin uses `/api/admin-auth.php` and `/api/admin-data.php`.
 
 ## Admin panel flow
 

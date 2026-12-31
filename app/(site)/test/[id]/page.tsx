@@ -61,7 +61,6 @@ export default async function TestDetailPage({ params }: TestPageProps) {
     },
     breadcrumbJsonLd([
       { name: 'Home', path: '/' },
-      { name: 'Diagnostic tests', path: '/diagnostic-tests' },
       { name: test.name, path: `/test/${test.id}` },
     ]),
   ];

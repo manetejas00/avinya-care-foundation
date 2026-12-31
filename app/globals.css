@@ -4,44 +4,50 @@
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
 
-  --color-navy-950: #050d1a;
-  --color-navy-900: #0a1730;
-  --color-navy-800: #10233f;
-  --color-navy-700: #1a3354;
-  --color-navy-600: #2c4a70;
-  --color-navy-500: #44648b;
-  --color-navy-200: #c3d0e0;
-  --color-navy-100: #dbe4ef;
-  --color-navy-50: #f3f6fa;
+  /* Forest — primary ink, dark surfaces and primary buttons */
+  --color-forest-950: #071a13;
+  --color-forest-900: #0d2a20;
+  --color-forest-800: #123a2d;
+  --color-forest-700: #184c3b;
+  --color-forest-600: #1f604a;
+  --color-forest-500: #2b775c;
+  --color-forest-200: #b9d8c8;
+  --color-forest-100: #d6e9df;
+  --color-forest-50: #eef6f1;
 
-  --color-green-800: #0f4a38;
-  --color-green-700: #145b45;
-  --color-green-600: #1c7258;
-  --color-green-500: #23886a;
-  --color-green-100: #dcefe7;
-  --color-green-50: #f0f8f4;
+  /* Sage — supporting green for labels, links and soft tints */
+  --color-sage-800: #265c48;
+  --color-sage-700: #2f6f57;
+  --color-sage-600: #3c8168;
+  --color-sage-500: #4f987c;
+  --color-sage-100: #dcece3;
+  --color-sage-50: #f0f7f3;
 
+  /* Brand orange accent */
+  --color-orange-800: #983b09;
   --color-orange-700: #b34a0e;
   --color-orange-600: #d9601a;
   --color-orange-500: #f47528;
   --color-orange-100: #fde6d5;
   --color-orange-50: #fef4ec;
 
-  --color-sand-50: #faf8f5;
-  --color-sand-100: #f4f1eb;
-  --color-sand-200: #e9e4da;
-  --color-sand-300: #d9d2c4;
+  /* Paper — warm ivory neutrals */
+  --color-paper-50: #fbf8f2;
+  --color-paper-100: #f4efe4;
+  --color-paper-200: #e9e2d2;
+  --color-paper-300: #d9d0bc;
 
-  --color-ink: #12203a;
-  --color-muted: #566176;
-  --color-line: #e4e0d7;
+  --color-ink: #16281f;
+  --color-muted: #5b6a60;
+  --color-line: #e5ddcd;
 
-  --radius-card: 1.25rem;
+  --radius-card: 1rem;
 
-  --shadow-soft: 0 1px 2px rgba(10, 23, 48, 0.04), 0 14px 34px -14px rgba(10, 23, 48, 0.16);
-  --shadow-lift: 0 2px 4px rgba(10, 23, 48, 0.05), 0 28px 54px -18px rgba(10, 23, 48, 0.24);
+  --shadow-soft: 0 1px 2px rgba(13, 42, 32, 0.05), 0 12px 28px -16px rgba(13, 42, 32, 0.16);
+  --shadow-lift: 0 2px 4px rgba(13, 42, 32, 0.06), 0 22px 44px -18px rgba(13, 42, 32, 0.22);
 
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* One UI easing curve everywhere */
+  --ease-expo: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
@@ -64,7 +70,7 @@
   }
 
   body {
-    background-color: var(--color-sand-50);
+    background-color: var(--color-paper-50);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "ss01" on, "cv11" on;
@@ -75,11 +81,11 @@
 
   ::selection {
     background: var(--color-orange-100);
-    color: var(--color-navy-900);
+    color: var(--color-forest-900);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-navy-900);
+    outline: 3px solid var(--color-forest-900);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -145,15 +151,15 @@
     padding-block: clamp(4rem, 8vw, 7rem);
   }
 
+  /* Quiet section label: sentence case, no tracking */
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-green-700);
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-sage-700);
   }
 
   .on-dark .eyebrow {
@@ -165,7 +171,7 @@
     font-weight: 500;
     letter-spacing: -0.015em;
     line-height: 1.08;
-    color: var(--color-navy-900);
+    color: var(--color-forest-900);
   }
 
   .on-dark .display-title {
@@ -183,41 +189,43 @@
   }
 
   .prose-editorial a {
-    color: var(--color-green-700);
+    color: var(--color-sage-700);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   .prose-editorial a:hover {
-    color: var(--color-navy-900);
+    color: var(--color-forest-900);
   }
 
   .field-label {
     display: block;
     font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--color-navy-800);
+    font-weight: 600;
+    color: var(--color-forest-800);
     margin-bottom: 0.35rem;
   }
 
   .field-input {
     width: 100%;
-    border-radius: 0.65rem;
-    border: 1.5px solid var(--color-sand-300);
+    border-radius: 0.625rem;
+    border: 1.5px solid var(--color-paper-300);
     background: #ffffff;
-    padding: 0.72rem 0.95rem;
+    padding: 0.7rem 0.9rem;
     font-size: 1rem;
     color: var(--color-ink);
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    transition:
+      border-color 150ms var(--ease-expo),
+      box-shadow 150ms var(--ease-expo);
   }
 
   .field-input::placeholder {
-    color: #778196;
+    color: #7d857c;
   }
 
   .field-input:focus {
-    border-color: var(--color-green-600);
-    box-shadow: 0 0 0 3px rgba(28, 114, 88, 0.18);
+    border-color: var(--color-sage-600);
+    box-shadow: 0 0 0 3px rgba(47, 111, 87, 0.18);
     outline: none;
   }
 
@@ -235,7 +243,7 @@
   }
 
   .on-dark .field-label {
-    color: #e6ebf2;
+    color: #e3ece6;
   }
 
   .on-dark .field-input {
@@ -245,7 +253,7 @@
   }
 
   .on-dark .field-input::placeholder {
-    color: #9aa7bb;
+    color: #9db0a4;
   }
 
   .on-dark .field-input:focus {
@@ -262,10 +270,10 @@
   /* Progressive-enhancement reveal (see components/site/Reveal.tsx) */
   .reveal-init {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
     transition:
-      opacity 0.6s var(--ease-expo),
-      transform 0.6s var(--ease-expo);
+      opacity 0.45s var(--ease-expo),
+      transform 0.45s var(--ease-expo);
   }
 
   .reveal-in {
@@ -274,17 +282,74 @@
   }
 
   .hero-enter {
-    animation: hero-enter 700ms var(--ease-expo) both;
+    animation: hero-enter 600ms var(--ease-expo) both;
   }
 
   @keyframes hero-enter {
     from {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(16px);
     }
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  /* Dialog enter animation (Radix data-state). Uses the individual `scale`
+     property so existing translate(-50%,-50%) centering stays intact. */
+  .dialog-overlay[data-state="open"] {
+    animation: overlay-in 200ms var(--ease-expo);
+  }
+
+  .dialog-content[data-state="open"] {
+    animation: dialog-in 220ms var(--ease-expo);
+  }
+
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  /* Accordion expand/collapse using Radix height variables */
+  .accordion-content[data-state="open"] {
+    animation: accordion-open 220ms var(--ease-expo);
+  }
+
+  .accordion-content[data-state="closed"] {
+    animation: accordion-close 180ms var(--ease-expo);
+  }
+
+  @keyframes accordion-open {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-close {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
     }
   }
 
@@ -295,6 +360,13 @@
     }
     .hero-enter {
       animation: none;
+    }
+    .dialog-content[data-state="open"] {
+      animation-name: overlay-in;
+    }
+    .accordion-content[data-state="open"],
+    .accordion-content[data-state="closed"] {
+      animation-name: overlay-in;
     }
   }
 }

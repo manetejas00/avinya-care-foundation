@@ -77,7 +77,7 @@ export default function AdminUsersPage() {
           id="user-role-filter"
           value={roleFilter}
           onChange={(event) => setRoleFilter(event.target.value)}
-          className="field-input h-11 w-auto rounded-full"
+          className="field-input h-11 w-auto rounded-[10px]"
         >
           <option value="all">All roles ({users.length})</option>
           {roles.map((role) => (
@@ -93,7 +93,7 @@ export default function AdminUsersPage() {
       ) : null}
 
       {loading && users.length === 0 ? (
-        <div className="h-48 animate-pulse rounded-card bg-sand-200" aria-label="Loading users" />
+        <div className="h-48 animate-pulse rounded-card bg-paper-200" aria-label="Loading users" />
       ) : filtered.length === 0 ? (
         <AdminEmpty title="No users match your filters" description="Try clearing the search or choosing another role." />
       ) : (
@@ -113,7 +113,7 @@ export default function AdminUsersPage() {
               return (
                 <tr key={item.userId || item.email}>
                   <Td>
-                    <span className="block font-semibold text-navy-900">{item.name || '—'}</span>
+                    <span className="block font-semibold text-forest-900">{item.name || '—'}</span>
                     <span className="block break-all text-[0.8rem] text-muted">{item.email}</span>
                     {item.phone ? <span className="block text-[0.78rem] text-muted">{item.phone}</span> : null}
                     <span className="block font-mono text-[0.7rem] text-muted">{item.userId}</span>

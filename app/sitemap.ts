@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: canonical('/'), changeFrequency: 'weekly', priority: 1.0, lastModified },
     { url: canonical('/gallery'), changeFrequency: 'weekly', priority: 0.8, lastModified },
-    { url: canonical('/diagnostic-tests'), changeFrequency: 'weekly', priority: 0.8, lastModified },
     { url: canonical('/crowdfunding'), changeFrequency: 'weekly', priority: 0.8, lastModified },
     { url: canonical('/about'), changeFrequency: 'monthly', priority: 0.5, lastModified },
     { url: canonical('/assistance'), changeFrequency: 'monthly', priority: 0.5, lastModified },

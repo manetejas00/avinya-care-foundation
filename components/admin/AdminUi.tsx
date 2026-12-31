@@ -37,7 +37,7 @@ export function SearchField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="field-input h-11 rounded-full pl-10"
+        className="field-input h-11 rounded-[10px] pl-10"
       />
     </div>
   );
@@ -62,17 +62,17 @@ export function PillTabs<T extends string>({
           type="button"
           aria-pressed={value === option.id}
           onClick={() => onChange(option.id)}
-          className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-[0.83rem] font-semibold transition ${
+          className={`inline-flex h-10 items-center gap-1.5 rounded-[10px] border px-4 text-[0.83rem] font-semibold transition ${
             value === option.id
-              ? 'border-navy-900 bg-navy-900 text-white'
-              : 'border-line bg-white text-navy-800 hover:border-navy-900/35'
+              ? 'border-forest-900 bg-forest-900 text-white'
+              : 'border-line bg-white text-forest-800 hover:border-forest-900/35'
           }`}
         >
           {option.label}
           {typeof option.count === 'number' ? (
             <span
-              className={`rounded-full px-1.5 text-[0.7rem] ${
-                value === option.id ? 'bg-white/20 text-white' : 'bg-sand-100 text-muted'
+              className={`rounded-md px-1.5 text-[0.7rem] ${
+                value === option.id ? 'bg-white/20 text-white' : 'bg-paper-100 text-muted'
               }`}
             >
               {option.count}
@@ -145,14 +145,14 @@ export function StatusPill({ status }: { status: string }) {
   const key = status.toLowerCase();
   const tone =
     ['paid', 'confirmed', 'completed', 'active', 'sent', 'ok', 'published'].includes(key)
-      ? 'bg-green-50 text-green-800 border-green-100'
+      ? 'bg-sage-50 text-sage-800 border-sage-100'
       : ['cancelled', 'failed', 'error', 'inactive'].includes(key)
         ? 'bg-red-50 text-red-800 border-red-200'
         : ['pending', 'rescheduled', 'partial'].includes(key)
           ? 'bg-orange-50 text-orange-700 border-orange-100'
-          : 'bg-sand-100 text-navy-800 border-line';
+          : 'bg-paper-100 text-forest-800 border-line';
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[0.72rem] font-bold uppercase tracking-[0.06em] ${tone}`}>
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[0.82rem] font-semibold ${tone}`}>
       {status || '—'}
     </span>
   );
@@ -161,7 +161,7 @@ export function StatusPill({ status }: { status: string }) {
 export function AdminEmpty({ title, description }: { title: string; description?: string }) {
   return (
     <div className="rounded-card border border-dashed border-line bg-white p-10 text-center">
-      <p className="font-display text-xl text-navy-900">{title}</p>
+      <p className="font-display text-xl text-forest-900">{title}</p>
       {description ? <p className="mt-2 text-sm text-muted">{description}</p> : null}
     </div>
   );
@@ -195,7 +195,7 @@ export function AdminTable({ children, caption }: { children: React.ReactNode; c
 
 export function Th({ children, className }: { children?: React.ReactNode; className?: string }) {
   return (
-    <th scope="col" className={cn('whitespace-nowrap border-b border-line bg-sand-50 px-4 py-3 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-muted', className)}>
+    <th scope="col" className={cn('whitespace-nowrap border-b border-line bg-paper-50 px-4 py-3 text-[0.82rem] font-semibold text-muted', className)}>
       {children}
     </th>
   );
@@ -212,7 +212,7 @@ export function Td({ children, className, title }: { children?: React.ReactNode;
 export function DetailRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-1 border-b border-line/60 py-2.5 last:border-b-0 sm:grid-cols-[9rem_1fr] sm:gap-3">
-      <dt className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-muted">{label}</dt>
+      <dt className="text-[0.85rem] font-semibold text-muted">{label}</dt>
       <dd className="break-words text-[0.9rem] text-ink">{children || '—'}</dd>
     </div>
   );

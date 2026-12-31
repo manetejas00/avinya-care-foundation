@@ -138,8 +138,8 @@ export const ABOUT_SERVICES = {
       number: '02',
       title: 'Diagnostic information',
       description: 'Explore listed tests, preparation information and appointment enquiries.',
-      linkLabel: 'Explore tests & doctors',
-      href: '/diagnostic-tests',
+      linkLabel: 'View screening panel',
+      href: '/test/test-comprehensive-cancer-biomarker',
     },
     {
       number: '03',

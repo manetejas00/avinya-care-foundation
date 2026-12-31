@@ -51,11 +51,8 @@ export const BRAND = {
 export const NAV_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/#what-we-do' },
-  { label: 'Diagnostic tests', href: '/diagnostic-tests' },
   { label: 'Crowdfunding', href: '/crowdfunding' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'Stories', href: '/#stories' },
-  { label: 'Impact', href: '/#impact' },
   { label: 'News', href: '/#news' },
   { label: 'Contact', href: '/#contact' },
 ] as const;
@@ -63,7 +60,6 @@ export const NAV_LINKS = [
 export const MOBILE_NAV_LINKS = [
   { label: 'About us', href: '/about' },
   { label: 'Healthcare programs', href: '/#what-we-do' },
-  { label: 'Diagnostic tests & screening', href: '/diagnostic-tests' },
   { label: 'Health Connect (doctor consultations)', href: '/#health-connect' },
   { label: 'Mega Health & Screening Camp', href: BRAND.campFormUrl, external: true },
   { label: 'Project & contribution enquiries', href: '/crowdfunding' },

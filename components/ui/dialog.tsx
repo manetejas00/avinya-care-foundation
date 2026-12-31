@@ -14,7 +14,7 @@ export function DialogOverlay({ className, ...props }: React.ComponentProps<type
   return (
     <DialogPrimitive.Overlay
       className={cn(
-        'fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out',
+        'dialog-overlay fixed inset-0 z-50 bg-forest-950/70 backdrop-blur-[2px]',
         className,
       )}
       {...props}
@@ -34,7 +34,7 @@ export function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-1.5rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-white/60 bg-white shadow-[0_32px_80px_-24px_rgba(5,13,26,.65)] outline-none',
+          'dialog-content fixed left-1/2 top-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-1.5rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[18px] border border-white/60 bg-white shadow-[0_32px_80px_-24px_rgba(7,26,19,.55)] outline-none',
           className,
         )}
         {...props}
@@ -43,7 +43,7 @@ export function DialogContent({
         {showClose && (
           <DialogPrimitive.Close
             aria-label={closeLabel}
-            className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/10 bg-white/95 text-navy-900 shadow-sm transition hover:bg-sand-100"
+            className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/10 bg-white/95 text-forest-900 shadow-sm transition-colors hover:bg-paper-100"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </DialogPrimitive.Close>
@@ -60,7 +60,7 @@ export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLD
 export function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn('font-display text-2xl font-medium leading-tight tracking-[-0.01em] text-navy-900', className)}
+      className={cn('font-display text-2xl font-medium leading-tight tracking-[-0.01em] text-forest-900', className)}
       {...props}
     />
   );

@@ -6,25 +6,25 @@
 <title>Avinya Care Foundation — Design System</title>
 <style>
   :root {
-    --navy-950:#050d1a; --navy-900:#0a1730; --navy-800:#10233f; --navy-700:#1a3354;
-    --green-700:#145b45; --green-600:#1c7258; --green-100:#dcefe7; --green-50:#f0f8f4;
+    --forest-950:#071a13; --forest-900:#0d2a20; --forest-800:#123a2d; --forest-700:#184c3b;
+    --sage-700:#2f6f57; --sage-600:#3c8168; --sage-100:#dcece3; --sage-50:#f0f7f3;
     --orange-700:#b34a0e; --orange-500:#f47528; --orange-50:#fef4ec;
-    --sand-50:#faf8f5; --sand-100:#f4f1eb; --sand-200:#e9e4da; --line:#e4e0d7;
-    --ink:#12203a; --muted:#566176; --radius:20px;
-    --shadow-soft:0 1px 2px rgba(10,23,48,.04),0 14px 34px -14px rgba(10,23,48,.16);
-    --ease:cubic-bezier(.16,1,.3,1);
+    --paper-50:#fbf8f2; --paper-100:#f4efe4; --paper-200:#e9e2d2; --line:#e5ddcd;
+    --ink:#16281f; --muted:#5b6a60; --radius:16px;
+    --shadow-soft:0 1px 2px rgba(13,42,32,.05),0 12px 28px -16px rgba(13,42,32,.16);
+    --ease:cubic-bezier(.23,1,.32,1);
   }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--sand-50); color:var(--ink); font-family:"Manrope","Segoe UI",system-ui,sans-serif; line-height:1.6; }
+  body { margin:0; background:var(--paper-50); color:var(--ink); font-family:"Manrope","Segoe UI",system-ui,sans-serif; line-height:1.6; }
   .wrap { max-width:1080px; margin:0 auto; padding:48px 24px 80px; }
-  header.hero { background:var(--navy-950); color:#fff; padding:72px 24px; }
+  header.hero { background:var(--forest-950); color:#fff; padding:72px 24px; }
   header.hero .wrap { padding:0; }
   .display { font-family:"Newsreader",Georgia,serif; font-weight:500; letter-spacing:-.015em; line-height:1.08; }
   h1.display { font-size:clamp(2.6rem,5.4vw,4.2rem); margin:8px 0 12px; color:#fff; }
   h2.display { font-size:clamp(1.8rem,3.2vw,2.6rem); margin:8px 0 16px; }
-  .eyebrow { font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--orange-500); margin:0; }
+  .eyebrow { font-size:.85rem; font-weight:600; letter-spacing:0; color:var(--orange-500); margin:0; }
   section > p.lead { color:var(--muted); max-width:64ch; }
-  h3 { margin:32px 0 12px; font-size:1rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+  h3 { margin:32px 0 12px; font-size:.95rem; font-weight:600; color:var(--muted); }
   .swatches { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
   .swatch { border-radius:14px; border:1px solid var(--line); overflow:hidden; background:#fff; box-shadow:var(--shadow-soft); }
   .swatch .chip { height:64px; }
@@ -32,23 +32,24 @@
   .swatch .meta strong { display:block; font-size:.8rem; }
   .type-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow-soft); margin-bottom:16px; }
   .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 20px; border-radius:999px; font-weight:600; font-size:.92rem; border:1px solid transparent; cursor:pointer; }
-  .btn.primary { background:var(--navy-900); color:#fff; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 20px; border-radius:10px; font-weight:600; font-size:.92rem; border:1px solid transparent; cursor:pointer; transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease); }
+  .btn:active { scale:.97; }
+  .btn.primary { background:var(--forest-900); color:#fff; }
   .btn.accent { background:var(--orange-700); color:#fff; }
-  .btn.outline { background:#fff; border-color:rgba(10,23,48,.15); color:var(--navy-900); }
-  .btn.onDark { background:var(--navy-900); color:#fff; border-color:rgba(255,255,255,.25); }
-  .dark-panel { background:var(--navy-950); border-radius:var(--radius); padding:24px; }
+  .btn.outline { background:#fff; border-color:rgba(13,42,32,.15); color:var(--forest-900); }
+  .btn.onDark { background:var(--forest-900); color:#fff; border-color:rgba(255,255,255,.25); }
+  .dark-panel { background:var(--forest-950); border-radius:var(--radius); padding:24px; }
   .field { display:grid; gap:6px; max-width:340px; font-size:.9rem; }
-  .field label { font-weight:700; font-size:.82rem; color:var(--navy-800); }
-  .field input { border:1.5px solid var(--sand-200); border-radius:10px; padding:10px 14px; font-size:16px; font-family:inherit; }
-  .field input:focus-visible { outline:3px solid var(--navy-900); outline-offset:2px; }
-  .badge { display:inline-flex; padding:4px 10px; border-radius:999px; border:1px solid var(--green-100); background:var(--green-50); color:var(--green-700); font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+  .field label { font-weight:600; font-size:.82rem; color:var(--forest-800); }
+  .field input { border:1.5px solid var(--paper-200); border-radius:10px; padding:10px 14px; font-size:16px; font-family:inherit; background:#fff; }
+  .field input:focus-visible { outline:3px solid var(--forest-900); outline-offset:2px; }
+  .badge { display:inline-flex; padding:2px 8px; border-radius:6px; border:1px solid var(--sage-100); background:var(--sage-50); color:var(--sage-700); font-size:.75rem; font-weight:600; }
   .badge.orange { background:var(--orange-50); border-color:#fde6d5; color:var(--orange-700); }
   .card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow-soft); }
   .swatch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
-  pre { background:var(--navy-900); color:#e6ebf2; padding:16px; border-radius:14px; overflow:auto; font-size:.82rem; }
-  a { color:var(--green-700); }
-  :focus-visible { outline:3px solid var(--navy-900); outline-offset:2px; }
+  pre { background:var(--forest-900); color:#e3ece6; padding:16px; border-radius:14px; overflow:auto; font-size:.82rem; }
+  a { color:var(--sage-700); }
+  :focus-visible { outline:3px solid var(--forest-900); outline-offset:2px; }
   footer { margin-top:48px; color:var(--muted); font-size:.85rem; }
 </style>
 </head>
@@ -64,27 +65,27 @@
 <div class="wrap">
   <section>
     <h2 class="display">Colour tokens</h2>
-    <p class="lead">Deep navy for trust and dark surfaces, medical green for care and guidance, brand orange as a rare accent (under 10% of the surface), warm neutral paper tones.</p>
+    <p class="lead">Warm ivory surfaces, deep forest green for ink and primary actions, sage as the supporting green, brand orange as a rare accent (under 10% of the surface).</p>
     <div class="swatches">
-      <div class="swatch"><div class="chip" style="background:var(--navy-950)"></div><div class="meta"><strong>navy-950</strong>#050d1a</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--navy-900)"></div><div class="meta"><strong>navy-900</strong>#0a1730</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--navy-800)"></div><div class="meta"><strong>navy-800</strong>#10233f</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--green-700)"></div><div class="meta"><strong>green-700</strong>#145b45</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--green-600)"></div><div class="meta"><strong>green-600</strong>#1c7258</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--forest-950)"></div><div class="meta"><strong>forest-950</strong>#071a13</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--forest-900)"></div><div class="meta"><strong>forest-900</strong>#0d2a20</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--forest-800)"></div><div class="meta"><strong>forest-800</strong>#123a2d</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--sage-700)"></div><div class="meta"><strong>sage-700</strong>#2f6f57</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--sage-600)"></div><div class="meta"><strong>sage-600</strong>#3c8168</div></div>
       <div class="swatch"><div class="chip" style="background:var(--orange-500)"></div><div class="meta"><strong>orange-500</strong>#f47528</div></div>
       <div class="swatch"><div class="chip" style="background:var(--orange-700)"></div><div class="meta"><strong>orange-700</strong>#b34a0e</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--sand-50)"></div><div class="meta"><strong>sand-50</strong>#faf8f5</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--sand-200)"></div><div class="meta"><strong>sand-200</strong>#e9e4da</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--green-50)"></div><div class="meta"><strong>green-50</strong>#f0f8f4</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--paper-50)"></div><div class="meta"><strong>paper-50</strong>#fbf8f2</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--paper-200)"></div><div class="meta"><strong>paper-200</strong>#e9e2d2</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--sage-50)"></div><div class="meta"><strong>sage-50</strong>#f0f7f3</div></div>
       <div class="swatch"><div class="chip" style="background:var(--orange-50)"></div><div class="meta"><strong>orange-50</strong>#fef4ec</div></div>
-      <div class="swatch"><div class="chip" style="background:var(--muted)"></div><div class="meta"><strong>muted</strong>#566176</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--muted)"></div><div class="meta"><strong>muted</strong>#5b6a60</div></div>
     </div>
   </section>
 
   <section>
     <h3>Typography</h3>
     <div class="type-card">
-      <p class="eyebrow" style="color:var(--green-700)">Eyebrow · 0.72rem · 0.16em tracking</p>
+      <p class="eyebrow" style="color:var(--sage-700)">Eyebrow · 0.85rem · semibold · sentence case</p>
       <p class="display" style="font-size:clamp(2rem,4vw,3rem); margin:8px 0">Display title · Newsreader 500</p>
       <p style="max-width:62ch; color:var(--muted); margin:0">Body copy · Manrope 400–600, 60–75ch measure. Calm, precise, empathetic language. Medical disclaimers remain visible wherever diagnostic content appears.</p>
     </div>
@@ -97,7 +98,7 @@
         <button class="btn primary" type="button">Primary action</button>
         <button class="btn accent" type="button">Accent CTA</button>
         <button class="btn outline" type="button">Outline</button>
-        <span class="badge">Diagnostic tests</span>
+        <span class="badge">Diagnostic test</span>
         <span class="badge orange">Proposed initiative</span>
       </div>
       <div class="dark-panel" style="margin-top:16px">
@@ -123,14 +124,14 @@
     <h3>Surfaces, radius &amp; elevation</h3>
     <div class="swatch-grid">
       <div class="card">
-        <p class="eyebrow" style="color:var(--green-700)">Card</p>
+        <p class="eyebrow" style="color:var(--sage-700)">Card</p>
         <p class="display" style="font-size:1.6rem; margin:8px 0">Education, not diagnosis.</p>
-        <p style="color:var(--muted); margin:0; font-size:.92rem">Radius 1.25rem, 1px warm border, soft navy-tinted shadow. Hover lifts with <code>--shadow-lift</code> and -2px translate.</p>
+        <p style="color:var(--muted); margin:0; font-size:.92rem">Radius 1rem, 1px warm border, soft forest-tinted shadow. Hover lifts with <code>--shadow-lift</code> and -2px translate.</p>
       </div>
-      <div style="background:var(--navy-950); color:#fff; border-radius:var(--radius); padding:24px">
+      <div style="background:var(--forest-950); color:#fff; border-radius:var(--radius); padding:24px">
         <p class="eyebrow">Dark section (.on-dark)</p>
         <p class="display" style="font-size:1.6rem; margin:8px 0; color:#fff">No one should face a health crisis alone.</p>
-        <p style="color:rgba(255,255,255,.72); margin:0; font-size:.92rem">Orange 500 text/focus on navy gives 6:1 contrast; body white at 70–80% opacity.</p>
+        <p style="color:rgba(255,255,255,.72); margin:0; font-size:.92rem">Orange 500 text/focus on forest gives 6:1+ contrast; body white at 70–80% opacity.</p>
       </div>
     </div>
   </section>
@@ -139,16 +140,17 @@
     <h3>Motion &amp; accessibility</h3>
     <div class="card">
       <ul style="margin:0; padding-left:20px; color:var(--muted)">
-        <li>Hero entrance: CSS keyframe 700ms expo-out rise (visible without JS).</li>
-        <li>Scroll reveal: progressive enhancement; content visible by default; IntersectionObserver adds a 0.6s fade/rise only for below-fold elements.</li>
+        <li>Hero entrance: CSS keyframe 600ms ease-out rise (visible without JS).</li>
+        <li>Scroll reveal: progressive enhancement; content visible by default; IntersectionObserver adds a 0.45s fade/rise only for below-fold elements.</li>
+        <li>Dialogs and accordions animate in with one easing curve (220ms, opacity + 0.97 scale; reduced motion keeps opacity only).</li>
         <li>Hero video is client-added after mount and skipped under <code>prefers-reduced-motion</code>; the poster always renders.</li>
-        <li>Focus: 3px <code>:focus-visible</code> ring, navy on light and orange-500 on dark; 44px minimum touch targets.</li>
+        <li>Focus: 3px <code>:focus-visible</code> ring, forest on light and orange-500 on dark; 44px minimum touch targets; press feedback is a 0.97 scale.</li>
         <li>Dialogs (Radix) trap focus, restore it on close, and close on Escape.</li>
       </ul>
     </div>
-    <pre>--ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
---radius-card: 1.25rem;
---shadow-soft: 0 1px 2px rgba(10,23,48,.04), 0 14px 34px -14px rgba(10,23,48,.16);
+    <pre>--ease-expo: cubic-bezier(0.23, 1, 0.32, 1);
+--radius-card: 1rem;
+--shadow-soft: 0 1px 2px rgba(13,42,32,.05), 0 12px 28px -16px rgba(13,42,32,.16);
 .section-space { padding-block: clamp(4rem, 8vw, 7rem); }</pre>
   </section>
 

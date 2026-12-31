@@ -152,7 +152,7 @@ export default function AdminSubmissionsPage() {
       />
 
       {loading && submissions.length === 0 ? (
-        <div className="h-48 animate-pulse rounded-card bg-sand-200" aria-label="Loading submissions" />
+        <div className="h-48 animate-pulse rounded-card bg-paper-200" aria-label="Loading submissions" />
       ) : filtered.length === 0 ? (
         <AdminEmpty
           title={submissions.length === 0 ? 'No form submissions yet' : 'No submissions match your filters'}
@@ -181,8 +181,8 @@ export default function AdminSubmissionsPage() {
               {filtered.slice(0, visible).map((item) => (
                 <tr key={item.id}>
                   <Td><Badge tone={item.formType === 'donation' ? 'orange' : 'green'}>{submissionTypeLabel(item.formType)}</Badge></Td>
-                  <Td className="font-mono text-[0.78rem] text-navy-900">{item.id}</Td>
-                  <Td className="font-semibold text-navy-900">{item.name || '—'}</Td>
+                  <Td className="font-mono text-[0.78rem] text-forest-900">{item.id}</Td>
+                  <Td className="font-semibold text-forest-900">{item.name || '—'}</Td>
                   <Td className="text-muted">
                     {item.email ? <span className="block break-all">{item.email}</span> : null}
                     {item.phone ? <span className="block">{item.phone}</span> : null}
@@ -221,7 +221,7 @@ export default function AdminSubmissionsPage() {
       <Dialog open={Boolean(selected)} onOpenChange={(open) => (!open ? setSelected(null) : undefined)}>
         {selected ? (
           <DialogContent className="max-w-2xl">
-            <div className="border-b border-line/80 bg-sand-50 px-6 pb-5 pt-6">
+            <div className="border-b border-line/80 bg-paper-50 px-6 pb-5 pt-6">
               <DialogHeader>
                 <DialogTitle>{submissionTypeLabel(selected.formType)} · {selected.id}</DialogTitle>
                 <DialogDescription>Received {formatAdminDate(selected.createdAt)}</DialogDescription>
@@ -258,7 +258,7 @@ export default function AdminSubmissionsPage() {
               </dl>
 
               {selected.formType === 'donation' && canVerifyDonations ? (
-                <div className="mt-5 rounded-xl border border-line bg-sand-50 p-4">
+                <div className="mt-5 rounded-xl border border-line bg-paper-50 p-4">
                   <p className="field-label">Verify payment status</p>
                   <div className="flex flex-wrap gap-2">
                     {DONATION_PAYMENT_STATUSES.map((status) => (

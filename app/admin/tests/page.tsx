@@ -226,13 +226,13 @@ export default function AdminTestsPage() {
         ) : (
           <p className="text-[0.82rem] text-muted">
             {filtered.length} of {tests.length} tests · after saving, refresh the public snapshot with{' '}
-            <code className="rounded bg-sand-100 px-1.5 py-0.5">npm run snapshot</code>.
+            <code className="rounded bg-paper-100 px-1.5 py-0.5">npm run snapshot</code>.
           </p>
         )}
       </div>
 
       {loading && tests.length === 0 ? (
-        <div className="h-48 animate-pulse rounded-card bg-sand-200" aria-label="Loading tests" />
+        <div className="h-48 animate-pulse rounded-card bg-paper-200" aria-label="Loading tests" />
       ) : filtered.length === 0 ? (
         <AdminEmpty title="No diagnostic tests found" description="Try a different search term." />
       ) : (
@@ -251,12 +251,12 @@ export default function AdminTestsPage() {
             {filtered.slice(0, 200).map((test) => (
               <tr key={test.id}>
                 <Td>
-                  <span className="block font-semibold text-navy-900">{test.name}</span>
+                  <span className="block font-semibold text-forest-900">{test.name}</span>
                   <span className="block font-mono text-[0.74rem] text-muted">{test.id}</span>
                   {test.isPriority ? <Badge tone="orange" className="mt-1">Priority</Badge> : null}
                 </Td>
                 <Td className="text-muted">{test.category}</Td>
-                <Td className="whitespace-nowrap font-semibold text-navy-900">{formatCurrency(test.price)}</Td>
+                <Td className="whitespace-nowrap font-semibold text-forest-900">{formatCurrency(test.price)}</Td>
                 <Td className="text-muted">{test.testsIncluded.length} items</Td>
                 <Td className="text-[0.8rem] text-muted">
                   {test.homeCollection ? 'Home' : ''}
@@ -285,7 +285,7 @@ export default function AdminTestsPage() {
       <Dialog open={Boolean(form)} onOpenChange={(open) => (!open ? setForm(null) : undefined)}>
         {form ? (
           <DialogContent className="max-w-3xl">
-            <div className="border-b border-line/80 bg-sand-50 px-6 pb-5 pt-6">
+            <div className="border-b border-line/80 bg-paper-50 px-6 pb-5 pt-6">
               <DialogHeader>
                 <DialogTitle>{isNew ? 'Add diagnostic test' : `Edit ${form.name || form.id}`}</DialogTitle>
                 <DialogDescription>
@@ -315,7 +315,7 @@ export default function AdminTestsPage() {
                     onChange={(event) => update('id', event.target.value)}
                     aria-invalid={errors.id ? 'true' : undefined}
                     aria-describedby={errors.id ? 'test-id-error' : undefined}
-                    className={isNew ? '' : 'bg-sand-100 text-muted'}
+                    className={isNew ? '' : 'bg-paper-100 text-muted'}
                   />
                   <FieldError id="test-id-error" message={errors.id} />
                 </div>
@@ -405,16 +405,16 @@ export default function AdminTestsPage() {
 
               <fieldset className="mt-4 flex flex-wrap gap-5">
                 <legend className="sr-only">Collection options</legend>
-                <label className="inline-flex items-center gap-2 text-sm text-navy-800">
-                  <input type="checkbox" checked={form.homeCollection} onChange={(event) => update('homeCollection', event.target.checked)} className="h-4 w-4 accent-[var(--color-green-600)]" />
+                <label className="inline-flex items-center gap-2 text-sm text-forest-800">
+                  <input type="checkbox" checked={form.homeCollection} onChange={(event) => update('homeCollection', event.target.checked)} className="h-4 w-4 accent-[var(--color-sage-600)]" />
                   Home sample collection
                 </label>
-                <label className="inline-flex items-center gap-2 text-sm text-navy-800">
-                  <input type="checkbox" checked={form.centreVisit} onChange={(event) => update('centreVisit', event.target.checked)} className="h-4 w-4 accent-[var(--color-green-600)]" />
+                <label className="inline-flex items-center gap-2 text-sm text-forest-800">
+                  <input type="checkbox" checked={form.centreVisit} onChange={(event) => update('centreVisit', event.target.checked)} className="h-4 w-4 accent-[var(--color-sage-600)]" />
                   Diagnostic centre visit
                 </label>
-                <label className="inline-flex items-center gap-2 text-sm text-navy-800">
-                  <input type="checkbox" checked={form.isPriority} onChange={(event) => update('isPriority', event.target.checked)} className="h-4 w-4 accent-[var(--color-green-600)]" />
+                <label className="inline-flex items-center gap-2 text-sm text-forest-800">
+                  <input type="checkbox" checked={form.isPriority} onChange={(event) => update('isPriority', event.target.checked)} className="h-4 w-4 accent-[var(--color-sage-600)]" />
                   Priority test
                 </label>
               </fieldset>

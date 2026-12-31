@@ -96,7 +96,7 @@ export default function AdminGalleryPage() {
       </div>
 
       {loading && items.length === 0 ? (
-        <div className="h-48 animate-pulse rounded-card bg-sand-200" aria-label="Loading gallery" />
+        <div className="h-48 animate-pulse rounded-card bg-paper-200" aria-label="Loading gallery" />
       ) : filtered.length === 0 ? (
         <AdminEmpty title="No gallery items found" description="Try a different search term." />
       ) : (
@@ -134,13 +134,13 @@ export default function AdminGalleryPage() {
                     )}
                   </Td>
                   <Td>
-                    <span className="block font-semibold text-navy-900">{item.title || item.id}</span>
+                    <span className="block font-semibold text-forest-900">{item.title || item.id}</span>
                     <span className="block font-mono text-[0.72rem] text-muted">{item.id}</span>
                     {item.description ? <span className="mt-1 line-clamp-2 block max-w-[22rem] text-[0.8rem] text-muted">{item.description}</span> : null}
                   </Td>
                   <Td className="text-muted">
                     {item.category}
-                    {item.isFeatured ? <span className="mt-1 block text-[0.72rem] font-bold uppercase tracking-[0.08em] text-orange-700">Featured</span> : null}
+                    {item.isFeatured ? <span className="mt-1 block text-[0.82rem] font-semibold text-orange-700">Featured</span> : null}
                   </Td>
                   <Td><StatusPill status={item.isPublished ? 'published' : 'draft'} /></Td>
                   <Td className="text-muted">{item.sortOrder}</Td>

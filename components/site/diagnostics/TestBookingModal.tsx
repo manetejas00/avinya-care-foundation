@@ -92,10 +92,10 @@ export function TestBookingModal({ test, onClose }: TestBookingModalProps) {
         kicker="Diagnostic booking enquiry"
         wide
       >
-        <div className="mb-5 rounded-xl border border-green-100 bg-green-50 px-4 py-3">
-          <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-green-700">Selected diagnostic package</p>
-          <p className="mt-1 font-display text-lg text-navy-900">{test.name}</p>
-          <p className="text-[0.88rem] font-semibold text-navy-800">
+        <div className="mb-5 rounded-xl border border-sage-100 bg-sage-50 px-4 py-3">
+          <p className="text-[0.8rem] font-semibold text-sage-700">Selected diagnostic package</p>
+          <p className="mt-1 font-display text-lg text-forest-900">{test.name}</p>
+          <p className="text-[0.88rem] font-semibold text-forest-800">
             Package price: {formatCurrency(test.price)} — listed price; confirm charges
           </p>
         </div>
@@ -122,12 +122,12 @@ export function TestBookingModal({ test, onClose }: TestBookingModalProps) {
           />
         ) : (
           <form ref={formRef} noValidate onSubmit={handleSubmit} className="space-y-5">
-            <div className="rounded-xl border border-line bg-sand-50 p-4 text-[0.86rem] leading-relaxed text-muted">
+            <div className="rounded-xl border border-line bg-paper-50 p-4 text-[0.86rem] leading-relaxed text-muted">
               <p>{BOOKING_NOTICE}</p>
               <p className="mt-2">
                 Contact and booking details are used to arrange the service and may be shared with the assigned
                 laboratory or clinician.{' '}
-                <Link href="/privacy" className="font-semibold text-green-700 underline underline-offset-2 hover:text-navy-900">
+                <Link href="/privacy" className="font-semibold text-sage-700 underline underline-offset-2 hover:text-forest-900">
                   Privacy notice
                 </Link>
                 .
@@ -139,16 +139,16 @@ export function TestBookingModal({ test, onClose }: TestBookingModalProps) {
               <div className="mt-1 grid gap-3 sm:grid-cols-2">
                 {(
                   [
-                    { value: 'home_collection', title: '🏠 Home sample', note: 'Collection subject to confirmation' },
-                    { value: 'centre_visit', title: '🔬 Visit centre', note: 'Confirm laboratory details' },
+                    { value: 'home_collection', title: 'Home sample', note: 'Collection subject to confirmation' },
+                    { value: 'centre_visit', title: 'Visit centre', note: 'Confirm laboratory details' },
                   ] as const
                 ).map((option) => (
                   <label
                     key={option.value}
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border-1.5 p-3.5 transition ${
                       collectionMethod === option.value
-                        ? 'border-green-600 bg-green-50'
-                        : 'border-line bg-white hover:border-navy-900/30'
+                        ? 'border-sage-600 bg-sage-50'
+                        : 'border-line bg-white hover:border-forest-900/30'
                     }`}
                     style={{ borderWidth: '1.5px' }}
                   >
@@ -158,10 +158,10 @@ export function TestBookingModal({ test, onClose }: TestBookingModalProps) {
                       value={option.value}
                       checked={collectionMethod === option.value}
                       onChange={() => setCollectionMethod(option.value)}
-                      className="mt-0.5 h-4 w-4 accent-[var(--color-green-600)]"
+                      className="mt-0.5 h-4 w-4 accent-[var(--color-sage-600)]"
                     />
                     <span>
-                      <strong className="block text-sm text-navy-900">{option.title}</strong>
+                      <strong className="block text-sm text-forest-900">{option.title}</strong>
                       <span className="block text-[0.76rem] text-muted">{option.note}</span>
                     </span>
                   </label>

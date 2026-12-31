@@ -21,10 +21,10 @@ function BrandMark({ light = false }: { light?: boolean }) {
         className="h-10 w-10 rounded-full object-contain"
       />
       <span className="leading-tight">
-        <span className={`block text-[0.98rem] font-extrabold tracking-tight ${light ? 'text-white' : 'text-navy-900'}`}>
+        <span className={`block text-[0.98rem] font-extrabold tracking-tight ${light ? 'text-white' : 'text-forest-900'}`}>
           Avinya Care
         </span>
-        <span className={`block text-[0.62rem] font-bold tracking-[0.24em] ${light ? 'text-orange-500' : 'text-green-700'}`}>
+        <span className={`block text-[0.62rem] font-bold tracking-[0.24em] ${light ? 'text-orange-500' : 'text-sage-700'}`}>
           FOUNDATION
         </span>
       </span>
@@ -48,7 +48,7 @@ export function Navbar() {
     <>
       <header
         className={`sticky top-0 z-40 w-full border-b transition-[background-color,box-shadow,border-color] duration-300 ${
-          scrolled ? 'border-line/80 bg-sand-50/95 shadow-[0_8px_30px_-18px_rgba(10,23,48,.35)] backdrop-blur-md' : 'border-transparent bg-sand-50/85 backdrop-blur-sm'
+          scrolled ? 'border-line/80 bg-paper-50/95 shadow-[0_8px_30px_-18px_rgba(10,23,48,.35)] backdrop-blur-md' : 'border-transparent bg-paper-50/85 backdrop-blur-sm'
         }`}
       >
         <div className="container-site flex h-[4.25rem] items-center justify-between gap-4">
@@ -59,7 +59,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3 py-2 text-[0.86rem] font-semibold text-navy-800 transition-colors hover:bg-navy-900/5 hover:text-navy-900"
+                className="rounded-lg px-3 py-2 text-[0.86rem] font-semibold text-forest-800 transition-colors hover:bg-forest-900/5 hover:text-forest-900"
               >
                 {link.label}
               </Link>
@@ -68,7 +68,7 @@ export function Navbar() {
               <button
                 type="button"
                 aria-haspopup="true"
-                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-[0.86rem] font-semibold text-navy-800 transition-colors hover:bg-navy-900/5 hover:text-navy-900"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[0.86rem] font-semibold text-forest-800 transition-colors hover:bg-forest-900/5 hover:text-forest-900"
               >
                 Social media
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -82,9 +82,9 @@ export function Navbar() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-navy-900 transition hover:bg-sand-100"
+                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-forest-900 transition-colors hover:bg-paper-100"
                     >
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-white">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-forest-900 text-white">
                         <SocialIcon name={key} className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
@@ -98,7 +98,7 @@ export function Navbar() {
             </div>
             <Link
               href="/#contact"
-              className="rounded-full px-3 py-2 text-[0.86rem] font-semibold text-navy-800 transition-colors hover:bg-navy-900/5 hover:text-navy-900"
+              className="rounded-lg px-3 py-2 text-[0.86rem] font-semibold text-forest-800 transition-colors hover:bg-forest-900/5 hover:text-forest-900"
             >
               Contact
             </Link>
@@ -107,10 +107,10 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href={BRAND.phoneTel}
-              className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-navy-900/15 bg-white px-3 py-2 text-[0.82rem] font-bold text-navy-900 transition hover:border-navy-900/35 lg:inline-flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-[10px] border border-forest-900/15 bg-white px-3 py-2 text-[0.82rem] font-bold text-forest-900 transition-colors hover:border-forest-900/35 lg:inline-flex"
               aria-label={`Call ${BRAND.phoneDisplay}`}
             >
-              <Phone className="h-4 w-4 text-green-700" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-sage-700" aria-hidden="true" />
               <span className="hidden xl:inline">{BRAND.phoneDisplay}</span>
               <span className="xl:hidden">Call us</span>
             </a>
@@ -120,12 +120,12 @@ export function Navbar() {
             </Button>
             <Button variant="accent" size="sm" onClick={() => open('donate', { amount: 1000 })}>
               Support us
-              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wide">Enquiry</span>
+              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[0.7rem] font-semibold">Enquiry</span>
             </Button>
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 bg-white text-navy-900 xl:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest-900/15 bg-white text-forest-900 xl:hidden"
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
@@ -141,7 +141,7 @@ export function Navbar() {
           id="mobile-navigation"
           showClose
           closeLabel="Close navigation"
-          className="left-0 top-0 h-dvh max-h-none w-screen max-w-none translate-x-0 translate-y-0 flex-col rounded-none border-0 bg-navy-950 text-white"
+          className="left-0 top-0 h-dvh max-h-none w-screen max-w-none translate-x-0 translate-y-0 flex-col rounded-none border-0 bg-forest-950 text-white"
         >
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
             <BrandMark light />
@@ -158,7 +158,7 @@ export function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-3 py-3 text-[1.02rem] font-semibold text-white/90 transition hover:bg-white/10"
+                      className="flex items-center justify-between rounded-xl px-3 py-3 text-[1.02rem] font-semibold text-white/90 transition-colors hover:bg-white/10"
                     >
                       {link.label}
                       <span aria-hidden="true">↗</span>
@@ -167,7 +167,7 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-3 py-3 text-[1.02rem] font-semibold text-white/90 transition hover:bg-white/10"
+                      className="flex items-center justify-between rounded-xl px-3 py-3 text-[1.02rem] font-semibold text-white/90 transition-colors hover:bg-white/10"
                     >
                       {link.label}
                     </Link>
@@ -182,7 +182,7 @@ export function Navbar() {
                   href={BRAND.socials[key].href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10"
                   aria-label={`${BRAND.socials[key].label} (${BRAND.socials[key].handle})`}
                 >
                   <SocialIcon name={key} className="h-4 w-4" />
@@ -213,7 +213,7 @@ export function Navbar() {
                 Record donation interest →
               </Button>
               <div className="rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-center">
-                <p className="text-[0.78rem] font-bold uppercase tracking-[0.14em] text-white/60">
+                <p className="text-[0.85rem] font-semibold text-white/60">
                   Helpline &amp; patient support
                 </p>
                 <a href={BRAND.phoneTel} className="mt-1 block text-lg font-extrabold text-orange-500">

@@ -10,8 +10,8 @@ import { SocialIcon, SOCIAL_ICON_NAMES } from '@/components/site/SocialIcon';
 const EXPLORE_LINKS = [
   { label: 'About us', href: '/about' },
   { label: 'Our team', href: '/about#our-team' },
-  { label: 'Diagnostic tests', href: '/diagnostic-tests' },
   { label: 'Mega Health Camp registration', href: BRAND.campFormUrl, external: true },
+  { label: 'Screening panel', href: '/test/test-comprehensive-cancer-biomarker' },
   { label: 'Our gallery', href: '/gallery' },
   { label: 'Community events', href: '/events' },
 ];
@@ -28,7 +28,7 @@ export function Footer() {
   const { open } = useModal();
 
   return (
-    <footer className="on-dark bg-navy-950 text-white" aria-label="Site footer">
+    <footer className="on-dark bg-forest-950 text-white" aria-label="Site footer">
       <div className="container-site">
         <div className="flex flex-col gap-6 border-b border-white/10 py-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -41,7 +41,7 @@ export function Footer() {
           </div>
           <a
             href={BRAND.phoneTel}
-            className="inline-flex items-center gap-2 self-start rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:border-orange-500 hover:text-orange-500 sm:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-[10px] border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-orange-500 hover:text-orange-500 sm:self-auto"
           >
             Talk to our team <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -68,7 +68,7 @@ export function Footer() {
                   href={BRAND.socials[key].href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/85 transition hover:border-orange-500 hover:text-orange-500"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/85 transition-colors hover:border-orange-500 hover:text-orange-500"
                   aria-label={`${BRAND.socials[key].label} — ${BRAND.socials[key].handle}`}
                   title={`${BRAND.socials[key].label} (${BRAND.socials[key].handle})`}
                 >
@@ -79,7 +79,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Explore the foundation">
-            <h2 className="text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white/55">Explore</h2>
+            <h2 className="text-[0.85rem] font-semibold text-white/55">Explore</h2>
             <ul className="mt-4 space-y-2.5">
               {EXPLORE_LINKS.map((link) =>
                 'external' in link && link.external ? (
@@ -88,14 +88,14 @@ export function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[0.9rem] text-white/80 transition hover:text-white"
+                      className="inline-flex items-center gap-1 text-[0.9rem] text-white/80 transition-colors hover:text-white"
                     >
                       {link.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </li>
                 ) : (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-[0.9rem] text-white/80 transition hover:text-white">
+                    <Link href={link.href} className="text-[0.9rem] text-white/80 transition-colors hover:text-white">
                       {link.label}
                     </Link>
                   </li>
@@ -105,7 +105,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Support and participation">
-            <h2 className="text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white/55">Get involved</h2>
+            <h2 className="text-[0.85rem] font-semibold text-white/55">Get involved</h2>
             <ul className="mt-4 space-y-2.5">
               {INVOLVED_LINKS.map((link) =>
                 'external' in link && link.external ? (
@@ -114,14 +114,14 @@ export function Footer() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[0.9rem] text-white/80 transition hover:text-white"
+                      className="inline-flex items-center gap-1 text-[0.9rem] text-white/80 transition-colors hover:text-white"
                     >
                       {link.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </li>
                 ) : (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-[0.9rem] text-white/80 transition hover:text-white">
+                    <Link href={link.href} className="text-[0.9rem] text-white/80 transition-colors hover:text-white">
                       {link.label}
                     </Link>
                   </li>
@@ -131,7 +131,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => open('donation-guide')}
-                  className="text-left text-[0.9rem] text-white/80 transition hover:text-white"
+                  className="text-left text-[0.9rem] text-white/80 transition-colors hover:text-white"
                 >
                   Contribution enquiries
                 </button>
@@ -140,16 +140,16 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2 className="text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white/55">Talk to our team</h2>
+            <h2 className="text-[0.85rem] font-semibold text-white/55">Talk to our team</h2>
             <ul className="mt-4 space-y-3 text-[0.9rem]">
               <li>
-                <a href={BRAND.phoneTel} className="inline-flex items-center gap-2 font-bold text-white transition hover:text-orange-500">
+                <a href={BRAND.phoneTel} className="inline-flex items-center gap-2 font-bold text-white transition-colors hover:text-orange-500">
                   <Phone className="h-4 w-4 text-orange-500" aria-hidden="true" />
                   {BRAND.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${BRAND.email}`} className="inline-flex items-center gap-2 break-all text-white/80 transition hover:text-white">
+                <a href={`mailto:${BRAND.email}`} className="inline-flex items-center gap-2 break-all text-white/80 transition-colors hover:text-white">
                   <Mail className="h-4 w-4 text-orange-500" aria-hidden="true" />
                   {BRAND.email}
                 </a>
@@ -159,9 +159,9 @@ export function Footer() {
                   href={BRAND.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-white/80 transition hover:text-white"
+                  className="inline-flex items-center gap-2 text-white/80 transition-colors hover:text-white"
                 >
-                  <SocialIcon name="whatsapp" className="h-4 w-4 text-green-500" />
+                  <SocialIcon name="whatsapp" className="h-4 w-4 text-sage-500" />
                   Message on WhatsApp ↗
                 </a>
               </li>
@@ -184,17 +184,17 @@ export function Footer() {
         <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-[0.82rem] text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {BRAND.name}. All rights reserved.</p>
           <nav aria-label="Legal information" className="flex flex-wrap gap-5">
-            <Link href="/privacy" className="transition hover:text-white">
+            <Link href="/privacy" className="transition-colors hover:text-white">
               Privacy policy
             </Link>
-            <Link href="/terms" className="transition hover:text-white">
+            <Link href="/terms" className="transition-colors hover:text-white">
               Terms of use
             </Link>
-            <Link href="/transparency" className="transition hover:text-white">
+            <Link href="/transparency" className="transition-colors hover:text-white">
               Transparency
             </Link>
           </nav>
-          <a href="#top" className="inline-flex items-center gap-1 transition hover:text-white">
+          <a href="#top" className="inline-flex items-center gap-1 transition-colors hover:text-white">
             Back to top <ArrowUpRight className="h-3.5 w-3.5 -rotate-45" aria-hidden="true" />
           </a>
         </div>

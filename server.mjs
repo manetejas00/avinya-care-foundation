@@ -2487,7 +2487,7 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
       const tests = await getDiagnosticTests();
       let urls = '';
 
-      const staticPages = ['', '/about', '/assistance', '/get-involved', '/transparency', '/privacy', '/terms', '/events', '/gallery', '/diagnostic-tests', '/crowdfunding'];
+      const staticPages = ['', '/about', '/assistance', '/get-involved', '/transparency', '/privacy', '/terms', '/events', '/gallery', '/crowdfunding'];
       for (const page of staticPages) {
         urls += `  <url>\n    <loc>${BASE_URL}${page}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${page === '' ? '1.0' : '0.8'}</priority>\n  </url>\n`;
       }
@@ -2588,7 +2588,7 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
     }
     if (/^test-[a-z0-9-]+$/.test(testId)) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      return res.end('Diagnostic test not found. Please return to /doctors.');
+      return res.end('Diagnostic test not found.');
     }
   }
 
@@ -2601,11 +2601,12 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
     return res.end(JSON.stringify({ status: 'error', message: 'Invalid request path.' }));
   }
   const normalizedPath = targetFile.replace(/\/+$/, '').toLowerCase();
-  // Healthcare Services & Diagnostic Tests module
+  // Retired diagnostic tests catalogue -> home
   if (normalizedPath === '/diagnostic-tests' || normalizedPath === 'diagnostic-tests' ||
       normalizedPath === '/diagnostics' || normalizedPath === 'diagnostics' ||
       normalizedPath === '/doctors' || normalizedPath === 'doctors') {
-    targetFile = '/doctors.html';
+    res.writeHead(301, { Location: '/' });
+    return res.end();
   }
   if (normalizedPath === '/crowdfunding' || normalizedPath === 'crowdfunding') targetFile = '/crowdfunding.html';
   if (normalizedPath === '/admin' || normalizedPath === 'admin') targetFile = '/admin.html';

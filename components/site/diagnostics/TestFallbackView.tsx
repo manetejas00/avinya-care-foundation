@@ -43,10 +43,10 @@ export function TestFallbackView() {
     return (
       <div className="container-site py-20">
         <div className="mx-auto max-w-2xl animate-pulse space-y-4 rounded-card border border-line bg-white p-8">
-          <div className="h-4 w-24 rounded bg-sand-200" />
-          <div className="h-10 w-3/4 rounded bg-sand-200" />
-          <div className="h-4 w-full rounded bg-sand-200" />
-          <div className="h-4 w-5/6 rounded bg-sand-200" />
+          <div className="h-4 w-24 rounded bg-paper-200" />
+          <div className="h-10 w-3/4 rounded bg-paper-200" />
+          <div className="h-4 w-full rounded bg-paper-200" />
+          <div className="h-4 w-5/6 rounded bg-paper-200" />
           <p className="sr-only" role="status">
             Loading diagnostic test details…
           </p>
@@ -68,11 +68,11 @@ export function TestFallbackView() {
           {requestedId
             ? 'The requested panel may be unavailable, renamed or not yet published.'
             : 'No diagnostic test was selected.'}{' '}
-          Browse the full catalogue or contact the team for help.
+          Return to the homepage or contact the team for help.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Button asChild variant="primary">
-            <Link href="/diagnostic-tests">Browse diagnostic tests</Link>
+            <Link href="/">Back to home</Link>
           </Button>
           <Button asChild variant="outline">
             <Link href="/assistance">Request support</Link>

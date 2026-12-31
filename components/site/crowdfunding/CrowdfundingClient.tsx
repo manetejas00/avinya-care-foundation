@@ -29,13 +29,13 @@ function CampaignMeta({ campaign }: { campaign: CrowdfundingCampaign }) {
     <div className="mt-4 space-y-1.5 text-[0.85rem] text-muted">
       {campaign.location ? (
         <p className="flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-green-700" aria-hidden="true" />
+          <MapPin className="h-4 w-4 text-sage-700" aria-hidden="true" />
           <span>{campaign.location}</span>
         </p>
       ) : null}
       {campaign.hospital_name ? (
         <p className="flex items-center gap-2">
-          <Megaphone className="h-4 w-4 text-green-700" aria-hidden="true" />
+          <Megaphone className="h-4 w-4 text-sage-700" aria-hidden="true" />
           <span>{campaign.hospital_name}</span>
         </p>
       ) : null}
@@ -99,7 +99,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
   return (
     <>
       {spotlight ? (
-        <section id="urgent-spotlight" className="section-space scroll-mt-20 bg-sand-50">
+        <section id="urgent-spotlight" className="section-space scroll-mt-20 bg-paper-50">
           <div className="container-site">
             <div className="mb-8 max-w-2xl">
               <p className="eyebrow">NGO infrastructure Â· High impact project</p>
@@ -108,7 +108,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
 
             <Reveal>
               <article className="grid overflow-hidden rounded-card border border-line bg-white shadow-soft lg:grid-cols-[1.05fr_1fr]">
-                <div className="relative min-h-64 bg-sand-100">
+                <div className="relative min-h-64 bg-paper-100">
                   <SmartImage
                     src={campaignImagePath(spotlight.image)}
                     alt={spotlight.alt_text || 'Illustrative image for a proposed healthcare initiative'}
@@ -117,11 +117,11 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
                   />
                   <div className="absolute left-4 top-4 flex flex-col gap-2">
                     {spotlight.target_timeline ? (
-                      <span className="rounded-full bg-navy-950/85 px-3 py-1 text-[0.72rem] font-bold text-white">
+                      <span className="rounded-md bg-forest-950/85 px-3 py-1 text-[0.72rem] font-semibold text-white">
                         â± {spotlight.target_timeline}
                       </span>
                     ) : null}
-                    <span className="rounded-full bg-green-700 px-3 py-1 text-[0.72rem] font-bold text-white">
+                    <span className="rounded-md bg-sage-700 px-3 py-1 text-[0.72rem] font-semibold text-white">
                       âœ“ AvinyaCareFoundation project proposal
                     </span>
                   </div>
@@ -129,7 +129,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
                 <div className="flex flex-col justify-between p-7 md:p-9">
                   <div>
                     <Badge tone="orange">{spotlight.category_label || 'Proposed initiative'}</Badge>
-                    <h3 className="mt-4 font-display text-[2rem] leading-tight text-navy-900">{spotlight.title}</h3>
+                    <h3 className="mt-4 font-display text-[2rem] leading-tight text-forest-900">{spotlight.title}</h3>
                     <CampaignMeta campaign={spotlight} />
                     <p className="mt-4 text-[0.96rem] leading-relaxed text-muted">{spotlight.description}</p>
                   </div>
@@ -182,7 +182,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
               <p className="eyebrow">NGO healthcare infrastructure</p>
               <h2 className="display-title mt-3 text-[clamp(2rem,3.6vw,3rem)]">Healthcare project proposals</h2>
             </div>
-            <p className="text-[0.88rem] font-semibold text-green-700">Project proposals Â· Ask for supporting documents</p>
+            <p className="text-[0.88rem] font-semibold text-sage-700">Project proposals Â· Ask for supporting documents</p>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter project proposals">
@@ -192,10 +192,10 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
                 type="button"
                 aria-pressed={filter === item.id}
                 onClick={() => setFilter(item.id)}
-                className={`h-10 rounded-full border px-4 text-[0.83rem] font-semibold transition ${
+                className={`h-10 rounded-[10px] border px-4 text-[0.83rem] font-semibold transition ${
                   filter === item.id
-                    ? 'border-navy-900 bg-navy-900 text-white'
-                    : 'border-line bg-sand-50 text-navy-800 hover:border-navy-900/35'
+                    ? 'border-forest-900 bg-forest-900 text-white'
+                    : 'border-line bg-paper-50 text-forest-800 hover:border-forest-900/35'
                 }`}
               >
                 {item.label} ({item.count})
@@ -204,8 +204,8 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
           </div>
 
           {visibleCampaigns.length === 0 ? (
-            <div className="mt-8 rounded-card border border-line bg-sand-50 p-10 text-center">
-              <h3 className="font-display text-2xl text-navy-900">No project proposals in this category</h3>
+            <div className="mt-8 rounded-card border border-line bg-paper-50 p-10 text-center">
+              <h3 className="font-display text-2xl text-forest-900">No project proposals in this category</h3>
               <p className="mt-2 text-[0.95rem] text-muted">Choose another category or ask the team about current initiatives.</p>
             </div>
           ) : (
@@ -213,23 +213,23 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
               {visibleCampaigns.map((campaign, index) => (
                 <Reveal key={campaign.campaign_id} delay={index * 0.05}>
                   <article className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-white shadow-soft">
-                    <div className="relative h-52 bg-sand-100">
+                    <div className="relative h-52 bg-paper-100">
                       <SmartImage
                         src={campaignImagePath(campaign.image)}
                         alt={campaign.alt_text || 'Illustrative image for a proposed healthcare initiative'}
                         className="absolute inset-0 h-full w-full object-cover"
                         sizes="(min-width: 768px) 46vw, 100vw"
                       />
-                      <span className="absolute left-4 top-4 rounded-full bg-navy-950/85 px-3 py-1 text-[0.72rem] font-bold text-white">
+                      <span className="absolute left-4 top-4 rounded-md bg-forest-950/85 px-3 py-1 text-[0.72rem] font-semibold text-white">
                         {campaign.category_label || 'Project proposal'}
                       </span>
-                      <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[0.72rem] font-bold text-navy-900">
+                      <span className="absolute right-4 top-4 rounded-md bg-white/95 px-3 py-1 text-[0.72rem] font-semibold text-forest-900">
                         {campaign.tag_label || 'Project proposal'}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-6">
                       <div>
-                        <h3 className="font-display text-[1.55rem] leading-tight text-navy-900">{campaign.title}</h3>
+                        <h3 className="font-display text-[1.55rem] leading-tight text-forest-900">{campaign.title}</h3>
                         <CampaignMeta campaign={campaign} />
                         <p className="mt-3 text-[0.92rem] leading-relaxed text-muted">{campaign.description}</p>
                       </div>
@@ -276,17 +276,17 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
           )}
 
           {totalRaised !== null ? (
-            <div className="mt-10 rounded-card border border-green-100 bg-green-50 p-6">
-              <p className="text-[0.74rem] font-bold uppercase tracking-[0.14em] text-green-700">Recorded pledge progress</p>
-              <p className="mt-1 font-display text-[2rem] leading-none text-navy-900">{formatCurrency(totalRaised, { maximumFractionDigits: 0 })}</p>
-              <p className="mt-2 text-[0.84rem] text-navy-800/80">
+            <div className="mt-10 rounded-card border border-sage-100 bg-sage-50 p-6">
+              <p className="text-[0.82rem] font-semibold text-sage-700">Recorded pledge progress</p>
+              <p className="mt-1 font-display text-[2rem] leading-none text-forest-900">{formatCurrency(totalRaised, { maximumFractionDigits: 0 })}</p>
+              <p className="mt-2 text-[0.84rem] text-forest-800/80">
                 Recorded contributions are not the same as funds disbursed or patients treated. Ask the foundation for
                 verified reports.
               </p>
               {recent.length ? (
-                <ul className="mt-4 flex flex-wrap gap-2 text-[0.8rem] text-navy-800">
+                <ul className="mt-4 flex flex-wrap gap-2 text-[0.8rem] text-forest-800">
                   {recent.map((donation, index) => (
-                    <li key={donation.id || index} className="rounded-full border border-green-100 bg-white px-3 py-1">
+                    <li key={donation.id || index} className="rounded-md border border-sage-100 bg-white px-3 py-1">
                       <strong>{donation.name || 'Anonymous donor'}</strong> pledged{' '}
                       {donation.formattedAmount || formatCurrency(Number(donation.amount) || 0, { maximumFractionDigits: 0 })}
                       {donation.cause ? ` for ${donation.cause}` : ''}
@@ -299,7 +299,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
         </div>
       </section>
 
-      <section id="tax-calculator" className="scroll-mt-20 bg-sand-100 py-16 md:py-20">
+      <section id="tax-calculator" className="scroll-mt-20 bg-paper-100 py-16 md:py-20">
         <div className="container-site">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="display-title text-[clamp(2rem,3.6vw,2.8rem)]">{CROWDFUNDING_CALCULATOR.title}</h2>
@@ -331,12 +331,12 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
               <button
                 type="button"
                 onClick={() => open('donation-guide')}
-                className="mt-3 text-[0.85rem] font-semibold text-green-700 underline underline-offset-4 hover:text-navy-900"
+                className="mt-3 text-[0.85rem] font-semibold text-sage-700 underline underline-offset-4 hover:text-forest-900"
               >
                 {CROWDFUNDING_CALCULATOR.guideLink}
               </button>
             </div>
-            <div className="flex flex-col justify-between rounded-2xl border border-line bg-sand-50 p-5">
+            <div className="flex flex-col justify-between rounded-2xl border border-line bg-paper-50 p-5">
               <p className="text-[0.92rem] leading-relaxed text-muted">{CROWDFUNDING_CALCULATOR.impactText}</p>
               <Button
                 type="button"

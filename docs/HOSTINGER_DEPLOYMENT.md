@@ -50,7 +50,7 @@ GitHub Actions: `.github/workflows/quality.yml` runs `npm test` and `npm run bui
 ## 5. `.htaccess` behaviour
 
 - Clean URLs: `/about` → `about.html`, `/admin` → `admin.html`, `/admin/login` → `admin/login.html` (Next static export), no trailing slashes.
-- Aliases: `/diagnostic-tests`, `/doctors`, `/diagnostics` → `diagnostic-tests.html`.
+- Retired diagnostic catalogue URLs: `/diagnostic-tests`, `/doctors`, `/diagnostics` 301-redirect to `/` (individual `/test/<id>` pages remain available).
 - Test details: `/test/test-<slug>` → static `test/test-<slug>.html` when exported, otherwise `test/view.html?test_id=<slug>`.
 - Legacy redirects: `/response` → 301 `/`; `/health-camp`, `/preregistration` → Google Form; `/donation-guide` → `/#donation-guide`.
 - API rewrites: `/api/submit-form`, `/api/gallery`, `/api/crowdfunding`, `/api/healthcare/*`, `/api/donations/*`, `/api/booking/*`, `/api/news` remain unchanged; `/api/admin-auth.php`, `/api/admin-data.php`, `/api/diagnostic-booking.php` and other PHP endpoints are served directly from `public_html/api/`.
@@ -70,7 +70,7 @@ npm run smoke:staging
 npm run smoke:production
 ```
 
-The smoke suite checks the main pages, a static test detail page, aliases, redirects, the admin login page, key assets, `/sitemap.xml`, `/robots.txt` and the public JSON APIs.
+The smoke suite checks the main pages, a static test detail page, redirects, the admin login page, key assets, `/sitemap.xml`, `/robots.txt` and the public JSON APIs.
 
 ## ⚠️ Production safety
 

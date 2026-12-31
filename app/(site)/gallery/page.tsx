@@ -37,7 +37,7 @@ export default function GalleryPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="on-dark relative overflow-hidden bg-navy-950 text-white">
+      <section className="on-dark relative overflow-hidden bg-forest-950 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(244,117,40,.18),transparent_55%)]" aria-hidden="true" />
         <div className="container-site relative py-16 md:py-24">
           <Badge tone="onDark">

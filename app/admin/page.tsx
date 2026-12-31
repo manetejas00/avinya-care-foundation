@@ -26,10 +26,10 @@ export default function AdminDashboardPage() {
   if (loading && !overview) {
     return (
       <div className="space-y-4" aria-busy="true">
-        <div className="h-10 w-64 animate-pulse rounded bg-sand-200" />
+        <div className="h-10 w-64 animate-pulse rounded bg-paper-200" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2, 3, 4, 5].map((item) => (
-            <div key={item} className="h-28 animate-pulse rounded-card bg-sand-200" />
+            <div key={item} className="h-28 animate-pulse rounded-card bg-paper-200" />
           ))}
         </div>
         <p className="sr-only" role="status">Loading admin overview…</p>
@@ -105,7 +105,7 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={reload}
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-navy-900/15 bg-white px-4 text-[0.85rem] font-semibold text-navy-900 transition hover:border-navy-900/35"
+            className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-forest-900/15 bg-white px-4 text-[0.85rem] font-semibold text-forest-900 transition-colors hover:border-forest-900/35"
           >
             Refresh data
           </button>
@@ -123,11 +123,11 @@ export default function AdminDashboardPage() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-muted">{stat.label}</p>
-                  <p className="mt-2 font-display text-[2.1rem] leading-none text-navy-900">{stat.value}</p>
+                  <p className="text-[0.85rem] font-semibold text-muted">{stat.label}</p>
+                  <p className="mt-2 font-display text-[2.1rem] leading-none text-forest-900">{stat.value}</p>
                   <p className="mt-1.5 text-[0.82rem] text-muted">{stat.hint}</p>
                 </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-green-50 text-green-700">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sage-50 text-sage-700">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
@@ -139,8 +139,8 @@ export default function AdminDashboardPage() {
       <div className="grid gap-6 xl:grid-cols-2 [&>*]:min-w-0">
         <AdminPanel>
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="font-display text-[1.4rem] text-navy-900">Recent form submissions</h2>
-            <Link href="/admin/submissions" className="inline-flex items-center gap-1 text-[0.85rem] font-semibold text-green-700 hover:text-navy-900">
+            <h2 className="font-display text-[1.4rem] text-forest-900">Recent form submissions</h2>
+            <Link href="/admin/submissions" className="inline-flex items-center gap-1 text-[0.85rem] font-semibold text-sage-700 hover:text-forest-900">
               View all <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -160,7 +160,7 @@ export default function AdminDashboardPage() {
                 {submissions.slice(0, 6).map((item) => (
                   <tr key={item.id}>
                     <Td><Badge tone="green">{submissionTypeLabel(item.formType)}</Badge></Td>
-                    <Td className="font-semibold text-navy-900">{item.name || '—'}</Td>
+                    <Td className="font-semibold text-forest-900">{item.name || '—'}</Td>
                     <Td className="text-muted">{item.email || item.phone || '—'}</Td>
                     <Td className="whitespace-nowrap text-muted">{formatAdminDate(item.createdAt)}</Td>
                   </tr>
@@ -172,8 +172,8 @@ export default function AdminDashboardPage() {
 
         <AdminPanel>
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="font-display text-[1.4rem] text-navy-900">Recent diagnostic bookings</h2>
-            <Link href="/admin/bookings" className="inline-flex items-center gap-1 text-[0.85rem] font-semibold text-green-700 hover:text-navy-900">
+            <h2 className="font-display text-[1.4rem] text-forest-900">Recent diagnostic bookings</h2>
+            <Link href="/admin/bookings" className="inline-flex items-center gap-1 text-[0.85rem] font-semibold text-sage-700 hover:text-forest-900">
               View all <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -192,8 +192,8 @@ export default function AdminDashboardPage() {
               <tbody>
                 {bookings.slice(0, 6).map((booking) => (
                   <tr key={booking.id}>
-                    <Td className="font-mono text-[0.8rem] text-navy-900">{booking.id}</Td>
-                    <Td className="font-semibold text-navy-900">{booking.patientName || '—'}</Td>
+                    <Td className="font-mono text-[0.8rem] text-forest-900">{booking.id}</Td>
+                    <Td className="font-semibold text-forest-900">{booking.patientName || '—'}</Td>
                     <Td className="text-muted">{booking.testName || '—'}</Td>
                     <Td><StatusPill status={booking.status} /></Td>
                   </tr>
@@ -206,7 +206,7 @@ export default function AdminDashboardPage() {
 
       <AdminPanel className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-[1.3rem] text-navy-900">Audit trails</h2>
+          <h2 className="font-display text-[1.3rem] text-forest-900">Audit trails</h2>
           <p className="mt-1 text-sm text-muted">
             {String(analytics.totalEmailLogs ?? data.emailLogs.length)} email log records and{' '}
             {data.activityLogs.length} activity log entries available.
@@ -214,7 +214,7 @@ export default function AdminDashboardPage() {
         </div>
         <Link
           href="/admin/logs"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-navy-900 px-4 text-[0.85rem] font-semibold text-white transition hover:bg-navy-800"
+          className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-forest-900 px-4 text-[0.85rem] font-semibold text-white transition-colors hover:bg-forest-800"
         >
           <FileText className="h-4 w-4" aria-hidden="true" /> Open logs
         </Link>

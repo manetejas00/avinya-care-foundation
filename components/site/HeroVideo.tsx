@@ -43,8 +43,8 @@ export function HeroVideo() {
           <source src={HERO.videoDesktop} type="video/mp4" />
         </video>
       ) : null}
-      <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/82 to-navy-950/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40" />
+      <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/82 to-forest-950/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/40" />
     </div>
   );
 }

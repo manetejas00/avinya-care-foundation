@@ -49,14 +49,14 @@ export function Counter({ value, suffix = '', label, dark = false }: CounterProp
     <div ref={ref}>
       <div
         className={`font-display text-[clamp(2.6rem,5vw,4rem)] font-medium leading-none ${
-          dark ? 'text-white' : 'text-navy-900'
+          dark ? 'text-white' : 'text-forest-900'
         }`}
       >
         {display}
         <span className="text-orange-500">{suffix}</span>
       </div>
       <div
-        className={`mt-2 text-[0.75rem] font-bold uppercase tracking-[0.16em] ${
+        className={`mt-2 text-[0.75rem] font-semibold ${
           dark ? 'text-white/65' : 'text-muted'
         }`}
       >

@@ -58,7 +58,7 @@ cp -a api/. "$stage/api/"
 cp -a data/. "$stage/data/"
 cp -p .htaccess "$stage/.htaccess"
 
-for required in index.html diagnostic-tests.html 404.html .htaccess api/booking/index.php api/submit-form.php assets/logo.png data/seed_diagnostic_tests.json; do
+for required in index.html 404.html .htaccess api/booking/index.php api/submit-form.php assets/logo.png data/seed_diagnostic_tests.json; do
   [[ -s "$stage/$required" ]] || { echo "Missing release file: $required" >&2; exit 1; }
 done
 if [[ -e "$stage/admin.html" ]]; then
@@ -111,7 +111,7 @@ rm -rf "$stage"
 mkdir -p "$stage"
 tar -xzf "$archive" -C "$stage"
 
-for required in index.html diagnostic-tests.html 404.html .htaccess api/booking/index.php assets/logo.png; do
+for required in index.html 404.html .htaccess api/booking/index.php assets/logo.png; do
   [[ -s "$stage/$required" ]] || { echo "Missing release file: $required" >&2; exit 1; }
 done
 

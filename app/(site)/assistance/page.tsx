@@ -23,13 +23,13 @@ export default function AssistancePage() {
           <>
             <a
               href={`mailto:${BRAND.email}?subject=Healthcare%20support%20enquiry`}
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-orange-700 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-orange-600"
+              className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-orange-700 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-orange-600"
             >
               Email our team <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={BRAND.phoneTel}
-              className="inline-flex h-13 items-center justify-center rounded-full border border-white/25 bg-white/5 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex h-13 items-center justify-center rounded-[10px] border border-white/25 bg-white/5 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-white/10"
             >
               Call 744 744 1116
             </a>
@@ -37,7 +37,7 @@ export default function AssistancePage() {
               href={BRAND.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-white/25 bg-white/5 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-white/10"
             >
               WhatsApp <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
