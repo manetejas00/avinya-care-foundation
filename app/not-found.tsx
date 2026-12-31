@@ -1,0 +1,38 @@
+import Link from 'next/link';
+import { ArrowRight, Home } from 'lucide-react';
+
+export default function NotFound() {
+  return (
+    <section className="bg-sand-50 py-20 md:py-28">
+      <div className="container-narrow text-center">
+        <p className="font-display text-[clamp(5rem,14vw,9rem)] leading-none text-navy-900/10">404</p>
+        <p className="eyebrow justify-center">Page not found</p>
+        <h1 className="display-title mt-3 text-[clamp(2.2rem,4.4vw,3.2rem)]">We couldn’t find that page.</h1>
+        <p className="mx-auto mt-4 max-w-md text-[1rem] leading-relaxed text-muted">
+          The page you are looking for may have moved, been retired, or the link may be incorrect. Explore the
+          foundation or reach out to our team for help.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/"
+            className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-navy-900 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-navy-800"
+          >
+            <Home className="h-4 w-4" aria-hidden="true" /> Back to home
+          </Link>
+          <Link
+            href="/diagnostic-tests"
+            className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-navy-900/15 bg-white px-6 text-[0.95rem] font-semibold text-navy-900 transition hover:border-navy-900/35"
+          >
+            Diagnostic tests <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/assistance"
+            className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-navy-900/15 bg-white px-6 text-[0.95rem] font-semibold text-navy-900 transition hover:border-navy-900/35"
+          >
+            Request support
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

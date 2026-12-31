@@ -1,37 +1,53 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import vm from 'node:vm';
+import { loadDonationData } from '../lib/donations.ts';
 
-const source = await readFile(new URL('../js/services/donation-service.js', import.meta.url), 'utf8');
-function service() {
-  const context = { window: {} };
-  vm.runInNewContext(source, context);
-  return context.window.AvinyaDonationService;
-}
-
-test('donation service loads both API responses', async () => {
+test('donation data loads both API responses', async () => {
   const calls = [];
-  const result = await service().load(async (url, options) => {
+  const result = await loadDonationData(async (url, options) => {
     calls.push([url, options.cache]);
-    return { ok: true, json: async () => url.endsWith('/stats')
-      ? { status: 'ok', stats: { total: 42 } }
-      : { status: 'ok', donations: [{ name: 'Donor' }] } };
+    return {
+      ok: true,
+      json: async () =>
+        url.endsWith('/stats')
+          ? { status: 'ok', stats: { total: 42 } }
+          : { status: 'ok', donations: [{ name: 'Donor' }] },
+    };
   });
-  assert.deepEqual(calls, [['/api/donations/stats', 'no-store'], ['/api/donations/recent', 'no-store']]);
+  assert.deepEqual(calls, [
+    ['/api/donations/stats', 'no-store'],
+    ['/api/donations/recent', 'no-store'],
+  ]);
   assert.equal(result.stats.total, 42);
   assert.equal(result.donations[0].name, 'Donor');
 });
 
-test('donation service rejects failed or invalid responses', async () => {
-  await assert.rejects(service().load(async () => ({ ok: false })), /temporarily unavailable/);
-  await assert.rejects(service().load(async () => ({ ok: true, json: async () => ({ status: 'error' }) })), /response is invalid/);
+test('donation data rejects failed or invalid responses and hides unpublished totals', async () => {
+  await assert.rejects(
+    loadDonationData(async () => ({ ok: false })),
+    /temporarily unavailable/,
+  );
+  await assert.rejects(
+    loadDonationData(async () => ({ ok: true, json: async () => ({ status: 'error' }) })),
+    /response is invalid/,
+  );
+  const unpublished = await loadDonationData(async () => ({
+    ok: true,
+    json: async () =>
+      ({ status: 'ok', stats: { published: false, total: null }, donations: [] }),
+  }));
+  assert.equal(unpublished.stats, null);
+  assert.deepEqual(unpublished.donations, []);
 });
 
-test('each donation page loads the service before the UI controller', async () => {
-  for (const page of ['index.html', 'crowdfunding.html', 'response.html']) {
-    const html = await readFile(new URL(`../${page}`, import.meta.url), 'utf8');
-    const servicePosition = html.indexOf('js/services/donation-service.js');
-    assert.ok(servicePosition >= 0 && servicePosition < html.indexOf('js/donations-ui.js'), page);
-  }
+test('donation totals are never calculated client-side', async () => {
+  const crowdfunding = await readFile(new URL('../components/site/crowdfunding/CrowdfundingClient.tsx', import.meta.url), 'utf8');
+  assert.match(crowdfunding, /loadDonationStats/);
+  assert.doesNotMatch(crowdfunding, /stats\.total\s*\+|reduce\(\s*\([^)]*\)\s*=>[^)]*amount/);
+  const api = await readFile(new URL('../lib/api.ts', import.meta.url), 'utf8');
+  assert.match(api, /loadDonationStats/);
+  const donations = await readFile(new URL('../lib/donations.ts', import.meta.url), 'utf8');
+  assert.match(donations, /\/api\/donations\/stats/);
+  assert.match(donations, /\/api\/donations\/recent/);
 });

@@ -1,29 +1,38 @@
 # Architecture guide
 
-AvinyaCareFoundation is a progressively enhanced static website with two compatible backend entry points:
+AvinyaCareFoundation is a **Next.js App Router static export** frontend with two compatible backend entry points:
 
-- `index.html`, `crowdfunding.html`, `doctors.html`, and `admin.html` are the public/admin page shells.
-- `js/components/` owns page-focused presentation behavior; `js/services/` owns browser integrations such as PDFs and news.
-- `js/healthcare/healthcare-domain.js` contains scheduling and fee rules shared by healthcare views; load it before the healthcare controller in the doctors page.
-- `api/` contains PHP endpoints used on shared hosting. `api/db.php` centralizes its database connection.
-- `server.mjs` is the Node runtime used for local development and Node-compatible deployments. It delegates email and healthcare persistence to `services/`.
-- `services/email/`, `services/ai/`, and `services/healthcare/` are backend domain boundaries. New backend business rules belong there rather than in `server.mjs` route handling.
-- `services/http/` owns shared HTTP policies, including static access, byte ranges, and rate limiting.
-- `services/submissions/` owns the Node submission ledger. Mutations are serialized within one process and written through a temporary file; this is not a multi-process database.
+- `app/` — Next.js routes (public pages, diagnostic test details, `sitemap.ts`, `robots.ts`, `not-found`).
+- `components/ui/` — shadcn-style primitives built on Radix UI; `components/site/` — layout, sections, modals and feature clients.
+- `content/` — verified brand facts, page copy, and generated build artefacts (`catalogue.snapshot.json`, `image-manifest.json`).
+- `lib/` — shared browser-safe logic: `http.ts` (fetch + fallbacks), `api.ts` (endpoint loaders), `validation.ts` (form/booking rules), `gallery.ts`, `donations.ts`, `diagnostics.ts`, `news.ts`, `seo.ts`, `analytics.ts`.
+- `api/` — PHP endpoints used on Hostinger shared hosting. `api/db.php` centralizes its database connection.
+- `server.mjs` — Node.js API adapter used for local development (same routes and response shapes as PHP). It delegates email and healthcare persistence to `services/`.
+- `services/email/`, `services/ai/`, `services/healthcare/`, `services/http/`, `services/submissions/`, `services/registrations/` — backend domain boundaries. New backend rules belong there rather than in `server.mjs` route handling.
+- `archive/legacy-frontend/` — archived pre-redesign static frontend (not built, not deployed).
+
+## Rendering model
+
+- `output: 'export'` with `trailingSlash: false`. `npm run build` emits `out/index.html`, `out/<route>.html`, `out/test/<id>.html`, `out/404.html`, `out/sitemap.xml`, `out/robots.txt`.
+- `.htaccess` maps clean URLs (`/about` → `about.html`), aliases (`/doctors`, `/diagnostics` → `diagnostic-tests.html`), and diagnostic detail routes (static `test/<slug>.html` first, otherwise `test/view.html?test_id=<slug>`).
+- Build-time content (tests, crowdfunding snapshot, galleries, sitemap, structured data) comes from `content/catalogue.snapshot.json`, generated from `data/seed_*.json` (with copy overrides applied) or optionally refreshed from a live API via `SNAPSHOT_API_URL`.
+- Interactive data (catalogue search/filter, booking, gallery refresh, crowdfunding refresh, news, donation stats, forms) is fetched client-side from `/api/*` using `lib/api.ts` / `lib/http.ts` with PHP fallback endpoints.
 
 ## Request flow
 
-Browser code should keep a simple flow: UI event → validation → API/service call → render success or a user-safe error. PHP and Node endpoints must preserve the existing response shapes because both deployment modes are in use.
+Browser code keeps a simple flow: UI event → validation (`lib/validation.ts`) → API call → render success or a user-safe error. PHP and Node endpoints preserve their existing response shapes because both modes are in use.
 
-Donation totals are server-derived. `js/donations-ui.js` is the sole browser-side owner of donation statistics refreshes and broadcasts `avinya:donation_stats_updated` after a successful refresh. A successful donation should emit `avinya:donation_success`; it must not calculate totals in the browser or reload the page.
+Donation totals are server-derived. The browser never calculates totals; `lib/donations.ts` loads `/api/donations/stats` + `/api/donations/recent` and hides totals when the server marks them unpublished. A successful donation interaction emits the `avinya:donation_success` / `avinya:donation_submitted` window events that trigger a refresh.
+
+Forms post to `POST /api/submit-form` with `form_type` values: `donation`, `contact`, `support`, `volunteer`, `partnership`, `newsletter`, `feedback`, `guide`, `coming_soon_feedback`. Diagnostic booking requests post to `POST /api/diagnostic-booking.php` (same path as the legacy form) and are validated client-side with server-parity rules.
 
 ## Change boundaries
 
-- Keep page-specific DOM work out of reusable services.
-- Put reusable formatting, validation, request, and persistence logic in the appropriate service or utility rather than duplicating it in page scripts.
+- Page-specific presentation stays in `components/site/`; reusable helpers in `lib/`; content in `content/`.
 - Treat `server.mjs` and the PHP endpoints as public API adapters: validate input, authorize, call a domain service, and return a safe response.
 - Never add secrets, credentials, tokens, or production contact data to source files or logs. Use environment variables for runtime configuration.
+- Never serve patient, credential, storage or cache material over HTTP (`.htaccess` blocks these paths).
 
 ## Verification
 
-Run `npm test` (or `npm run build`) before committing. The preflight check verifies required deployment files and JavaScript syntax, including browser and service files that have not yet been added to Git. It also runs PHP syntax checks whenever PHP is installed locally.
+Run `npm test` before committing. The preflight check verifies required project files, JavaScript syntax for Node modules/scripts, PHP syntax when PHP is installed, and guards against localhost URLs in deployable frontend sources. `npm run build` compiles and type-checks the Next.js static export.

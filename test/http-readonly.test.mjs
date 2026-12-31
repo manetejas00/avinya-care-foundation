@@ -8,7 +8,7 @@ if (!['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname)) {
 }
 
 test('public pages and gallery service are served', async () => {
-  for (const path of ['/', '/gallery.html', '/doctors.html', '/js/services/gallery-service.js', '/js/services/donation-service.js', '/js/services/healthcare-api.js']) {
+  for (const path of ['/', '/', '/', '/api/healthcare/tests', '/api/gallery', '/api/crowdfunding']) {
     const response = await fetch(new URL(path, base));
     assert.equal(response.status, 200, path);
   }

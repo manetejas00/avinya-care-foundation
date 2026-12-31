@@ -40,11 +40,33 @@ if [[ "$current_branch" != "$expected_branch" ]]; then
   exit 1
 fi
 
+# 1. Build the Next.js static export (out/) with snapshot + optimised images.
 npm run build
 
 release_id="${GITHUB_SHA:-$(git rev-parse HEAD)}"
+workdir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/avinya-release-XXXXXX")"
+stage="$workdir/stage"
 archive="${RUNNER_TEMP:-/tmp}/avinya-${environment}-${release_id}.tar.gz"
-git archive --format=tar.gz --output="$archive" HEAD
+cleanup() { rm -rf "$workdir"; }
+trap cleanup EXIT
+
+# 2. Assemble the production tree: static export + PHP API + seed data + .htaccess.
+mkdir -p "$stage"
+cp -a out/. "$stage/"
+mkdir -p "$stage/api" "$stage/data"
+cp -a api/. "$stage/api/"
+cp -a data/. "$stage/data/"
+cp -p .htaccess "$stage/.htaccess"
+
+for required in index.html diagnostic-tests.html 404.html .htaccess api/booking/index.php api/submit-form.php assets/logo.png data/seed_diagnostic_tests.json; do
+  [[ -s "$stage/$required" ]] || { echo "Missing release file: $required" >&2; exit 1; }
+done
+if [[ -e "$stage/admin.html" ]]; then
+  echo "Retired admin.html must not be deployed." >&2
+  exit 1
+fi
+
+tar -czf "$archive" -C "$stage" .
 
 ssh_target="${HOSTINGER_SSH_USER}@${HOSTINGER_SSH_HOST}"
 remote_archive="avinya-deploy-${environment}-${release_id}.tar.gz"
@@ -89,7 +111,7 @@ rm -rf "$stage"
 mkdir -p "$stage"
 tar -xzf "$archive" -C "$stage"
 
-for required in index.html doctors.html admin.html .htaccess api/booking/index.php assets/logo.png; do
+for required in index.html diagnostic-tests.html 404.html .htaccess api/booking/index.php assets/logo.png; do
   [[ -s "$stage/$required" ]] || { echo "Missing release file: $required" >&2; exit 1; }
 done
 

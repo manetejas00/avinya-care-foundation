@@ -1,48 +1,80 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import vm from 'node:vm';
+import { ApiError, fetchJson, fetchWithFallback } from '../lib/http.ts';
 
-const source = await readFile(new URL('../js/services/healthcare-api.js', import.meta.url), 'utf8');
-function api() {
-  const context = { window: {}, console: { warn() {} } };
-  vm.runInNewContext(source, context);
-  return context.window.AvinyaHealthcareApi;
+function stubFetch(handler) {
+  const original = globalThis.fetch;
+  globalThis.fetch = handler;
+  return () => {
+    globalThis.fetch = original;
+  };
 }
 
-test('healthcare API requests and parses JSON', async () => {
-  const client = api();
-  const data = await client.fetchJson('/api/test', async (url, options) => {
-    assert.equal(url, '/api/test');
-    assert.equal(options.headers.Accept, 'application/json');
+test('API client requests and parses JSON', async () => {
+  let capturedUrl;
+  let capturedAccept;
+  const restore = stubFetch(async (url, init) => {
+    capturedUrl = url;
+    capturedAccept = init.headers.Accept;
     return { ok: true, text: async () => ' {"status":"ok"} ' };
   });
-  assert.equal(data.status, 'ok');
-});
-
-test('healthcare API distinguishes failed, empty, HTML and malformed responses', async () => {
-  const client = api();
-  await assert.rejects(client.fetchJson('/test', async () => ({ ok: false, status: 503 })), /HTTP 503/);
-  for (const [body, message] of [[' ', /Empty response/], ['<html>', /received HTML/], ['{', /Invalid JSON/]]) {
-    await assert.rejects(client.fetchJson('/test', async () => ({ ok: true, text: async () => body })), message);
+  try {
+    const data = await fetchJson('/api/test');
+    assert.equal(capturedUrl, '/api/test');
+    assert.equal(capturedAccept, 'application/json');
+    assert.equal(data.status, 'ok');
+  } finally {
+    restore();
   }
 });
 
-test('healthcare API preserves primary and fallback behavior', async () => {
-  const client = api();
-  const calls = [];
-  const result = await client.fetchWithFallback('/primary', '/fallback', 'Test', async url => {
-    calls.push(url);
-    if (url === '/primary') throw new Error('offline');
-    return { ok: true };
-  });
-  assert.deepEqual(calls, ['/primary', '/fallback']);
-  assert.equal(result.ok, true);
-  assert.equal(await client.fetchWithFallback('/primary', '/fallback', 'Test', async () => { throw new Error('offline'); }), null);
+test('API client distinguishes failed, empty, HTML and malformed responses', async () => {
+  const restore = stubFetch(async () => ({ ok: false, status: 503, text: async () => '{}' }));
+  try {
+    await assert.rejects(fetchJson('/test'), ApiError);
+  } finally {
+    restore();
+  }
+  for (const [body, message] of [
+    [' ', /Empty response/],
+    ['<html>', /unexpected page/],
+    ['{', /invalid response/],
+  ]) {
+    const restoreCase = stubFetch(async () => ({ ok: true, text: async () => body }));
+    try {
+      await assert.rejects(fetchJson('/test'), message);
+    } finally {
+      restoreCase();
+    }
+  }
 });
 
-test('doctors page loads the healthcare API before the controller', async () => {
-  const html = await readFile(new URL('../doctors.html', import.meta.url), 'utf8');
-  const apiPosition = html.indexOf('js/services/healthcare-api.js');
-  assert.ok(apiPosition >= 0 && apiPosition < html.indexOf('js/healthcare/healthcare-app.js'));
+test('API client preserves primary and fallback behavior', async () => {
+  const calls = [];
+  const restore = stubFetch(async (url) => {
+    calls.push(url);
+    if (url === '/api/primary') return { ok: false, status: 503, text: async () => '{"status":"error"}' };
+    return { ok: true, text: async () => '{"status":"ok","value":7}' };
+  });
+  try {
+    const healed = await fetchWithFallback('/api/primary', '/api/fallback');
+    assert.deepEqual(calls, ['/api/primary', '/api/fallback']);
+    assert.equal(healed.value, 7);
+    await assert.rejects(fetchWithFallback('/api/primary'), ApiError);
+  } finally {
+    restore();
+  }
+});
+
+test('diagnostic catalogue client loads endpoints through the shared API client', async () => {
+  const source = await readFile(new URL('../components/site/diagnostics/DiagnosticTestsClient.tsx', import.meta.url), 'utf8');
+  assert.match(source, /loadDiagnosticTestsClient/);
+  assert.match(source, /from '@\/lib\/api'/);
+  const detail = await readFile(new URL('../components/site/diagnostics/TestDetail.tsx', import.meta.url), 'utf8');
+  assert.match(detail, /loadDiagnosticTestsClient/);
+  const api = await readFile(new URL('../lib/api.ts', import.meta.url), 'utf8');
+  assert.match(api, /\/api\/healthcare\/tests/);
+  assert.match(api, /\/api\/healthcare\/tests\.php/);
+  assert.match(api, /\/api\/diagnostic-booking\.php/);
 });
