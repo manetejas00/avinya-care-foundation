@@ -27,9 +27,6 @@ test('analytics never forwards caller-supplied fields or query strings', () => {
 test('confirmation dispatch is single and failed requests cannot fabricate bookings', () => {
   const form = read('api/submit-form.php');
   assert.equal((form.match(/sendPHPSMTP\(\$email,/g) || []).length, 1);
-  const modal = read('components/site/diagnostics/TestBookingModal.tsx');
-  assert.match(modal, /response\.status !== 'ok' \|\| !response\.booking/);
-  assert.doesNotMatch(modal, /Math\.random\(\)/);
   const donate = read('components/site/modals/DonateModal.tsx');
   assert.match(donate, /response\.status !== 'ok'/);
 });

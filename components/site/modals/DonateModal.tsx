@@ -19,7 +19,7 @@ const PROJECTS = [
   { value: 'Multi-Speciality Hospital', label: 'Virar Multi-Speciality Hospital (proposed)' },
   { value: 'Children Care Hospital', label: 'Children Care Hospital & NICU (proposed)' },
   { value: 'Free Dialysis Center', label: 'Dialysis Centre (proposed; charges unconfirmed)' },
-  { value: 'Mega Health Camp', label: 'Mega Health & Diagnostics Camp' },
+  { value: 'Mega Health Camp', label: 'Mega Health & Screening Camp' },
   { value: 'General Fund', label: 'General NGO fund (where needed most)' },
 ];
 

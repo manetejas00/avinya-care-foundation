@@ -1,4 +1,3 @@
-import type { DiagnosticTest } from '@/content/diagnostics';
 import type { CrowdfundingCampaign, CrowdfundingSnapshot } from '@/content/crowdfunding';
 
 export interface GalleryItem {
@@ -30,7 +29,6 @@ export interface GalleryItem {
 
 export interface SnapshotData {
   generatedAt: string;
-  tests: DiagnosticTest[];
   crowdfunding: CrowdfundingSnapshot | null;
   galleries: GalleryItem[];
 }

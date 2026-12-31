@@ -1,7 +1,3 @@
-function todayISO(): string {
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-}
-
 export type FormType =
   | 'donation'
   | 'contact'
@@ -106,76 +102,5 @@ export function validateGenericForm(formType: FormType, payload: GenericPayload)
   ) {
     errors.message = 'Please enter a message.';
   }
-  return errors;
-}
-
-export interface DiagnosticBookingPayload {
-  testId: string;
-  collectionMethod: 'home_collection' | 'centre_visit';
-  homeAddress: string;
-  pincode: string;
-  city?: string;
-  date: string;
-  timeSlot: string;
-  patientName: string;
-  patientPhone: string;
-  patientEmail: string;
-  patientAge: string | number;
-  patientGender: string;
-}
-
-export const DIAGNOSTIC_SLOTS = [
-  '07:30 AM - 08:30 AM',
-  '08:30 AM - 09:30 AM',
-  '09:30 AM - 10:30 AM',
-  '11:00 AM - 12:00 PM',
-] as const;
-
-export function validateDiagnosticBooking(payload: DiagnosticBookingPayload, today: string = todayISO()): ValidationErrors {
-  const errors: ValidationErrors = {};
-
-  if (!payload.testId) errors.testId = 'Select a diagnostic test.';
-
-  const date = String(payload.date || '');
-  const parsed = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
-  const validDate = parsed && !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
-  if (!validDate || date < today) {
-    errors.date = 'Choose a valid date today or later.';
-  }
-
-  if (!(DIAGNOSTIC_SLOTS as readonly string[]).includes(payload.timeSlot || '')) {
-    errors.timeSlot = 'Choose a listed preferred time slot.';
-  }
-
-  if (!['home_collection', 'centre_visit'].includes(payload.collectionMethod)) {
-    errors.collectionMethod = 'Choose a valid collection method.';
-  }
-
-  if (payload.collectionMethod === 'home_collection') {
-    if (!String(payload.homeAddress || '').trim()) {
-      errors.homeAddress = 'Enter your complete home address.';
-    }
-    if (!/^[1-9]\d{5}$/.test(String(payload.pincode || ''))) {
-      errors.pincode = 'Enter a valid six-digit PIN code.';
-    }
-  }
-
-  if (!String(payload.patientName || '').trim()) {
-    errors.patientName = 'Enter the patient name.';
-  }
-  if (!isValidIndianMobile(String(payload.patientPhone || ''))) {
-    errors.patientPhone = 'Enter a valid Indian mobile number.';
-  }
-  if (!isValidEmail(String(payload.patientEmail || ''))) {
-    errors.patientEmail = 'Enter a valid email address.';
-  }
-  const age = Number(payload.patientAge);
-  if (!Number.isInteger(age) || age < 1 || age > 120) {
-    errors.patientAge = 'Enter an age between 1 and 120.';
-  }
-  if (!['Male', 'Female', 'Other'].includes(String(payload.patientGender || ''))) {
-    errors.patientGender = 'Select a gender.';
-  }
-
   return errors;
 }

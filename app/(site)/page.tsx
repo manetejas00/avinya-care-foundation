@@ -23,7 +23,7 @@ import {
 export const metadata: Metadata = {
   ...pageMeta({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: '/' }),
   keywords:
-    'NGO in Mumbai, cancer care NGO, medical crowdfunding India, free cancer screening, AvinyaCareFoundation, healthcare NGO, patient support, volunteer doctors, health awareness, Mumbai-Virar NGO',
+    'cancer NGO in Mumbai, cancer awareness, early cancer screening camps, patient care navigation, medical crowdfunding India, AvinyaCareFoundation, cancer support Virar, caregiver support, Mumbai-Virar NGO',
 };
 
 export default function HomePage() {
@@ -55,7 +55,7 @@ export default function HomePage() {
                 Support for your next step.
               </h2>
               <p className="mt-4 max-w-[58ch] text-[1.02rem] leading-relaxed text-muted">
-                Ask about care navigation, diagnostic booking or assistance options in Vasai–Virar and Mumbai.
+                Ask about cancer care navigation, screening camp enquiries or assistance options in Vasai–Virar and Mumbai.
                 Availability and funding are confirmed after review.
               </p>
             </div>

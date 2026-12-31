@@ -6,8 +6,6 @@ if (!/^https:\/\//.test(base)) {
 
 const checks = [
   { path: '/', type: 'text', contains: 'No one should face a health crisis alone' },
-  { path: '/test/test-prime-health-assessment', type: 'text', contains: 'Prime Health Assessment Profile' },
-  { path: '/test/view?test_id=test-prime-health-assessment', type: 'text', contains: 'Diagnostic test details' },
   { path: '/crowdfunding', type: 'text', contains: 'Healthcare project proposals' },
   { path: '/about', type: 'text', contains: 'Care begins' },
   { path: '/assistance', type: 'text', contains: 'A little guidance' },
@@ -19,7 +17,6 @@ const checks = [
   { path: '/terms', type: 'text', contains: 'Website terms and service information' },
   { path: '/coming-soon', type: 'text', contains: 'Coming soon' },
   { path: '/robots.txt', type: 'text', contains: 'sitemap.xml' },
-  { path: '/sitemap.xml', type: 'text', contains: '/test/' },
   { path: '/llms.txt', type: 'text', contains: 'AvinyaCareFoundation' },
   { path: '/assets/logo.png', type: 'asset' },
   { path: '/assets/team/sagar-warekar.jpg', type: 'asset' },
@@ -29,10 +26,7 @@ const checks = [
   { path: '/admin', type: 'text', contains: 'Checking your admin session' },
   { path: '/admin/login', type: 'text', contains: 'Admin panel' },
   { path: '/response', type: 'redirect', status: 301, location: `${base}/` },
-  { path: '/diagnostic-tests', type: 'redirect', status: 301, location: `${base}/` },
   { path: '/doctors', type: 'redirect', status: 301, location: `${base}/` },
-  { path: '/api/healthcare/doctors.php', type: 'json', array: 'doctors', allowUnpublished: true },
-  { path: '/api/healthcare/tests.php', type: 'json', array: 'tests' },
   { path: '/api/crowdfunding.php', type: 'json', array: 'campaigns' },
   { path: '/api/news.php', type: 'json', array: 'articles' },
   { path: '/api/security-health.php', type: 'json', status: 'ok' },

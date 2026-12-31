@@ -4,7 +4,7 @@ interface GuideSection {
 }
 
 export const GUIDE_INTRO =
-  'Early detection drastically improves treatment outcomes. Download or review our clinical checklist aligned with Tata Memorial Centre & ICMR guidelines for routine self-exams and diagnostic screenings in India.';
+  'Early detection improves outcomes. Review our awareness checklist aligned with Tata Memorial Centre & ICMR guidance for routine self-exams and timely clinical screening discussions in India.';
 
 export const GUIDE_SECTIONS: GuideSection[] = [
   {

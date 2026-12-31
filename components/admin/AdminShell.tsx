@@ -10,7 +10,6 @@ import {
   ChevronRight,
   ChevronsUpDown,
   FileText,
-  FlaskConical,
   Images,
   Inbox,
   LayoutDashboard,
@@ -38,7 +37,6 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     title: 'Care operations',
     items: [
       { href: '/admin/submissions', label: 'Form submissions', icon: Inbox },
-      { href: '/admin/tests', label: 'Diagnostic tests', icon: FlaskConical },
     ],
   },
   {
@@ -58,7 +56,6 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
 const PAGE_LABELS: Record<string, string> = {
   '/admin': 'Overview',
   '/admin/submissions': 'Form submissions',
-  '/admin/tests': 'Diagnostic tests',
   '/admin/gallery': 'Gallery',
   '/admin/users': 'Users',
   '/admin/settings': 'Site settings',

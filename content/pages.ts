@@ -29,7 +29,7 @@ export const ASSISTANCE: InfoPage = {
     {
       heading: 'What you can ask about',
       paragraphs: [
-        'Care navigation, diagnostic booking, financial assistance enquiries and community initiatives. Ask the team to confirm service area, eligibility, available funding and whether a service is free, subsidized or paid.',
+        'Cancer care navigation, awareness and screening camp enquiries, financial assistance requests and community initiatives. Ask the team to confirm service area, eligibility, available funding and whether a service is free, subsidized or paid.',
       ],
     },
     {
@@ -131,19 +131,19 @@ export const PRIVACY: InfoPage = {
     {
       heading: 'Information provided through forms',
       paragraphs: [
-        'Forms request contact details, enquiry text, donation interest or booking details. Healthcare booking may also request age, gender, collection address and appointment information. Provide only what is necessary for the request. Avoid unrelated medical records or financial credentials.',
+        'Forms request contact details, enquiry text, donation interest and details needed to understand your request. Provide only what is necessary. Avoid sending unrelated medical records or financial credentials.',
       ],
     },
     {
       heading: 'Use and service providers',
       paragraphs: [
-        'Details are used to handle requests, arrange appointments, communicate confirmations and maintain operational records. Booking details may be shared with the assigned clinician or diagnostic provider. Email delivery and hosting providers process information needed to operate the service.',
+        'Details are used to handle requests, coordinate support, communicate responses and maintain operational records. Email delivery and hosting providers process information needed to operate the service.',
       ],
     },
     {
       heading: 'Analytics',
       paragraphs: [
-        'If configured, website analytics measures general page use and events. Form fields should not be sent to analytics. This update excludes diagnostic detail pages and admin pages from its manual page-view events and omits query strings and fragments. Your browser and network may still share technical connection information with providers.',
+        'If configured, website analytics measures general page use and events. Form fields should not be sent to analytics. Admin pages are excluded from manual page-view events and query strings and fragments are omitted. Your browser and network may still share technical connection information with providers.',
       ],
     },
     {

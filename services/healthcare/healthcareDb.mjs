@@ -7,7 +7,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateDiagnosticRequest } from './diagnosticValidation.mjs';
 import { hashPassword, verifyPassword, validatePasswordStrength, generateResetToken, generateTokenHash } from './healthcareAuthService.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -528,41 +527,8 @@ export async function updateAppointmentStatus(id, newStatus, actor = 'Admin', no
 // DIAGNOSTIC TESTS & BOOKINGS
 // -------------------------------------------------------------
 
-export async function getDiagnosticTests(filters = {}) {
-  const db = await getDb();
-  const overrides = JSON.parse(await readFile(join(__dirname, '../../data/diagnostic-copy-overrides.json'), 'utf8'));
-  const seeds = JSON.parse(await readFile(join(__dirname, '../../data/seed_diagnostic_tests.json'), 'utf8'));
-  // Preserve saved catalog entries and historical IDs, while resolving all published seed URLs.
-  const catalog = new Map(seeds.map(test => [test.id, test]));
-  for (const test of db.diagnosticTests) catalog.set(test.id, test);
-  let list = [...catalog.values()].map(test => ({ ...test, ...overrides[test.id] }));
 
-  if (filters.category && filters.category !== 'all') {
-    list = list.filter(t => t.category.toLowerCase() === filters.category.toLowerCase());
-  }
 
-  if (filters.search) {
-    const q = filters.search.toLowerCase().trim();
-    list = list.filter(t => 
-      t.name.toLowerCase().includes(q) ||
-      t.category.toLowerCase().includes(q) ||
-      t.description.toLowerCase().includes(q) ||
-      t.testsIncluded.some(item => item.toLowerCase().includes(q))
-    );
-  }
-
-  return list;
-}
-
-export async function getDiagnosticCentres() {
-  const db = await getDb();
-  return db.diagnosticCentres;
-}
-
-export async function getDiagnosticProviders() {
-  const db = await getDb();
-  return db.diagnosticProviders || [];
-}
 
 export async function getUsersCatalog() {
   const db = await getDb();
@@ -592,122 +558,8 @@ export async function updateUserLastLogin(userId) {
   }
 }
 
-export async function createTestBooking(bookingData) {
-  validateDiagnosticRequest(bookingData);
-  const db = await getDb();
-  const {
-    testId,
-    collectionMethod = 'home_collection',
-    centreId,
-    homeAddress,
-    pincode,
-    city = '',
-    date,
-    timeSlot,
-    patientName,
-    patientPhone,
-    patientEmail,
-    patientAge,
-    patientGender,
-    notes
-  } = bookingData;
 
-  if (!testId || !date || !timeSlot || !patientName || !patientEmail || !patientPhone) {
-    throw new Error('Missing required test booking information');
-  }
 
-  const test = (await getDiagnosticTests()).find(t => t.id === testId);
-  if (!test) throw new Error('Selected diagnostic test package not found');
-
-  const currentCount = db.testBookings.length + 88;
-  const bookingId = `AVC-TST-2026-${String(currentCount).padStart(6, '0')}`;
-
-  let centreName = 'Avinya Partner Laboratory';
-  let centreAddress = '';
-
-  if (centreId) {
-    const centre = db.diagnosticCentres.find(c => c.id === centreId);
-    if (centre) {
-      centreName = centre.name;
-      centreAddress = centre.address;
-    }
-  }
-
-  const newBooking = {
-    id: bookingId,
-    testId,
-    testName: test.name,
-    testCategory: test.category,
-    price: test.price,
-    collectionMethod,
-    homeAddress: collectionMethod === 'home_collection' ? (homeAddress || '').trim() : '',
-    pincode: collectionMethod === 'home_collection' ? (pincode || '').trim() : '',
-    city,
-    centreId: centreId || '',
-    centreName,
-    centreAddress,
-    date,
-    timeSlot,
-    patientName: patientName.trim(),
-    patientPhone: patientPhone.trim(),
-    patientEmail: patientEmail.trim().toLowerCase(),
-    patientAge: Number(patientAge) || 0,
-    patientGender: patientGender || 'Unspecified',
-    notes: notes ? notes.trim() : '',
-    status: 'pending',
-    history: [
-      {
-        status: 'pending',
-        timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
-        updatedBy: 'Patient / Web Booking',
-        notes: 'Preferred slot requested; laboratory confirmation required.'
-      }
-    ],
-    createdAt: new Date().toISOString()
-  };
-
-  db.testBookings.unshift(newBooking);
-  await persistDb();
-  return newBooking;
-}
-
-export async function getTestBookings(filters = {}) {
-  const db = await getDb();
-  let list = [...db.testBookings];
-
-  if (filters.patientEmail) {
-    const qEmail = filters.patientEmail.toLowerCase().trim();
-    list = list.filter(b => b.patientEmail.toLowerCase() === qEmail);
-  }
-
-  if (filters.patientPhone) {
-    const cleanPhone = filters.patientPhone.replace(/\D/g, '');
-    list = list.filter(b => b.patientPhone.replace(/\D/g, '').includes(cleanPhone));
-  }
-
-  if (filters.status && filters.status !== 'all') {
-    list = list.filter(b => b.status === filters.status);
-  }
-
-  return list;
-}
-
-export async function updateTestBookingStatus(id, newStatus, actor = 'Admin', notes = '') {
-  const db = await getDb();
-  const booking = db.testBookings.find(b => b.id === id);
-  if (!booking) throw new Error(`Test booking ${id} not found`);
-
-  booking.status = newStatus;
-  booking.history.push({
-    status: newStatus,
-    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
-    updatedBy: actor,
-    notes: notes || `Status updated to ${newStatus}`
-  });
-
-  await persistDb();
-  return booking;
-}
 
 // -------------------------------------------------------------
 // NOTIFICATION AUDIT LOGS & RETRY
@@ -753,34 +605,6 @@ export async function updateNotificationLogStatus(id, status, error = null) {
 // KPI & ADMIN METRICS
 // -------------------------------------------------------------
 
-export async function getHealthcareStats() {
-  const db = await getDb();
-  const todayStr = new Date().toISOString().split('T')[0];
-
-  const totalAppointments = db.appointments.length;
-  const todayAppointments = db.appointments.filter(a => a.date === todayStr).length;
-  const upcomingAppointments = db.appointments.filter(a => a.date >= todayStr && a.status === 'confirmed').length;
-  const completedAppointments = db.appointments.filter(a => a.status === 'completed').length;
-  const cancelledAppointments = db.appointments.filter(a => a.status === 'cancelled').length;
-  const pendingAppointments = db.appointments.filter(a => a.status === 'pending').length;
-
-  const totalTests = db.testBookings.length;
-  const activeDoctors = db.doctors.length;
-  const activeSpecialities = db.specialities.length;
-
-  return {
-    totalAppointments,
-    todayAppointments,
-    upcomingAppointments,
-    completedAppointments,
-    cancelledAppointments,
-    pendingAppointments,
-    totalTests,
-    activeDoctors,
-    activeSpecialities,
-    lastSyncTime: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
-  };
-}
 
 // -------------------------------------------------------------
 // AUTHENTICATION, PASSWORD RESETS & PROFILE MANAGEMENT
@@ -1000,61 +824,8 @@ export async function adminResetUserPassword(targetUserId) {
   return { success: true, message: `Password access for ${user.name} was revoked. Send the user a password-reset link to set a new password.` };
 }
 
-export async function addDiagnosticTest(testData) {
-  const db = await getDb();
-  const newId = testData.id || `test-${Date.now()}`;
-  const newTest = {
-    id: newId,
-    name: testData.name || 'Diagnostic Package',
-    category: testData.category || 'Cancer Screening',
-    tagline: testData.tagline || '',
-    description: testData.description || '',
-    price: Number(testData.price) || 999,
-    originalPrice: Number(testData.originalPrice) || Number(testData.price) * 1.5,
-    avinyaSubsidy: testData.avinyaSubsidy || 'Subsidized',
-    testsIncluded: Array.isArray(testData.testsIncluded) ? testData.testsIncluded : (typeof testData.testsIncluded === 'string' ? testData.testsIncluded.split(',').map(s => s.trim()).filter(Boolean) : []),
-    preparation: testData.preparation || 'Follow standard preparation guidelines.',
-    reportTurnaround: testData.reportTurnaround || '24 to 36 Hours',
-    sampleType: testData.sampleType || 'Blood / Serum Sample',
-    icon: testData.icon || '🧪',
-    homeCollection: testData.homeCollection !== false,
-    centreVisit: testData.centreVisit !== false,
-    isPriority: !!testData.isPriority,
-    badge: testData.badge || 'Recommended'
-  };
 
-  db.diagnosticTests.push(newTest);
-  await persistDb();
-  return newTest;
-}
 
-export async function updateDiagnosticTest(id, updates) {
-  const db = await getDb();
-  const index = db.diagnosticTests.findIndex(t => t.id === id);
-  if (index === -1) throw new Error(`Test package ${id} not found.`);
-
-  const updated = {
-    ...db.diagnosticTests[index],
-    ...updates,
-    id // preserve ID
-  };
-  if (typeof updated.testsIncluded === 'string') {
-    updated.testsIncluded = updated.testsIncluded.split(',').map(s => s.trim()).filter(Boolean);
-  }
-
-  db.diagnosticTests[index] = updated;
-  await persistDb();
-  return updated;
-}
-
-export async function deleteDiagnosticTest(id) {
-  const db = await getDb();
-  const index = db.diagnosticTests.findIndex(t => t.id === id);
-  if (index === -1) throw new Error(`Test package ${id} not found.`);
-  const deleted = db.diagnosticTests.splice(index, 1)[0];
-  await persistDb();
-  return deleted;
-}
 
 export async function saveUserAccount(userData) {
   const db = await getDb();
@@ -1277,7 +1048,7 @@ export async function reorderGalleries(orderMap = []) {
 
 /** Delete an admin-managed booking or audit record by its displayed identifier. */
 export async function deleteAdminRecord(type, id) {
-  const collections = { doctor: 'appointments', diagnostic: 'testBookings', email: 'notificationLogs', activity: 'activityLogs' };
+  const collections = { doctor: 'appointments', email: 'notificationLogs', activity: 'activityLogs' };
   const collection = collections[type];
   if (!collection) throw new Error('Unsupported record type.');
   const db = await getDb();

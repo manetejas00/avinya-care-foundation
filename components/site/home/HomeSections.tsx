@@ -52,7 +52,7 @@ const STAGE_ICONS: Record<string, React.ComponentType<{ className?: string }>> =
 
 const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   stethoscope: Stethoscope,
-  microscope: Microscope,
+  sun: Sun,
   handshake: Handshake,
 };
 
@@ -128,7 +128,7 @@ export function HomeHero() {
               </span>
               <span className="min-w-0 leading-tight">
                 <strong className="block text-[0.95rem] font-bold text-navy-900">
-                  Support for patients and caregivers
+                  Cancer care navigation & family support
                 </strong>
                 <small className="block text-[0.82rem] text-muted">
                   {BRAND.region} · {BRAND.phoneDisplay}
@@ -177,7 +177,7 @@ export function HomeJourney() {
     <section className="border-b border-line bg-white py-[clamp(2.8rem,5vw,4rem)]" aria-label="Along the care journey">
       <div className="container-site">
         <SectionHeading
-          eyebrow="Along the care journey"
+          eyebrow="Along the cancer care journey"
           title={
             <>
               Five ways we stay <span className="text-orange-500">beside you.</span>
@@ -230,7 +230,7 @@ export function HomeStages() {
               Support at <span className="text-orange-500">every step</span> of the journey.
             </>
           }
-          intro="AvinyaCareFoundation helps people in Vasai–Virar and Mumbai explore healthcare information and support options. Contact the team to confirm the services, eligibility, funding and providers currently available."
+          intro="AvinyaCareFoundation is a cancer-focused NGO helping people in Vasai–Virar and Mumbai with awareness, early-screening support, care navigation and community health programmes. Contact the team to confirm services, eligibility and availability."
         />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -308,8 +308,8 @@ export function HomeHealthConnect() {
       <div className="container-site">
         <SectionHeading
           eyebrow="Core healthcare services"
-          title="Comprehensive care, direct access"
-          intro="Connecting families in Vasai–Virar and Mumbai with subsidized specialist doctor consultations, clinician-directed diagnostic testing, and medical fundraising enquiries."
+          title="Cancer-focused care and support"
+          intro="Connecting families in Vasai–Virar and Mumbai with subsidized specialist doctor consultations, cancer-awareness and early-screening camps, and medical fundraising enquiries."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">

@@ -14,7 +14,7 @@ const EXPLORE_LINKS = [
   { label: 'Patient support', href: '/stories' },
   { label: 'Our team', href: '/about#our-team' },
   { label: 'Mega Health Camp registration', href: BRAND.campFormUrl, external: true },
-  { label: 'Screening panel', href: '/test/test-comprehensive-cancer-biomarker' },
+  { label: 'Cancer awareness & screening', href: '/services' },
   { label: 'Our gallery', href: '/gallery' },
   { label: 'Community events', href: '/events' },
 ];
@@ -64,7 +64,7 @@ export function Footer() {
             </Link>
             <p className="mt-4 text-[0.95rem] font-semibold text-white/90">{BRAND.slogan}</p>
             <p className="mt-2 max-w-xs text-[0.88rem] leading-relaxed text-white/60">
-              Healthcare information, care navigation and community support in Vasai–Virar and Mumbai.
+              Cancer awareness, care navigation and community support in Vasai–Virar and Mumbai.
             </p>
             <div className="mt-5 flex gap-2" aria-label="Follow Avinya Care Foundation">
               {SOCIAL_ICON_NAMES.map((key) => (

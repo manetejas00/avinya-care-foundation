@@ -37,7 +37,7 @@ async function request(role, payload, method = 'POST', removed = true) {
 }
 
 test('delete API blocks unauthorized roles and invalid input before touching storage', async () => {
-  for (const role of ['doctor', 'diagnostic_provider', 'user']) {
+  for (const role of ['doctor', 'user']) {
     const result = await request(role, { type: 'form', id: 'SUB-1' });
     assert.equal(result.code, 403);
     assert.equal(result.calls.length, 0);
@@ -56,7 +56,7 @@ test('delete API blocks unauthorized roles and invalid input before touching sto
 
 test('delete API targets the requested record and reports missing records', async () => {
   for (const role of ['admin', 'manager'])
-    for (const type of ['form', 'doctor', 'diagnostic', 'email', 'activity']) {
+    for (const type of ['form', 'doctor', 'email', 'activity']) {
       const result = await request(role, { type, id: 'record-1' });
       assert.equal(result.code, 200);
       assert.deepEqual(result.calls, [[type, 'record-1']]);
@@ -71,7 +71,6 @@ test('booking, log and campaign deletion persists without changing unrelated rec
     const source = (await readFile(original, 'utf8'))
       .replace('fileURLToPath(import.meta.url)', JSON.stringify(fileURLToPath(original)))
       .replace("join(__dirname, '../../cache')", JSON.stringify(dir))
-      .replaceAll("'./diagnosticValidation.mjs'", JSON.stringify(new URL('./diagnosticValidation.mjs', original).href))
       .replaceAll("'./healthcareAuthService.mjs'", JSON.stringify(new URL('./healthcareAuthService.mjs', original).href));
     const moduleFile = join(dir, 'database.mjs');
     await writeFile(moduleFile, source);
@@ -79,7 +78,6 @@ test('booking, log and campaign deletion persists without changing unrelated rec
       join(dir, 'healthcare_db.json'),
       JSON.stringify({
         appointments: [{ id: 'a' }, { booking_id: 'b' }],
-        testBookings: [{ id: 't' }],
         notificationLogs: [{ id: 'n' }],
         activityLogs: [{ log_id: 'l' }],
         crowdfundingCampaigns: [{ campaign_id: 'c' }, { id: 'd' }],
@@ -90,7 +88,6 @@ test('booking, log and campaign deletion persists without changing unrelated rec
     const db = await import(pathToFileURL(moduleFile).href);
     for (const [type, id] of [
       ['doctor', 'a'],
-      ['diagnostic', 't'],
       ['email', 'n'],
       ['activity', 'l'],
     ]) {

@@ -9,36 +9,7 @@ function readJson(relative) {
   return JSON.parse(readFileSync(resolve(root, relative), 'utf8'));
 }
 
-const OVERRIDES = readJson('data/diagnostic-copy-overrides.json');
 const CAMPAIGN_OVERRIDES = readJson('data/campaign-copy-overrides.json');
-
-function normalizeTests(rawTests) {
-  if (!Array.isArray(rawTests)) return [];
-  return rawTests
-    .filter((item) => item && typeof item === 'object' && item.id)
-    .map((raw) => {
-      const merged = { ...raw, ...(OVERRIDES[raw.id] || {}) };
-      return {
-        id: String(merged.id),
-        name: String(merged.name || 'Diagnostic test'),
-        category: String(merged.category || 'Diagnostic tests'),
-        tagline: String(merged.tagline || ''),
-        description: String(merged.description || ''),
-        price: Number(merged.price) || 0,
-        originalPrice: 0,
-        avinyaSubsidy: 'Listed price; confirm availability and final charges',
-        testsIncluded: Array.isArray(merged.testsIncluded) ? merged.testsIncluded.map(String) : [],
-        preparation: String(merged.preparation || ''),
-        reportTurnaround: 'Confirm with laboratory',
-        sampleType: String(merged.sampleType || 'Blood / Serum Sample'),
-        icon: String(merged.icon || '🧪'),
-        homeCollection: Boolean(merged.homeCollection),
-        centreVisit: Boolean(merged.centreVisit),
-        isPriority: Boolean(merged.isPriority),
-        badge: 'Discuss with your clinician',
-      };
-    });
-}
 
 function normalizeCrowdfunding(rawItems) {
   if (!Array.isArray(rawItems)) return { spotlight: null, campaigns: [], all: [] };
@@ -154,13 +125,10 @@ async function tryLive(apiBase) {
     return JSON.parse(text);
   };
   try {
-    const [testsRes, crowdfundingRes, galleryRes] = await Promise.all([
-      get('/api/healthcare/tests'),
+    const [crowdfundingRes, galleryRes] = await Promise.all([
       get('/api/crowdfunding'),
       get('/api/gallery'),
     ]);
-    let tests = normalizeTests(Array.isArray(testsRes?.tests) ? testsRes.tests : testsRes?.data);
-    if (!tests.length) tests = normalizeTests(readJson('data/seed_diagnostic_tests.json'));
     const fundraising = normalizeCrowdfunding(
       Array.isArray(crowdfundingRes?.data)
         ? crowdfundingRes.data
@@ -170,7 +138,7 @@ async function tryLive(apiBase) {
     );
     let galleries = normalizeGalleries(Array.isArray(galleryRes?.data) ? galleryRes.data : []);
     if (!galleries.length) galleries = normalizeGalleries(readJson('data/seed_galleries.json'));
-    return { tests, crowdfunding: fundraising, galleries };
+    return { crowdfunding: fundraising, galleries };
   } catch (error) {
     console.warn(`[snapshot] Live refresh from ${base} failed (${error.message}). Using seed data.`);
     return null;
@@ -180,7 +148,6 @@ async function tryLive(apiBase) {
 async function main() {
   const live = await tryLive(process.env.SNAPSHOT_API_URL);
   const data = live || {
-    tests: normalizeTests(readJson('data/seed_diagnostic_tests.json')),
     crowdfunding: normalizeCrowdfunding(readJson('data/seed_crowdfunding.json')),
     galleries: normalizeGalleries(readJson('data/seed_galleries.json')),
   };
@@ -191,7 +158,7 @@ async function main() {
     try {
       const existing = JSON.parse(readFileSync(outPath, 'utf8'));
       const unchanged =
-        JSON.stringify({ tests: existing.tests, crowdfunding: existing.crowdfunding, galleries: existing.galleries }) ===
+        JSON.stringify({ crowdfunding: existing.crowdfunding, galleries: existing.galleries }) ===
         JSON.stringify(data);
       if (unchanged && existing.generatedAt) generatedAt = existing.generatedAt;
     } catch {
@@ -202,9 +169,7 @@ async function main() {
   if (!existsSync(dirname(outPath))) mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, JSON.stringify({ generatedAt, ...data }, null, 2) + '\n', 'utf8');
   console.log(
-    `[snapshot] catalogue.snapshot.json: ${data.tests.length} tests, ${
-      data.crowdfunding.all.length
-    } campaigns, ${data.galleries.length} gallery items${live ? ' (live refresh)' : ' (seed data)'}.`,
+    `[snapshot] catalogue.snapshot.json: ${data.crowdfunding.all.length} campaigns, ${data.galleries.length} gallery items${live ? ' (live refresh)' : ' (seed data)'}.`,
   );
 }
 

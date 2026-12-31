@@ -136,10 +136,10 @@ export const ABOUT_SERVICES = {
     },
     {
       number: '02',
-      title: 'Diagnostic information',
-      description: 'Explore listed tests, preparation information and appointment enquiries.',
-      linkLabel: 'View screening panel',
-      href: '/test/test-comprehensive-cancer-biomarker',
+      title: 'Cancer awareness & screening',
+      description: 'Explore awareness resources, early-screening camp enquiries and support services.',
+      linkLabel: 'Explore services',
+      href: '/services',
     },
     {
       number: '03',

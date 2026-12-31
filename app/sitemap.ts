@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';
-import { BRAND } from '@/content/brand';
-import { getAllTests, SNAPSHOT } from '@/lib/snapshot';
+import { SNAPSHOT } from '@/lib/snapshot';
 import { canonical } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -26,12 +25,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: canonical('/get-involved'), changeFrequency: 'monthly', priority: 0.7, lastModified },
   ];
 
-  const testRoutes: MetadataRoute.Sitemap = getAllTests().map((test) => ({
-    url: `${BRAND.siteUrl}/test/${test.id}`,
-    changeFrequency: 'monthly',
-    priority: 0.7,
-    lastModified,
-  }));
-
-  return [...staticRoutes, ...testRoutes];
+  return staticRoutes;
 }

@@ -51,13 +51,8 @@ Options -Indexes
   RewriteCond %{REQUEST_URI} !^/components/ [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
 
-  # Retired diagnostic tests catalogue (individual /test/<id> detail pages remain available)
-  RewriteRule ^(?:diagnostic-tests|diagnostics|doctors)(?:\.html)?/?$ / [R=301,L,NC]
-
-  # Diagnostic detail pages: static Next export first, then the Next fallback view
-  RewriteCond %{DOCUMENT_ROOT}/test/$1.html -f
-  RewriteRule ^test/([A-Za-z0-9_-]+)/?$ test/$1.html [L,QSA]
-  RewriteRule ^test/([A-Za-z0-9_-]+)/?$ test/view.html?test_id=$1 [L,QSA]
+  # Retired diagnostic routes (catalogue, doctors and test details) -> home
+  RewriteRule ^(?:diagnostic-tests|diagnostics|doctors|test)(?:/.*)?$ / [R=301,L,NC]
 
   # Next.js client segment prefetch payloads use dot-separated segments in the URL
   RewriteCond %{DOCUMENT_ROOT}/$1/__next.$2/$3/__PAGE__.txt -f
@@ -71,7 +66,7 @@ Options -Indexes
   RewriteRule ^(.+?)/?$ $1.html [L]
 
   # Never serve data exports directly over HTTP.
-  RewriteRule ^(?:data/.*\.json|api/healthcare/.*\.json)$ - [F,L,NC]
+  RewriteRule ^data/.*\.json$ - [F,L,NC]
 
   # Never serve repository, runtime, or credential material over HTTP.
   RewriteRule ^(?:tests|scripts|storage|cache|docs|\.agents|\.git)(?:/|$) - [F,L,NC]
@@ -101,11 +96,6 @@ Options -Indexes
   RewriteRule ^api/bookings/?$ api/booking/index.php?action=list [QSA,L,NC]
   RewriteRule ^api/booking/?$ api/booking/index.php [QSA,L,NC]
 
-  # Route /api/healthcare endpoints to dynamic MySQL PHP handlers
-  RewriteRule ^api/healthcare/doctors/([^/]+)/slots/?$ api/booking/index.php?action=slots&doctorId=$1 [QSA,L,NC]
-  RewriteRule ^api/healthcare/doctors(\.json)?/?$ api/healthcare/doctors.php [L,NC]
-  RewriteRule ^api/healthcare/specialities(\.json)?/?$ api/healthcare/specialities.php [L,NC]
-  RewriteRule ^api/healthcare/tests(\.json)?/?$ api/healthcare/tests.php [L,NC]
 
   # Route /api/news endpoints
   RewriteRule ^api/news/?$ api/news.php [L,NC]

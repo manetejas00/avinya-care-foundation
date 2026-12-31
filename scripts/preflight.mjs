@@ -25,9 +25,6 @@ const requiredFiles = [
   '.htaccess',
   'api/submit-form.php',
   'api/booking/index.php',
-  'api/diagnostic-booking.php',
-  'api/healthcare/doctors.php',
-  'api/healthcare/tests.php',
   'public/assets/logo.png',
 ];
 

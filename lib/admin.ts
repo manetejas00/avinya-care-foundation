@@ -218,116 +218,6 @@ function normalizeSubmission(item: unknown): AdminSubmission {
   };
 }
 
-export interface AdminDiagnosticBooking {
-  id: string;
-  testId: string;
-  testName: string;
-  price: number;
-  collectionMethod: string;
-  patientName: string;
-  patientEmail: string;
-  patientPhone: string;
-  patientAge: number;
-  patientGender: string;
-  homeAddress: string;
-  pincode: string;
-  city: string;
-  date: string;
-  timeSlot: string;
-  status: string;
-  emailSent: boolean | null;
-  createdAt: string;
-  raw: Raw;
-}
-
-function normalizeDiagnosticBooking(item: unknown): AdminDiagnosticBooking {
-  const raw = asRaw(item);
-  return {
-    id: firstStr(raw.booking_id, raw.bookingId, raw.id),
-    testId: firstStr(raw.test_id, raw.testId),
-    testName: firstStr(raw.test_name, raw.testName),
-    price: num(raw.price),
-    collectionMethod: firstStr(raw.collection_method, raw.collectionMethod),
-    patientName: firstStr(raw.patient_name, raw.patientName),
-    patientEmail: firstStr(raw.patient_email, raw.patientEmail),
-    patientPhone: firstStr(raw.patient_phone, raw.patientPhone),
-    patientAge: num(raw.patient_age ?? raw.patientAge),
-    patientGender: firstStr(raw.patient_gender, raw.patientGender),
-    homeAddress: firstStr(raw.home_address, raw.homeAddress),
-    pincode: firstStr(raw.pincode),
-    city: firstStr(raw.city),
-    date: firstStr(raw.booking_date, raw.date),
-    timeSlot: firstStr(raw.time_slot, raw.timeSlot),
-    status: firstStr(raw.status, 'pending').toLowerCase(),
-    emailSent: raw.email_sent === undefined && raw.emailSent === undefined ? null : bool(raw.email_sent ?? raw.emailSent),
-    createdAt: firstStr(raw.created_at, raw.createdAt),
-    raw,
-  };
-}
-
-export interface AdminTest {
-  id: string;
-  name: string;
-  category: string;
-  tagline: string;
-  description: string;
-  price: number;
-  originalPrice: number;
-  b2bPrice: number;
-  avinyaSubsidy: string;
-  testsIncluded: string[];
-  preparation: string;
-  reportTurnaround: string;
-  sampleType: string;
-  icon: string;
-  homeCollection: boolean;
-  centreVisit: boolean;
-  isPriority: boolean;
-  badge: string;
-  raw: Raw;
-}
-
-function parseIncluded(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map((item) => String(item)).filter(Boolean);
-  if (typeof value === 'string' && value.trim()) {
-    try {
-      const parsed = JSON.parse(value);
-      if (Array.isArray(parsed)) return parsed.map((item) => String(item)).filter(Boolean);
-    } catch {
-      return value
-        .split(/\r?\n|;/)
-        .map((item) => item.trim())
-        .filter(Boolean);
-    }
-  }
-  return [];
-}
-
-function normalizeTest(item: unknown): AdminTest {
-  const raw = asRaw(item);
-  return {
-    id: firstStr(raw.test_id, raw.testId, raw.id),
-    name: firstStr(raw.name),
-    category: firstStr(raw.category, 'Diagnostic tests'),
-    tagline: firstStr(raw.tagline),
-    description: firstStr(raw.description),
-    price: num(raw.price),
-    originalPrice: num(raw.original_price ?? raw.originalPrice),
-    b2bPrice: num(raw.b2b_price ?? raw.b2bPrice),
-    avinyaSubsidy: firstStr(raw.avinya_subsidy, raw.avinyaSubsidy),
-    testsIncluded: parseIncluded(raw.tests_included ?? raw.testsIncluded),
-    preparation: firstStr(raw.preparation),
-    reportTurnaround: firstStr(raw.report_turnaround, raw.reportTurnaround),
-    sampleType: firstStr(raw.sample_type, raw.sampleType),
-    icon: firstStr(raw.icon, '🧪'),
-    homeCollection: bool(raw.home_collection ?? raw.homeCollection),
-    centreVisit: bool(raw.centre_visit ?? raw.centreVisit),
-    isPriority: bool(raw.is_priority ?? raw.isPriority),
-    badge: firstStr(raw.badge),
-    raw,
-  };
-}
-
 export interface AdminGallery {
   id: string;
   title: string;
@@ -430,11 +320,9 @@ function normalizeActivityLog(item: unknown): AdminActivityLog {
 
 export interface AdminDataset {
   formSubmissions: AdminSubmission[];
-  diagnosticBookings: AdminDiagnosticBooking[];
   doctorBookings: Raw[];
   emailLogs: AdminEmailLog[];
   activityLogs: AdminActivityLog[];
-  testsCatalog: AdminTest[];
   usersCatalog: AdminUser[];
   galleriesCatalog: AdminGallery[];
   campaignsCatalog: Raw[];
@@ -444,10 +332,8 @@ export interface AdminDataset {
 export interface AdminAnalytics {
   totalFormSubmissions?: number;
   totalDoctorBookings?: number;
-  totalDiagnosticBookings?: number;
   totalEmailLogs?: number;
   totalActivityLogs?: number;
-  totalDiagnosticTests?: number;
   totalUsers?: number;
   totalGalleries?: number;
   totalCrowdfundingCampaigns?: number;
@@ -490,11 +376,9 @@ export async function fetchAdminData(token: string): Promise<AdminOverview> {
     analytics: asRaw(json.analytics) as AdminAnalytics,
     data: {
       formSubmissions: arr(data.formSubmissions).map(normalizeSubmission),
-      diagnosticBookings: arr(data.diagnosticBookings).map(normalizeDiagnosticBooking),
       doctorBookings: arr(data.doctorBookings).map(asRaw),
       emailLogs: arr(data.emailLogs).map(normalizeEmailLog),
       activityLogs: arr(data.activityLogs).map(normalizeActivityLog),
-      testsCatalog: arr(data.diagnosticTestsCatalog).map(normalizeTest),
       usersCatalog: arr(data.usersCatalog).map(normalizeUser),
       galleriesCatalog: arr(data.galleriesCatalog).map(normalizeGallery),
       campaignsCatalog: arr(data.crowdfundingCatalog).map(asRaw),
@@ -511,7 +395,6 @@ export async function adminDataAction(
   return postJson('/api/admin-data.php', { action, ...payload }, token);
 }
 
-export const DIAGNOSTIC_BOOKING_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled', 'rescheduled'] as const;
 
 export const DONATION_PAYMENT_STATUSES = ['PENDING', 'CONFIRMED', 'PAID', 'FAILED'] as const;
 

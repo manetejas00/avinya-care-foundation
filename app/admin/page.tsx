@@ -6,7 +6,6 @@ import {
   ArrowRight,
   CircleAlert,
   FileText,
-  FlaskConical,
   Images,
   Inbox,
   IndianRupee,
@@ -115,7 +114,7 @@ export default function AdminDashboardPage() {
   ];
 
   const secondaryStats = [
-    { label: 'Catalogue tests', value: String(analytics.totalDiagnosticTests ?? data.testsCatalog.length), href: '/admin/tests', icon: FlaskConical },
+    { label: 'Email log records', value: String(analytics.totalEmailLogs ?? data.emailLogs.length), href: '/admin/logs', icon: FileText },
     { label: 'Gallery items', value: String(analytics.totalGalleries ?? data.galleriesCatalog.length), href: '/admin/gallery', icon: Images },
     { label: 'Users', value: String(analytics.totalUsers ?? data.usersCatalog.length), href: '/admin/users', icon: Users },
   ];

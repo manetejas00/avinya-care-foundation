@@ -25,7 +25,7 @@ export interface HomeService {
 export const HERO = {
   eyebrow: 'AvinyaCareFoundation',
   title: 'No one should face a health crisis alone.',
-  intro: 'Healthcare information, care navigation and community support in Vasai–Virar and Mumbai.',
+  intro: 'Cancer awareness, early-screening support and care navigation for families in Vasai–Virar and Mumbai.',
   poster: '/assets/optimized/hero-poster-1280.webp',
   videoDesktop: '/assets/hero-video.mp4',
   videoMobile: '/assets/hero-video-mobile.mp4',
@@ -121,7 +121,7 @@ export const WHY_IT_MATTERS = {
   eyebrow: 'Why it matters',
   title: 'Early detection saves more than lives.',
   intro:
-    'Appropriate screening can help identify some conditions earlier. Diagnostic evaluation investigates symptoms or abnormal results; monitoring follows an existing condition. A qualified clinician should guide testing and follow-up.',
+    'Appropriate screening can help identify some cancers earlier. A qualified clinician should guide testing, diagnosis and follow-up; a screening result is not a diagnosis.',
   cards: [
     {
       tag: 'Clinician-led',
@@ -155,25 +155,24 @@ export const HEALTH_CONNECT: HomeService[] = [
       'Dedicated patient advocate for hospital visits',
     ],
     primary: { label: 'Get medical help', modal: 'support' },
-    secondary: { label: 'View screening panel', href: '/test/test-comprehensive-cancer-biomarker' },
+    secondary: { label: 'Explore services', href: '/services' },
     icon: 'stethoscope',
   },
   {
-    key: 'biomarker',
-    badge: 'Tumor marker testing',
+    key: 'awareness',
+    badge: 'Cancer awareness',
     badgeTone: 'orange',
-    title: 'Cancer Biomarker Panel',
+    title: 'Cancer Awareness & Screening Camps',
     description:
-      'Clinician-directed tumor marker testing. These blood tests do not reliably screen everyone for cancer and cannot diagnose or exclude cancer on their own. Confirm collection availability before booking.',
+      'Community cancer-awareness sessions and early-screening camp enquiries across Vasai–Virar and Mumbai. A screening result is not a diagnosis and needs clinical follow-up.',
     points: [
-      'Discuss appropriate marker testing with your clinician',
-      'Confirm home collection availability and charges',
-      'Ask who will interpret your report and arrange follow-up',
+      'Community cancer-awareness sessions',
+      'Early-screening camp enquiries',
+      'Guidance on discussing results with a clinician',
     ],
-    primary: { label: 'Book diagnostic test', href: '/test/test-comprehensive-cancer-biomarker' },
-    secondary: { label: 'View screening guide', modal: 'guide', topic: 'Early Screening' },
-    icon: 'microscope',
-    featured: true,
+    primary: { label: 'Ask about a camp', modal: 'support' },
+    secondary: { label: 'View awareness toolkit', modal: 'guide', topic: 'Health Awareness Toolkit' },
+    icon: 'sun',
   },
   {
     key: 'crowdfunding',
@@ -225,7 +224,7 @@ export const COMMUNITY_VOICES = {
     },
     {
       quote:
-        'Building a reliable bridge between underserved communities and essential clinical diagnostics and treatment.',
+        'Building a reliable bridge between underserved communities and essential cancer screening, clinical care and treatment.',
       author: 'Clinical Advisory',
       role: 'Medical Care Network',
     },
@@ -242,7 +241,7 @@ export const GET_INVOLVED = {
       tag: 'Direct impact',
       title: 'Make a difference',
       description:
-        'Fund early diagnostic screening camps, dialysis assistance, cataract surgeries, and patient care packages.',
+        'Fund cancer-awareness and early-screening camps, dialysis assistance, cataract surgeries, and patient care packages.',
       payPills: ['₹ INR', 'UPI', 'GPay', 'PhonePe', 'Net banking', 'Receipt enquiries'],
       action: { label: 'Make a difference', modal: 'donate' as const, amount: 1000 },
     },
@@ -257,7 +256,7 @@ export const GET_INVOLVED = {
       tag: 'Corporate & CSR',
       title: 'Partner with us',
       description:
-        'Sponsor diagnostic labs, mobile screening vans, and regional community healthcare initiatives.',
+        'Sponsor cancer-awareness camps, mobile screening vans, and regional community healthcare initiatives.',
       action: { label: 'CSR partnership', modal: 'csr' as const },
     },
   ],
@@ -265,7 +264,7 @@ export const GET_INVOLVED = {
 
 export const CONTACT_PURPOSES = [
   'Patient & treatment navigation',
-  'Book cancer biomarker / diagnostic test',
+  'Cancer awareness / screening camp enquiry',
   'Request medical crowdfunding aid',
   'Organize community screening / blood camp',
   'Volunteer with us',

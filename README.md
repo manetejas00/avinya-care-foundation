@@ -2,7 +2,7 @@
 
 AvinyaCareFoundation is a healthcare-awareness and community-support website built with a **Next.js (App Router) static export frontend**, an **admin panel at `/admin`**, a **PHP API for Hostinger shared hosting**, and a compatible **Node.js API adapter for local development**.
 
-Avinya Care Foundation helps people in Vasai–Virar and Mumbai with healthcare information, care navigation, diagnostic test enquiries, community support and project contribution enquiries. **No one should face a health crisis alone.**
+Avinya Care Foundation is a cancer-focused NGO helping people in Vasai–Virar and Mumbai with cancer awareness, early-screening support, care navigation, patient assistance and community support. **No one should face a health crisis alone.**
 
 ## Website pages
 
@@ -12,7 +12,6 @@ Avinya Care Foundation helps people in Vasai–Virar and Mumbai with healthcare 
 - `/news` — external health & oncology news reading section
 - `/stories` — patient & caregiver stories and how to request support
 - `/contact` — contact details and enquiry form
-- `/test/<id>` — individual diagnostic test detail pages (static export; `/test/view` fallback for ids added later). The retired catalogue URLs `/diagnostic-tests`, `/doctors` and `/diagnostics` 301-redirect to `/`.
 - `/donate` — guided donation journey (cause, amount, donor details, UPI payment reference, review, confirmation with downloadable acknowledgement)
 - `/crowdfunding` — project proposals, contribution calculator, FAQ
 - `/gallery` — community work gallery with lightbox
@@ -27,7 +26,6 @@ The operational admin panel is part of the Next.js app (noindex, excluded from t
 - `/admin/login` — email/username + password sign-in, remember me, forgot-password request, forced password change for temporary passwords
 - `/admin` — overview dashboard (verified donations, pending payment verification, form submissions, catalogue counts, recent activity)
 - `/admin/submissions` — all website form submissions with type filters, search, detail view, donation payment verification (admin) and two-step delete (admin/manager)
-- `/admin/tests` — diagnostic test catalogue create/edit/delete (admin)
 - `/admin/gallery` — publish toggle, reorder and delete gallery media (admin/manager)
 - `/admin/users` — user directory with account deactivation (admin)
 - `/admin/settings` — public organization/contact settings (admin)

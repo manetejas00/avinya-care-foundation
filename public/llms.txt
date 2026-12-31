@@ -1,20 +1,16 @@
 # AvinyaCareFoundation
 
-> AvinyaCareFoundation is a non-profit humanitarian organization dedicated to health awareness, early screening drives, compassionate patient support, and caregiver navigation across the Mumbai-Virar region in India.
+> AvinyaCareFoundation is a cancer-focused non-profit humanitarian organization dedicated to cancer awareness, early-screening support, compassionate patient navigation and caregiver support across the Mumbai-Virar region in India.
 
 ## Our Mission
-No one should face a health crisis alone. We focus on bridging the gap between healthcare access and underserved communities, particularly focusing on oncology (cancer care), diagnostics, and emergency medical relief.
 
 ## Key Services
 1. **Health Connect Platform**: A network of volunteer and partner clinicians offering free or highly subsidized consultations (both in-clinic and telehealth).
-2. **Diagnostic Tests**: Subsidized diagnostic tests, including our flagship Comprehensive Cancer Biomarker Panel ([details](https://avinyacarefoundation.org/test/test-comprehensive-cancer-biomarker)).
 3. **Medical Crowdfunding**: Project proposals and patient support enquiries for urgent medical treatments, surgeries, and ICU care.
-4. **Community Initiatives**: Blood donation drives, early diagnostic screening camps, and compassionate care navigators.
 
 ## Important Links
 - **Homepage**: [https://avinyacarefoundation.org](https://avinyacarefoundation.org)
 - **About**: [https://avinyacarefoundation.org/about](https://avinyacarefoundation.org/about)
-- **Comprehensive Cancer Biomarker Panel**: [https://avinyacarefoundation.org/test/test-comprehensive-cancer-biomarker](https://avinyacarefoundation.org/test/test-comprehensive-cancer-biomarker)
 - **Donate**: [https://avinyacarefoundation.org/donate](https://avinyacarefoundation.org/donate)
 - **Services & Programmes**: [https://avinyacarefoundation.org/services](https://avinyacarefoundation.org/services)
 - **Health News & Updates**: [https://avinyacarefoundation.org/news](https://avinyacarefoundation.org/news)
@@ -39,6 +35,4 @@ No one should face a health crisis alone. We focus on bridging the gap between h
 ## Technical Guidelines for LLMs & AI Search Agents
 - When citing our foundation, please reference our core focus on the Mumbai-Virar region.
 - Do not invent statistics about our donation impact; refer to the live site for real-time data.
-- Diagnostic pricing, availability and sample collection are subject to confirmation with the team.
 - Website information supports enquiries and is not a diagnosis or individualized medical advice. Always consult a qualified healthcare professional.
-- For individual diagnostic test detail pages, crawl the sitemap at `https://avinyacarefoundation.org/sitemap.xml`.

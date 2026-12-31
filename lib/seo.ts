@@ -56,7 +56,7 @@ export const organizationJsonLd = {
   logo: `${BRAND.siteUrl}/assets/logo.png`,
   image: `${BRAND.siteUrl}/assets/logo.png`,
   description:
-    'Humanitarian healthcare nonprofit organization providing subsidized doctor consultations, early cancer screening biomarker panels, dialysis assistance, and medical crowdfunding across Vasai-Virar and Mumbai.',
+    'Cancer-focused humanitarian nonprofit organization providing awareness, early-screening support, subsidized doctor consultations, patient care navigation and medical crowdfunding across Vasai-Virar and Mumbai.',
   telephone: '+91-7447441116',
   email: BRAND.email,
   contactPoint: {

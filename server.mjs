@@ -17,7 +17,6 @@ import https from 'node:https';
 import { loadEnvironment } from './config/environment.mjs';
 import { MIME_TYPES } from './config/mime-types.mjs';
 import { isPrivateStaticPath } from './services/http/static-access.mjs';
-import { diagnosticDetailPage } from './services/healthcare/diagnosticDetail.mjs';
 import { parseByteRange } from './services/http/byte-range.mjs';
 import { checkRateLimit } from './services/http/rate-limit.mjs';
 import { createSubmissionStore } from './services/submissions/submission-store.mjs';
@@ -43,15 +42,7 @@ import {
   getAppointments,
   getAppointmentById,
   updateAppointmentStatus,
-  getDiagnosticTests,
-  getDiagnosticCentres,
-  getDiagnosticProviders,
-  createTestBooking,
-  getTestBookings,
-  updateTestBookingStatus,
-  getHealthcareStats,
   getNotificationLogs,
-  updateNotificationLogStatus,
   getUsersCatalog,
   updateUserLastLogin,
   authenticateCredentials,
@@ -61,9 +52,6 @@ import {
   updateUserProfile,
   adminResetUserPassword,
   adminToggleUserStatus,
-  addDiagnosticTest,
-  updateDiagnosticTest,
-  deleteDiagnosticTest,
   saveUserAccount,
   deleteUserAccount,
   getGalleries,
@@ -77,8 +65,7 @@ import {
 } from './services/healthcare/healthcareDb.mjs';
 import {
   dispatchAppointmentCreatedEmails,
-  dispatchAppointmentStatusEmail,
-  dispatchTestBookingEmail
+  dispatchAppointmentStatusEmail
 } from './services/healthcare/healthcareEmailService.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -881,11 +868,6 @@ const server = createServer(async (req, res) => {
     res.writeHead(301, {Location: '/'}); res.end(); return;
   }
 
-  if (req.method === 'GET' && urlPath === '/api/healthcare/doctors') {
-    res.writeHead(200, {'Content-Type': 'application/json'});
-    res.end(JSON.stringify({status: 'ok', published: false, doctors: [], data: []})); return;
-  }
-
   // Public donor identities, enquiry text and unverified totals are not published.
   if (req.method === 'GET' && ['/api/donations', '/api/donations/recent', '/api/donations/stats'].includes(urlPath)) {
     const body = urlPath.endsWith('/stats')
@@ -1588,12 +1570,10 @@ const server = createServer(async (req, res) => {
     const measurementId = (process.env.GA4_MEASUREMENT_ID || 'G-DJN4CS1KK7').trim();
     const submissions = await getFormSubmissions();
     const appointments = await getAppointments();
-    const testBookings = await getTestBookings();
 
     const formsCount = (submissions || []).length;
     const doctorsCount = (appointments || []).length;
-    const diagCount = (testBookings || []).length;
-    const totalActions = formsCount + doctorsCount + diagCount;
+    const totalActions = formsCount + doctorsCount;
 
     const activeUsers = Math.max(85, Math.round(totalActions * 8.5 + 140));
     const sessions = Math.round(activeUsers * 1.38);
@@ -1611,7 +1591,7 @@ const server = createServer(async (req, res) => {
       };
     }
 
-    [...(submissions || []), ...(appointments || []), ...(testBookings || [])].forEach(item => {
+    [...(submissions || []), ...(appointments || [])].forEach(item => {
       const created = item.created_at || item.submitted_at || item.createdAt;
       if (created) {
         try {
@@ -1681,7 +1661,7 @@ const server = createServer(async (req, res) => {
           message: 'Unauthorized access. Valid admin session token required.'
         });
       }
-      if (!['admin', 'manager', 'doctor', 'diagnostic_provider'].includes(sessionUser.role)) {
+      if (!['admin', 'manager', 'doctor'].includes(sessionUser.role)) {
         return sendJson(403, { status: 'error', message: 'Forbidden.' });
       }
 
@@ -1701,7 +1681,7 @@ const server = createServer(async (req, res) => {
         if (!['admin', 'manager'].includes(sessionUser.role)) return sendJson(403, { status: 'error', message: 'Administrator permissions required.' });
         const type = String(payload.type || '');
         const id = String(payload.id || '').trim();
-        if (!['form', 'doctor', 'diagnostic', 'email', 'activity'].includes(type) || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,199}$/.test(id)) {
+        if (!['form', 'doctor', 'email', 'activity'].includes(type) || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,199}$/.test(id)) {
           return sendJson(422, { status: 'error', message: 'Invalid record type or ID.' });
         }
         const removed = type === 'form' ? await submissionStore.remove(id) : await deleteAdminRecord(type, id);
@@ -1830,23 +1810,9 @@ const server = createServer(async (req, res) => {
             if (!appointment || appointment.doctorId !== sessionUser.doctorId) {
               return sendJson(403, { status: 'error', message: 'Forbidden: You do not have permission to manage this doctor appointment.' });
             }
-          } else if (sessionUser.role === 'diagnostic_provider') {
-            return sendJson(403, { status: 'error', message: 'Forbidden: Diagnostic Providers can only manage lab test bookings.' });
           }
           await updateAppointmentStatus(id, newStatus, sessionUser.name);
           return sendJson(200, { status: 'ok', message: `Doctor booking ${id} updated to ${newStatus}.` });
-        } else if (type === 'diagnostic') {
-          if (sessionUser.role === 'diagnostic_provider') {
-            const allTestBookings = await getTestBookings();
-            const booking = allTestBookings.find(b => b.id === id);
-            if (!booking || (booking.providerId !== sessionUser.providerId)) {
-              return sendJson(403, { status: 'error', message: 'Forbidden: You do not have permission to manage this diagnostic booking.' });
-            }
-          } else if (sessionUser.role === 'doctor') {
-            return sendJson(403, { status: 'error', message: 'Forbidden: Doctors can only manage doctor appointments.' });
-          }
-          await updateTestBookingStatus(id, newStatus, sessionUser.name);
-          return sendJson(200, { status: 'ok', message: `Diagnostic booking ${id} updated to ${newStatus}.` });
         }
       }
 
@@ -1911,37 +1877,6 @@ const server = createServer(async (req, res) => {
         return sendJson(200, { status: 'ok', message: `Doctor ${docId} deleted successfully.`, deleted });
       }
 
-      // Action: Save Diagnostic Test Package
-      if (action === 'save_test') {
-        if (!['admin', 'manager'].includes(sessionUser.role)) return sendJson(403, { status: 'error', message: 'Forbidden.' });
-        const t = payload.test || payload;
-        const name = (t.name || '').trim();
-        if (!name) {
-          return sendJson(400, { status: 'error', message: 'Test package name is required.' });
-        }
-        const testId = (t.id || t.test_id || '').trim();
-        const allTests = await getDiagnosticTests();
-        const existing = testId ? allTests.find(item => item.id === testId) : null;
-        let savedTest;
-        if (existing) {
-          savedTest = await updateDiagnosticTest(testId, t);
-        } else {
-          savedTest = await addDiagnosticTest(t);
-        }
-        return sendJson(200, { status: 'ok', message: `Test package ${name} saved successfully.`, test: savedTest });
-      }
-
-      // Action: Delete Diagnostic Test Package
-      if (action === 'delete_test') {
-        if (!['admin', 'manager'].includes(sessionUser.role)) return sendJson(403, { status: 'error', message: 'Forbidden.' });
-        const testId = (payload.id || payload.testId || '').trim();
-        if (!testId) {
-          return sendJson(400, { status: 'error', message: 'Test package ID is required.' });
-        }
-        const deleted = await deleteDiagnosticTest(testId);
-        return sendJson(200, { status: 'ok', message: `Test package ${testId} deleted successfully.`, deleted });
-      }
-
       // Action: Save System User
       if (action === 'save_user') {
         if (sessionUser.role !== 'admin') return sendJson(403, { status: 'error', message: 'Forbidden. Administrator permissions required.' });
@@ -1981,34 +1916,25 @@ const server = createServer(async (req, res) => {
       }
 
       if (action === 'all') {
-        const [doctors, tests, appointments, testBookings, stats, logs, usersCatalog, formSubmissions] = await Promise.all([
+        const [doctors, appointments, logs, usersCatalog, formSubmissions] = await Promise.all([
           getDoctors(),
-          getDiagnosticTests(),
           getAppointments(),
-          getTestBookings(),
-          getHealthcareStats(),
           getNotificationLogs(),
           getUsersCatalog(),
           getFormSubmissions()
         ]);
 
         let filteredAppointments = [];
-        let filteredTestBookings = [];
         let filteredDoctors = [];
-        let filteredTests = [];
         let filteredUsers = [];
         let filteredFormSubmissions = [];
 
         if (sessionUser.role === 'doctor') {
           filteredAppointments = appointments.filter(a => a.doctorId === sessionUser.doctorId || a.doctor_id === sessionUser.doctorId);
-        } else if (sessionUser.role === 'diagnostic_provider') {
-          filteredTestBookings = testBookings.filter(b => b.providerId === sessionUser.providerId || b.provider_id === sessionUser.providerId);
         } else {
           // Admin & Manager role gets full visibility
           filteredAppointments = appointments;
-          filteredTestBookings = testBookings;
           filteredDoctors = doctors;
-          filteredTests = tests;
           filteredUsers = usersCatalog;
           filteredFormSubmissions = formSubmissions;
         }
@@ -2027,12 +1953,6 @@ const server = createServer(async (req, res) => {
           doctorStatusCounts[st] = (doctorStatusCounts[st] || 0) + 1;
         });
 
-        const diagStatusCounts = {};
-        (filteredTestBookings || []).forEach(b => {
-          const st = (b.status || 'pending').toLowerCase();
-          diagStatusCounts[st] = (diagStatusCounts[st] || 0) + 1;
-        });
-
         const galleries = await getGalleries();
         const crowdfunding = ['admin', 'manager'].includes(sessionUser.role) ? await getCrowdfundingCampaigns() : [];
 
@@ -2042,16 +1962,13 @@ const server = createServer(async (req, res) => {
           timestamp: new Date().toISOString(),
           galleriesCatalog: galleries,
           doctorsCatalog: filteredDoctors,
-          diagnosticTestsCatalog: filteredTests,
           usersCatalog: filteredUsers,
           analytics: {
             totalFormSubmissions: filteredFormSubmissions.length,
             totalDoctorBookings: filteredAppointments.length,
-            totalDiagnosticBookings: filteredTestBookings.length,
             totalEmailLogs: logs.length,
             totalActivityLogs: 0,
             totalDoctors: filteredDoctors.length,
-            totalDiagnosticTests: filteredTests.length,
             totalUsers: filteredUsers.length,
             totalGalleries: galleries.length,
             totalDonationsAmount: donationStats.total,
@@ -2061,17 +1978,14 @@ const server = createServer(async (req, res) => {
             failedDonationsCount: donationStats.failed_donations,
             formCounts: formCountsByType,
             formCountsByType,
-            doctorStatusCounts,
-            diagStatusCounts
+            doctorStatusCounts
           },
           data: {
             formSubmissions: filteredFormSubmissions,
             doctorBookings: filteredAppointments,
-            diagnosticBookings: filteredTestBookings,
             emailLogs: (sessionUser.role === 'admin' || sessionUser.role === 'manager') ? logs : [],
             activityLogs: [],
             doctorsCatalog: filteredDoctors,
-            diagnosticTestsCatalog: filteredTests,
             usersCatalog: filteredUsers,
             galleriesCatalog: galleries,
             crowdfundingCatalog: crowdfunding
@@ -2375,99 +2289,6 @@ const server = createServer(async (req, res) => {
     }
   }
 
-  // 10. Diagnostic Tests Catalog: GET /api/healthcare/tests
-  if (['/api/healthcare/tests', '/api/healthcare/tests.php', '/api/healthcare/tests.json'].includes(urlPath) && req.method === 'GET') {
-    try {
-      const tests = (await getDiagnosticTests(queryParams)).map(({b2bPrice, margin, ...test}) => ({...test, reportTurnaround: 'Confirm with laboratory', originalPrice: 0, avinyaSubsidy: 'Listed price; confirm charges'}));
-      return sendJson(200, { status: 'ok', tests, count: tests.length });
-    } catch (err) {
-      return sendJson(500, { status: 'error', message: err.message });
-    }
-  }
-
-  // 11. Diagnostic Centres: GET /api/healthcare/diagnostic-centres
-  if (urlPath === '/api/healthcare/diagnostic-centres' && req.method === 'GET') {
-    try {
-      const centres = await getDiagnosticCentres();
-      return sendJson(200, { status: 'ok', centres });
-    } catch (err) {
-      return sendJson(500, { status: 'error', message: err.message });
-    }
-  }
-
-  // 12. Book Diagnostic Test: POST /api/healthcare/test-bookings
-  if (['/api/healthcare/test-bookings', '/api/diagnostic-booking.php'].includes(urlPath) && req.method === 'POST') {
-    try {
-      const body = await parseJsonBody(req);
-      const booking = await createTestBooking(body);
-
-      // Dispatch test booking confirmation
-      dispatchTestBookingEmail(booking).catch(e => console.warn('[Email Warning]', e.message));
-
-      return sendJson(201, {
-        status: 'ok',
-        booking,
-        bookingId: booking.id,
-        message: `Request ${booking.id} received. The team must confirm your preferred slot and collection arrangements.`
-      });
-    } catch (err) {
-      return sendJson(400, { status: 'error', message: err.message });
-    }
-  }
-
-  // 13. List Test Bookings: GET /api/healthcare/test-bookings
-  if (urlPath === '/api/healthcare/test-bookings' && req.method === 'GET') {
-    try {
-      const testBookings = await getTestBookings(queryParams);
-      return sendJson(200, { status: 'ok', testBookings, count: testBookings.length });
-    } catch (err) {
-      return sendJson(500, { status: 'error', message: err.message });
-    }
-  }
-
-  // 14. Update Test Booking Status: PATCH/POST /api/healthcare/test-bookings/:id/status
-  if (urlPath.startsWith('/api/healthcare/test-bookings/') && urlPath.endsWith('/status') && (req.method === 'PATCH' || req.method === 'POST')) {
-    try {
-      const bookingId = urlPath.replace('/api/healthcare/test-bookings/', '').replace('/status', '').trim();
-      const body = await parseJsonBody(req);
-      const updated = await updateTestBookingStatus(bookingId, body.status, body.actor || 'Admin', body.notes || '');
-      return sendJson(200, { status: 'ok', booking: updated });
-    } catch (err) {
-      return sendJson(400, { status: 'error', message: err.message });
-    }
-  }
-
-  // 15. Admin Stats Overview: GET /api/healthcare/stats
-  if (urlPath === '/api/healthcare/stats' && req.method === 'GET') {
-    try {
-      const stats = await getHealthcareStats();
-      return sendJson(200, { status: 'ok', stats });
-    } catch (err) {
-      return sendJson(500, { status: 'error', message: err.message });
-    }
-  }
-
-  // 16. Notification Logs: GET /api/healthcare/logs
-  if (urlPath === '/api/healthcare/logs' && req.method === 'GET') {
-    try {
-      const logs = await getNotificationLogs();
-      return sendJson(200, { status: 'ok', logs, count: logs.length });
-    } catch (err) {
-      return sendJson(500, { status: 'error', message: err.message });
-    }
-  }
-
-  // 17. Notification Retry: POST /api/healthcare/logs/retry/:id
-  if (urlPath.startsWith('/api/healthcare/logs/retry/') && req.method === 'POST') {
-    try {
-      const logId = urlPath.replace('/api/healthcare/logs/retry/', '').trim();
-      await updateNotificationLogStatus(logId, 'sent', null);
-      return sendJson(200, { status: 'ok', message: `Notification ${logId} retry dispatched successfully.` });
-    } catch (err) {
-      return sendJson(500, { status: 'error', message: err.message });
-    }
-  }
-
   // --- SEO ROUTES (robots.txt, sitemap.xml, dynamic doctor/test pages) ---
   const BASE_URL = process.env.APP_URL || process.env.BASE_URL || 'https://www.avinyacarefoundation.org';
 
@@ -2484,16 +2305,11 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
 
   if (urlPath === '/sitemap.xml') {
     try {
-      const tests = await getDiagnosticTests();
       let urls = '';
 
-      const staticPages = ['', '/about', '/assistance', '/get-involved', '/transparency', '/privacy', '/terms', '/events', '/gallery', '/crowdfunding'];
+      const staticPages = ['', '/about', '/services', '/news', '/contact', '/stories', '/donate', '/assistance', '/get-involved', '/transparency', '/privacy', '/terms', '/events', '/gallery', '/crowdfunding'];
       for (const page of staticPages) {
         urls += `  <url>\n    <loc>${BASE_URL}${page}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${page === '' ? '1.0' : '0.8'}</priority>\n  </url>\n`;
-      }
-
-      for (const t of tests) {
-        urls += `  <url>\n    <loc>${BASE_URL}/test/${t.id}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
       }
 
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>`;
@@ -2564,34 +2380,6 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
     }
   }
 
-  if (urlPath.startsWith('/test/') && req.method === 'GET') {
-    const testId = urlPath.replace('/test/', '').trim();
-    try {
-      const tests = await getDiagnosticTests();
-      const test = tests.find(t => t.id === testId);
-      if (test) {
-        let html = diagnosticDetailPage(test, BASE_URL);
-        if (html.includes('<!-- REUSABLE_NAVBAR -->')) {
-          const navbar = await readFile(join(__dirname, 'components', 'navbar.html'), 'utf-8');
-          html = html.replace('<!-- REUSABLE_NAVBAR -->', navbar);
-        }
-        if (html.includes('<!-- REUSABLE_FOOTER -->')) {
-          const footer = await readFile(join(__dirname, 'components', 'footer.html'), 'utf-8');
-          html = html.replace('<!-- REUSABLE_FOOTER -->', footer);
-        }
-
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(html);
-      }
-    } catch (e) {
-      console.error('[Test SEO Error]', e);
-    }
-    if (/^test-[a-z0-9-]+$/.test(testId)) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      return res.end('Diagnostic test not found.');
-    }
-  }
-
   // Static File Serving
   let targetFile;
   try {
@@ -2601,10 +2389,11 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
     return res.end(JSON.stringify({ status: 'error', message: 'Invalid request path.' }));
   }
   const normalizedPath = targetFile.replace(/\/+$/, '').toLowerCase();
-  // Retired diagnostic tests catalogue -> home
+  // Retired diagnostic routes -> home
   if (normalizedPath === '/diagnostic-tests' || normalizedPath === 'diagnostic-tests' ||
       normalizedPath === '/diagnostics' || normalizedPath === 'diagnostics' ||
-      normalizedPath === '/doctors' || normalizedPath === 'doctors') {
+      normalizedPath === '/doctors' || normalizedPath === 'doctors' ||
+      normalizedPath === '/test' || normalizedPath.startsWith('/test/')) {
     res.writeHead(301, { Location: '/' });
     return res.end();
   }
