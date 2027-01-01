@@ -114,5 +114,6 @@ test('admin panel is wired to the existing admin APIs', async () => {
   assert.match(client, /\/api\/admin-auth\.php/);
   assert.match(client, /\/api\/admin-data\.php/);
   const htaccess = await readFile(new URL('../.htaccess', import.meta.url), 'utf8');
-  assert.doesNotMatch(htaccess, /RewriteRule \^admin/);
+  assert.doesNotMatch(htaccess, /RewriteRule \^admin\/\(\[A-Za-z0-9_-\]\+\)\/\?\$ \$1\.html/);
+  assert.match(htaccess, /RewriteRule \^admin\/\(\[A-Za-z0-9_-\]\+\)\/\?\$ admin\/\$1\.html/);
 });
