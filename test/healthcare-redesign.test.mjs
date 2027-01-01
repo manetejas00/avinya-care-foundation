@@ -145,3 +145,78 @@ test('footer and bridge interconnect to Avinya Diagnostics routes', async () => 
   assert.match(footer, /diagnosticsUrl\('\/eye-care'\)/);
   assert.match(footer, /diagnosticsUrl\('\/insurance'\)/);
 });
+
+test('shared SEO uses a real site image and local, non-emergency contact metadata', async () => {
+  const seo = await read('lib/seo.ts');
+  assert.doesNotMatch(seo, /previewImage|instagram\.com/);
+  assert.match(seo, /return `\$\{BRAND\.siteUrl\}\/assets\/logo\.png`/);
+  assert.doesNotMatch(seo, /emergency helpline/);
+  assert.match(seo, /contactType: 'customer support'/);
+  const pointBlock = seo.slice(seo.indexOf('contactPoint:'), seo.indexOf('areaServed: ['));
+  assert.doesNotMatch(pointBlock, /'India'/);
+  assert.equal(await exists('public/assets/logo.png'), true, 'ogImage asset must exist in public/');
+  const campViewLayout = await read('app/(site)/camps/view/layout.tsx');
+  assert.match(campViewLayout, /export const metadata: Metadata = pageMeta\(/);
+  assert.match(campViewLayout, /path: '\/camps\/view'/);
+});
+
+test('donate and crowdfunding hero sections use the light theme', async () => {
+  for (const rel of ['app/(site)/donate/page.tsx', 'app/(site)/crowdfunding/page.tsx']) {
+    const source = await read(rel);
+    assert.doesNotMatch(source, /on-dark|page-hero|bg-navy-900|text-white\/(?:60|70|80)/);
+  }
+  const css = await read('app/globals.css');
+  assert.doesNotMatch(css, /\.page-hero\s*\{/);
+});
+
+test('diagnostics integration UI uses WhatsApp/enquiry language instead of booking CTAs', async () => {
+  const sources = [
+    'content/integration.ts',
+    'components/site/diagnostics-integration/DiagnosticsCatalogue.tsx',
+    'app/(site)/diagnostic-services/page.tsx',
+  ];
+  for (const rel of sources) {
+    const source = await read(rel);
+    assert.doesNotMatch(source, /\bBook a test\b|\bBook package\b|\bBook on Diagnostics\b|\bbookings\b|\bbefore booking\b/i, rel);
+  }
+  const catalogue = await read('components/site/diagnostics-integration/DiagnosticsCatalogue.tsx');
+  assert.match(catalogue, /Enquire on WhatsApp/);
+  assert.match(catalogue, /waLink\('healthcareAssistance'\)/);
+});
+
+test('camp registration redirects to /camps, not a legacy Google Form', async () => {
+  const campContent = await read('content/camps.ts');
+  assert.doesNotMatch(campContent, /campFormUrl|Google Form/);
+  const brand = await read('content/brand.ts');
+  assert.doesNotMatch(brand, /campFormUrl|docs\.google\.com/);
+  const htaccess = await read('.htaccess');
+  assert.match(htaccess, /\^\(\?:health-camp\|preregistration\)/);
+  assert.doesNotMatch(htaccess, /1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/);
+  const server = await read('server.mjs');
+  assert.doesNotMatch(server, /1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/);
+  const smoke = await read('scripts/live-smoke.mjs');
+  assert.doesNotMatch(smoke, /1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/);
+  assert.match(smoke, /location: `\$\{base\}\/camps`/);
+});
+
+test('docs and env template avoid stale credentials, Health Connect and concrete project IDs', async () => {
+  const envExample = await read('.env.example');
+  assert.doesNotMatch(envExample, /gen-lang-client-|503925019049|appointment_confirmation|u382139760_ngo/);
+  const llms = await read('public/llms.txt');
+  assert.doesNotMatch(llms, /Health Connect|Google Form pre-registration|bookings/i);
+  assert.equal(llms, await read('llms.txt'));
+  const hostinger = await read('docs/HOSTINGER_DEPLOYMENT.md');
+  assert.doesNotMatch(hostinger, /82\.112\.239\.95|u382139760|ssh-ed25519/);
+  const deployment = await read('DEPLOYMENT_GUIDE.md');
+  assert.doesNotMatch(deployment, /LocalAdmin#|admin@localhost\.test/);
+});
+
+test('server.mjs has no legacy SSI partial reads and health API uses the exported rate-limit accessor', async () => {
+  const server = await read('server.mjs');
+  assert.doesNotMatch(server, /navbar\.html|footer\.html|doctors\.html|REUSABLE_NAVBAR|REUSABLE_FOOTER/);
+  assert.match(server, /err\.code !== 'ENOENT'/);
+  assert.doesNotMatch(server, /\brateLimitStore\b/);
+  assert.match(server, /getRateLimitStoreSize/);
+  const rateLimit = await read('services/http/rate-limit.mjs');
+  assert.match(rateLimit, /export function getRateLimitStoreSize/);
+});

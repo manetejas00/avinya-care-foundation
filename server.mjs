@@ -18,7 +18,7 @@ import { loadEnvironment } from './config/environment.mjs';
 import { MIME_TYPES } from './config/mime-types.mjs';
 import { isPrivateStaticPath } from './services/http/static-access.mjs';
 import { parseByteRange } from './services/http/byte-range.mjs';
-import { checkRateLimit } from './services/http/rate-limit.mjs';
+import { checkRateLimit, getRateLimitStoreSize } from './services/http/rate-limit.mjs';
 import { createSubmissionStore } from './services/submissions/submission-store.mjs';
 import { isDonationPledge, calculateDonationStats, formatINR } from './services/donations/donationStats.mjs';
 import { generateFormEmails } from './services/ai/emailGenerator.mjs';
@@ -619,7 +619,7 @@ const server = createServer(async (req, res) => {
 
   let urlPath = req.url.split('?')[0];
   if (/^\/(?:health-camp|preregistration)(?:\.html)?\/?$/i.test(urlPath)) {
-    res.writeHead(302, { Location: 'https://docs.google.com/forms/d/e/1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/viewform', 'Cache-Control': 'no-store' });
+    res.writeHead(301, { Location: '/camps', 'Cache-Control': 'no-store' });
     res.end();
     return;
   }
@@ -680,7 +680,7 @@ const server = createServer(async (req, res) => {
       securityScore: null,
       note: 'No live security score is claimed. Security controls are reviewed and tested separately.',
       protectionFeatures: {
-        rateLimiting: rateLimitStore.size >= 0 ? 'ENABLED' : 'UNKNOWN',
+        rateLimiting: getRateLimitStoreSize() >= 0 ? 'ENABLED' : 'UNKNOWN',
         dataLeakPrevention: 'CONFIGURED',
         xssProtection: 'HEADER-DEPENDENT',
         clickjackingProtection: 'HEADER-DEPENDENT',
@@ -688,7 +688,7 @@ const server = createServer(async (req, res) => {
         directoryIndexing: 'BLOCKED',
         sensitiveFileShield: 'ENABLED'
       },
-      activeRateLimitStoreSize: rateLimitStore.size,
+      activeRateLimitStoreSize: getRateLimitStoreSize(),
       timestamp: getFormattedISTTimestamp()
     }));
     return;
@@ -2400,66 +2400,6 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
     }
   }
 
-  if (urlPath.startsWith('/doctor/') && req.method === 'GET') {
-    const docId = urlPath.replace('/doctor/', '').trim();
-    try {
-      const docs = await getDoctors();
-      const doc = docs.find(d => d.id === docId);
-      if (doc) {
-        let html = await readFile(resolve(__dirname, 'doctors.html'), 'utf-8');
-        const title = `${doc.name} - ${doc.specialityName} | AvinyaCareFoundation`;
-        const desc = `Book an appointment with ${doc.name}, ${doc.specialityName} at ${doc.hospitalName}.`;
-        const schema = {
-          "@context": "https://schema.org",
-          "@type": "Physician",
-          "name": doc.name,
-          "medicalSpecialty": doc.specialityName,
-          "image": `${BASE_URL}${doc.avatar}`,
-          "description": doc.about,
-          "url": `${BASE_URL}/doctor/${doc.id}`,
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": doc.location,
-            "addressCountry": "IN"
-          }
-        };
-        const seoTags = `
-          <title>${title}</title>
-          <meta name="description" content="${desc}">
-          <link rel="canonical" href="${BASE_URL}/doctor/${doc.id}">
-          <meta property="og:title" content="${title}">
-          <meta property="og:description" content="${desc}">
-          <meta property="og:url" content="${BASE_URL}/doctor/${doc.id}">
-          <meta property="og:image" content="${BASE_URL}${doc.avatar}">
-          <meta property="og:type" content="profile">
-          <meta name="twitter:card" content="summary_large_image">
-          <script type="application/ld+json">${JSON.stringify(schema)}</script>
-        `;
-        html = html.replace(/<title>.*?<\/title>/s, '');
-        html = html.replace(/<meta name="description".*?>/s, '');
-        html = html.replace(/<meta property="og:.*?>/gs, '');
-        html = html.replace(/<meta name="twitter:.*?>/gs, '');
-        html = html.replace(/<script type="application\/ld\+json">.*?<\/script>/s, '');
-        html = html.replace('<!-- Canonical URL -->', seoTags);
-        html = html.replace('</body>', `<script>window.INITIAL_MODAL_ID='${doc.id}'; window.INITIAL_MODAL_TYPE='doctor';</script></body>`);
-
-        if (html.includes('<!-- REUSABLE_NAVBAR -->')) {
-          const navbar = await readFile(join(__dirname, 'components', 'navbar.html'), 'utf-8');
-          html = html.replace('<!-- REUSABLE_NAVBAR -->', navbar);
-        }
-        if (html.includes('<!-- REUSABLE_FOOTER -->')) {
-          const footer = await readFile(join(__dirname, 'components', 'footer.html'), 'utf-8');
-          html = html.replace('<!-- REUSABLE_FOOTER -->', footer);
-        }
-
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(html);
-      }
-    } catch (e) {
-      console.error('[Doctor SEO Error]', e);
-    }
-  }
-
   // Static File Serving
   let targetFile;
   try {
@@ -2473,7 +2413,8 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
   if (normalizedPath === '/diagnostic-tests' || normalizedPath === 'diagnostic-tests' ||
       normalizedPath === '/diagnostics' || normalizedPath === 'diagnostics' ||
       normalizedPath === '/doctors' || normalizedPath === 'doctors' ||
-      normalizedPath === '/test' || normalizedPath.startsWith('/test/')) {
+      normalizedPath === '/test' || normalizedPath.startsWith('/test/') ||
+      normalizedPath === '/doctor' || normalizedPath.startsWith('/doctor/')) {
     res.writeHead(301, { Location: '/' });
     return res.end();
   }
@@ -2566,24 +2507,8 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
       return;
     }
 
-    let content = await readFile(filePath);
-
-    if (ext === '.html') {
-      try {
-        let contentStr = content.toString('utf-8');
-        if (contentStr.includes('<!-- REUSABLE_NAVBAR -->')) {
-          const navbar = await readFile(join(__dirname, 'components', 'navbar.html'), 'utf-8');
-          contentStr = contentStr.replace('<!-- REUSABLE_NAVBAR -->', navbar);
-        }
-        if (contentStr.includes('<!-- REUSABLE_FOOTER -->')) {
-          const footer = await readFile(join(__dirname, 'components', 'footer.html'), 'utf-8');
-          contentStr = contentStr.replace('<!-- REUSABLE_FOOTER -->', footer);
-        }
-        content = Buffer.from(contentStr, 'utf-8');
-      } catch (err) {
-        console.warn('[SSI Warning]', err.message);
-      }
-    }
+    // The Next.js static export is self-contained; legacy SSI partials have been removed.
+    const content = await readFile(filePath);
 
     res.writeHead(200, {
       'Content-Type': contentType,
@@ -2592,7 +2517,7 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
     });
     res.end(content);
   } catch (err) {
-    console.error('[Static 404]', filePath, err.message);
+    if (err.code !== 'ENOENT') console.error('[Static Error]', filePath, err.message);
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('404 Not Found');
   }

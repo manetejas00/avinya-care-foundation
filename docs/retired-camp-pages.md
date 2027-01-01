@@ -1,5 +1,7 @@
 # Camp page retirement
 
+> **Current status (2027):** This historical note describes the former Google Form camp registration flow, which has been retired. `/health-camp` and `/preregistration` now 301-redirect to `/camps`, and camp participation enquiries go directly to WhatsApp. Only the owner-gated free membership Google Form remains.
+
 Updated 1 November 2026.
 
 - The homepage announcement popup, hero camp link, assistance-page camp link, footer and mobile camp links now open the published Google registration form in a new tab.

@@ -11,6 +11,10 @@ setInterval(() => {
   }
 }, 5 * 60 * 1000).unref();
 
+export function getRateLimitStoreSize() {
+  return rateLimitStore.size;
+}
+
 export function checkRateLimit(req, res) {
   const rawIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';
   const clientIp = rawIp.split(',')[0].trim();

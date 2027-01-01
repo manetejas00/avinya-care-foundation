@@ -6,20 +6,26 @@ Avinya Care Foundation is a cancer-focused NGO helping people in Vasai–Virar a
 
 ## Website pages
 
-- `/` — homepage (hero, programmes, Health Connect services, impact, health news, contact)
-- `/about` — purpose, values, team profiles
-- `/services` — healthcare programmes and Health Connect services
-- `/camps` — Our Health Camps (upcoming & completed camps, status badges, Google Form pre-registration)
-- `/diagnostic-services` — selected public diagnostic tests/packages from Avinya Diagnostics via secure server-side integration API (with fallback), plus cross-links for booking
-- `/news` — external health & oncology news reading section
-- `/stories` — patient & caregiver stories and how to request support
-- `/contact` — contact details and enquiry form
+Primary navigation (desktop and mobile): Home, Our Mission, RAC Project, Our Health Camps, About Us, Members, Gallery, Diagnostics, Donate, plus a WhatsApp CTA.
+
+- `/` — cancer-focused homepage (mission, vision, RAC Project, camps, patient support, gallery preview, membership, donation CTA, FAQs)
+- `/mission` — mission, vision and core objectives
+- `/rac-project` — RAC Project overview (unverified details are owner-gated)
+- `/about` — purpose, values and approved team profiles
+- `/members` — approved member names only; free membership via the owner-gated Google Form or WhatsApp
+- `/services` — healthcare programmes and awareness initiatives
+- `/camps` — Our Health Camps (upcoming & completed camps, status badges, WhatsApp participation enquiries)
+- `/diagnostic-services` — selected public diagnostic tests/packages from Avinya Diagnostics via a read-only integration API (with fallback), plus WhatsApp enquiry links
+- `/news`, `/stories` — health updates and caregiver information
+- `/contact` — verified contact details (no public contact form)
 - `/donate` — guided donation journey (cause, amount, donor details, UPI payment reference, review, confirmation with downloadable acknowledgement)
-- `/crowdfunding` — project proposals, contribution calculator, FAQ
+- `/crowdfunding` — proposed community healthcare projects, contribution calculator, FAQ
 - `/gallery` — community work gallery with lightbox
-- `/assistance`, `/transparency`, `/events`, `/privacy`, `/terms`, `/get-involved`
-- `/coming-soon` — launch countdown and notify form
+- `/assistance`, `/transparency`, `/events`, `/privacy`, `/terms`, `/get-involved`, `/faqs`
+- `/coming-soon` — upcoming programme information
 - Custom 404 page
+
+All other public enquiries go directly to WhatsApp using contextual, non-sensitive prefilled messages (`lib/whatsapp.ts`). Only the donation form and the owner-gated free membership Google Form remain as public forms.
 
 ## Admin panel (`/admin`)
 
@@ -38,7 +44,7 @@ Accounts are created through the backend workflows. Authentication tokens live i
 
 ## Technology
 
-- **Frontend:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict), Tailwind CSS v4, shadcn-style UI primitives (Radix UI: dialog, accordion, label, slot), Lucide icons, Motion (Framer Motion), sonner toasts. Palette: off-white surfaces, brand navy ink/top bar, orange primary actions, blue secondary accents, Inter typography (aligned with the Avinya Diagnostics UI system).
+- **Frontend:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict), Tailwind CSS v4, shadcn-style UI primitives (Radix UI: dialog, accordion, label, slot), Lucide icons, sonner toasts. Premium light theme only: warm white/off-white surfaces, healthcare green and soft blue accents, orange primary actions, accessible navy ink typography. No homepage scroll animations.
 - **Static content pipeline:** `scripts/snapshot-content.mjs` builds `content/catalogue.snapshot.json` from seed data (`data/`) with safer copy overrides merged; `scripts/optimize-images.mjs` generates responsive WebP derivatives + `content/image-manifest.json`.
 - **Local API:** `server.mjs` (Node) — same endpoints/response shapes as PHP. Next dev proxies `/api` to it via `scripts/dev-api.mjs` (port 3100).
 - **Production API:** PHP endpoints in `api/` on Hostinger shared hosting (LiteSpeed/Apache) + MySQL + SMTP.
@@ -82,7 +88,7 @@ There is no public registration. Backend accounts are created only by an authori
 
 ## Environment configuration
 
-Use [`.env.example`](.env.example) as the configuration template. Configure database, SMTP, AI, news, and WhatsApp values only in your host environment.
+Use [`.env.example`](.env.example) as the configuration template (placeholders only). Configure database, SMTP, news, and server-side integration values only in your host environment. Public WhatsApp enquiries use `https://wa.me/917447441116` with encoded contextual messages; no Cloud API credentials are required.
 
 Never store passwords, access tokens, private keys, database credentials, or production account details in source files, test fixtures, browser storage, or documentation.
 

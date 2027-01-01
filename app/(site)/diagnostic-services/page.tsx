@@ -5,13 +5,14 @@ import { pageMeta, canonical } from '@/lib/seo';
 import { PageHero } from '@/components/site/PageHero';
 import { DiagnosticsCatalogue } from '@/components/site/diagnostics-integration/DiagnosticsCatalogue';
 import { DIAGNOSTICS_SITE_URL, ECO_SYSTEM_RELATIONSHIP_NOTE, diagnosticsUrl } from '@/content/integration';
+import { waLink } from '@/lib/whatsapp';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
   ...pageMeta({
     title: 'Diagnostic Tests & Health Packages | AvinyaCareFoundation',
     description:
-      'Explore selected diagnostic tests and health checkup packages from Avinya Diagnostics, a separate diagnostic healthcare service. Book directly on the Avinya Diagnostics website.',
+      'Explore selected diagnostic tests and health checkup packages from Avinya Diagnostics, a separate diagnostic healthcare service. Enquire directly through WhatsApp.',
     path: '/diagnostic-services',
   }),
   keywords:
@@ -30,7 +31,7 @@ const PROVIDER_INFO = [
   {
     icon: Stethoscope,
     title: 'Provided by Avinya Diagnostics',
-    points: ['Diagnostic tests and health packages', 'Test prices and availability', 'Bookings, payments and laboratory reports'],
+    points: ['Diagnostic tests and health packages', 'Test prices and availability', 'WhatsApp enquiries, payments and laboratory reports'],
   },
   {
     icon: HeartHandshake,
@@ -62,9 +63,12 @@ export default function DiagnosticServicesPage() {
           </a>
         </Button>
         <Button asChild variant="outline" size="lg">
-          <Link href="/assistance">
-            Request support <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <a href={waLink('healthcareAssistance')} target="_blank" rel="noopener noreferrer">
+            Enquire on WhatsApp <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </Button>
+        <Button asChild variant="outline" size="lg">
+          <Link href="/assistance">Request support</Link>
         </Button>
       </PageHero>
 

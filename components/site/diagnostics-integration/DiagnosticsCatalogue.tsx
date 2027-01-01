@@ -14,6 +14,7 @@ import {
   type DiagnosticCatalogueTest,
 } from '@/lib/integration';
 import { DIAGNOSTICS_SITE_URL, diagnosticsUrl } from '@/content/integration';
+import { waLink } from '@/lib/whatsapp';
 
 function sourceLabel(result: CatalogueResult<unknown>): string {
   if (!result.available) return '';
@@ -54,9 +55,9 @@ export function DiagnosticsCatalogue() {
               Tests &amp; health packages
             </h2>
             <p className="mt-3 text-[0.94rem] leading-relaxed text-muted">
-              Selected public test and package information is shown from Avinya Diagnostics. Prices, availability,
-              sample collection and bookings are confirmed by Avinya Diagnostics. If you need financial help, talk to the
-              foundation team before booking.
+              Selected public test and package information is shown from Avinya Diagnostics. Prices, availability and
+              sample collection are confirmed through Avinya Diagnostics&apos; WhatsApp enquiry service. If you need
+              financial help, talk to the foundation team on WhatsApp.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -71,8 +72,8 @@ export function DiagnosticsCatalogue() {
               </a>
             </Button>
             <Button asChild variant="primary" size="sm">
-              <a href={diagnosticsUrl('/tests')} target="_blank" rel="noopener noreferrer">
-                Book a test <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              <a href={waLink('healthcareAssistance')} target="_blank" rel="noopener noreferrer">
+                Enquire on WhatsApp <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
           </div>
@@ -111,7 +112,7 @@ export function DiagnosticsCatalogue() {
             {stale ? (
               <p className="rounded-xl border border-orange-100 bg-orange-50 px-4 py-3 text-[0.84rem] font-semibold text-orange-800">
                 Showing a cached copy from Avinya Diagnostics while the live connection is unavailable. Confirm current
-                prices on the diagnostics website before booking.
+                prices on the diagnostics website before enquiring.
               </p>
             ) : null}
 
@@ -147,7 +148,7 @@ export function DiagnosticsCatalogue() {
                       <div className="mt-4 flex flex-wrap gap-2">
                         <Button asChild variant="primary" size="sm" className="flex-1">
                           <a href={diagnosticsUrl(`/tests/${test.id}`)} target="_blank" rel="noopener noreferrer">
-                            Book on Diagnostics <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            Enquire on Diagnostics <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         </Button>
                         <Button asChild variant="outline" size="sm">
@@ -183,7 +184,7 @@ export function DiagnosticsCatalogue() {
                       <div className="mt-3 flex flex-wrap gap-2">
                         <Button asChild variant="primary" size="sm" className="flex-1">
                           <a href={diagnosticsUrl(`/health-packages/${pkg.slug || pkg.id}`)} target="_blank" rel="noopener noreferrer">
-                            Book package <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            Enquire about package <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         </Button>
                         <Button asChild variant="outline" size="sm">
@@ -203,7 +204,7 @@ export function DiagnosticsCatalogue() {
         <div className="mt-8 rounded-card border border-line bg-white p-5 text-[0.84rem] leading-relaxed text-muted">
           <strong className="text-navy-900">Need help affording a test?</strong> Avinya Care Foundation reviews support
           requests case by case; eligibility, funding and any approved arrangement are confirmed by the foundation team.
-          Diagnostic prices and bookings are managed only by Avinya Diagnostics.{' '}
+          Diagnostic prices and service enquiries are managed only by Avinya Diagnostics.{' '}
           <Link href="/assistance" className="font-semibold text-blue-700 underline underline-offset-4">
             Request support
           </Link>

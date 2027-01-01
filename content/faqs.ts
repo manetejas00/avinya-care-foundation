@@ -34,7 +34,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Cancer awareness & camps',
     question: 'How can I register for an upcoming health camp?',
     answer:
-      'Open the Our Health Camps page to see upcoming camps, each with its date, venue, services and status. Participation enquiries are handled on WhatsApp with the foundation team, who confirm availability and next steps. A WhatsApp enquiry is not a confirmed seat.',
+      'Open the Our Health Camps page to see upcoming camps, each with its date, venue, services and status. Camp participation enquiries are handled on WhatsApp with the foundation team — there is no camp Google Form — and the team confirms availability and next steps. A WhatsApp enquiry is not a confirmed seat.',
   },
   {
     category: 'Cancer awareness & camps',

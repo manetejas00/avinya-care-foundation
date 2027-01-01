@@ -1,5 +1,3 @@
-import { BRAND } from '@/content/brand';
-
 export type CampStatusOverride = 'upcoming' | 'ongoing' | 'completed' | 'cancelled' | 'registration-closed';
 
 export interface HealthCamp {
@@ -64,8 +62,7 @@ export const HEALTH_CAMPS: HealthCamp[] = [
       'Services actually offered at a camp depend on the confirmed clinical team and partners for that camp.',
     ],
     registrationNotes:
-      'Online pre-registration for this camp has closed. For future camps, register through the camp Google Form when registration opens.',
-    formUrl: BRAND.campFormUrl,
+      'Participation enquiries for this camp have closed. For future camps, message the foundation team on WhatsApp to confirm dates, eligibility and how to participate.',
     registrationDeadline: '2026-11-29T16:00:00+05:30',
     registrationOpen: false,
     capacity: null,

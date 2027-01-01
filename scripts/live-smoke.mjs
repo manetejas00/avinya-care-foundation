@@ -25,7 +25,7 @@ const checks = [
   { path: '/assets/team/sagar-warekar.jpg', type: 'asset' },
   { path: '/assets/optimized/hero-poster-1280.webp', type: 'asset' },
   { path: '/public/assets/gallery/optimized/images/img-4260.webp', type: 'asset' },
-  { path: '/health-camp', type: 'redirect', status: 302, location: 'https://docs.google.com/forms/d/e/1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/viewform' },
+  { path: '/health-camp', type: 'redirect', status: 301, location: `${base}/camps` },
   { path: '/admin', type: 'text', contains: 'Checking your admin session' },
   { path: '/admin/login', type: 'text', contains: 'Admin panel' },
   { path: '/response', type: 'redirect', status: 301, location: `${base}/` },

@@ -16,8 +16,9 @@ export function DiagnosticsBridge() {
               </h2>
               <p className="mt-3 text-[0.94rem] leading-relaxed text-muted">
                 Explore selected diagnostic tests, cancer screening panels and health checkup packages from Avinya
-                Diagnostics, a separate diagnostic healthcare service. Bookings, prices and reports are managed by
-                Avinya Diagnostics. The foundation team can help you understand care options and request assistance.
+                Diagnostics, a separate diagnostic healthcare service. WhatsApp enquiries, prices and reports are
+                managed by Avinya Diagnostics. The foundation team can help you understand care options and request
+                assistance.
               </p>
             </div>
             <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row lg:flex-col">

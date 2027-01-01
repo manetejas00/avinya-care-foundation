@@ -43,7 +43,7 @@ Options -Indexes
 
   # Retired pages
   RewriteRule ^response(?:\.html)?/?$ / [R=301,L]
-  RewriteRule ^(?:health-camp|preregistration)(?:\.html)?/?$ https://docs.google.com/forms/d/e/1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/viewform [R=302,L,NE,QSD,NC]
+  RewriteRule ^(?:health-camp|preregistration)(?:\.html)?/?$ /camps [R=301,L,NE,QSD,NC]
   RewriteRule ^donation-guide(?:\.html)?/?$ /#donation-guide [R=302,L,NE]
 
   # Redirect .html to clean URLs (only for direct requests, except components)
