@@ -31,7 +31,7 @@ export async function initAnalytics(): Promise<void> {
     analyticsReady = true;
     try {
       const path = window.location.pathname;
-      const excluded = path === '/admin' || path.startsWith('/test/') || path.includes('?');
+      const excluded = path.startsWith('/admin') || path.startsWith('/test/') || path.includes('?');
       if (!excluded) {
         window.gtag('event', 'page_view', {
           page_location: `${window.location.origin}${path}`,

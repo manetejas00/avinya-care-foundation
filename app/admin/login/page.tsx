@@ -198,8 +198,8 @@ export default function AdminLoginPage() {
                 </div>
                 <FieldError id="admin-password-error" message={errors.password} />
               </div>
-              <div className="flex items-center justify-between gap-3">
-                <label className="inline-flex items-center gap-2 text-sm text-navy-800">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <label className="inline-flex items-center gap-2 whitespace-nowrap text-sm text-navy-800">
                   <input
                     type="checkbox"
                     checked={remember}
@@ -216,7 +216,7 @@ export default function AdminLoginPage() {
                     setInfo('');
                     setErrors({});
                   }}
-                  className="text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-navy-900"
+                  className="whitespace-nowrap text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-navy-900"
                 >
                   Forgot password?
                 </button>
