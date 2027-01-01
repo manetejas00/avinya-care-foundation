@@ -60,111 +60,212 @@ export function HomeHero() {
   const { open } = useModal();
   const [titleFirst, titleRest] = HERO.title.split(' a health crisis');
 
+  const pathways = [
+    {
+      label: 'Our Health Camps',
+      note: 'Cancer awareness, early-screening support and community camps.',
+      href: '/camps',
+      icon: MapPin,
+    },
+    {
+      label: 'Awareness & screening guidance',
+      note: 'Know the signs, ask better questions and plan the next step.',
+      href: '/services',
+      icon: Microscope,
+    },
+    {
+      label: 'Care navigation & family support',
+      note: 'Talk to the team about assistance and available options.',
+      href: '/assistance',
+      icon: Handshake,
+    },
+  ];
+
   return (
     <section
-      className="relative overflow-hidden border-b border-navy-900/[0.07] bg-[linear-gradient(180deg,#fcfdff_0%,#f2f6fc_100%)]"
+      className="relative overflow-hidden border-b border-navy-900/[0.08] bg-paper-50"
       aria-labelledby="hero-title"
     >
       <div
-        className="pointer-events-none absolute -right-40 -top-48 h-[540px] w-[680px] rounded-full bg-[radial-gradient(circle,rgba(242,107,15,.12),transparent_62%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(11,28,63,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,28,63,0.035)_1px,transparent_1px)] bg-[size:58px_58px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-48 bottom-[-220px] h-[520px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(11,78,162,.1),transparent_60%)]"
+        className="pointer-events-none absolute -left-44 top-[-180px] h-[520px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(11,78,162,.1),transparent_62%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute right-[16%] top-[34%] hidden h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(58,157,50,.08),transparent_62%)] lg:block"
+        className="pointer-events-none absolute -right-52 bottom-[-220px] h-[560px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(242,107,15,.12),transparent_62%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-36 -top-48 h-[520px] w-[520px] rounded-full border border-blue-700/10"
+        className="pointer-events-none absolute right-[6%] top-[12%] hidden h-[430px] w-[430px] rounded-full border border-navy-900/[0.07] lg:block"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute right-[10%] top-[19%] hidden h-[300px] w-[300px] rounded-full border border-dashed border-orange-500/20 lg:block"
         aria-hidden="true"
       />
 
-      <div className="container-site relative z-10 grid items-center gap-[clamp(2rem,4.5vw,4.2rem)] py-[clamp(2.6rem,5vw,4.4rem)] lg:grid-cols-[1.04fr_0.96fr]">
-        <div className="min-w-0">
-          <HeroReveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-navy-900/10 bg-navy-900/5 px-3.5 py-1.5 text-[0.78rem] font-bold uppercase tracking-[0.065em] text-navy-900">
-              <span className="h-[7px] w-[7px] rounded-full bg-[#3a9d32] shadow-[0_0_0_4px_rgba(58,157,50,.16)]" aria-hidden="true" />
-              {HERO.eyebrow}
-            </span>
-          </HeroReveal>
-          <HeroReveal delay={0.1}>
-            <h1
-              id="hero-title"
-              className="mt-4 text-[clamp(2.35rem,4.5vw,4.05rem)] font-extrabold leading-[1.06] tracking-[-0.032em] text-navy-900"
-            >
-              {titleRest !== undefined ? (
-                <>
-                  {titleFirst}{' '}
-                  <span className="block text-orange-500">a health crisis{titleRest}</span>
-                </>
-              ) : (
-                HERO.title
-              )}
-            </h1>
-          </HeroReveal>
-          <HeroReveal delay={0.18}>
-            <p className="mt-4 max-w-[34rem] text-[clamp(1rem,1.2vw,1.12rem)] leading-relaxed text-[#41536d]">
-              {HERO.intro}
+      <div className="container-site relative z-10 pt-[clamp(2.4rem,4.6vw,4rem)] pb-[clamp(2.4rem,4vw,3.4rem)]">
+        <div className="grid items-center gap-[clamp(2.2rem,4.6vw,4.4rem)] lg:grid-cols-[1.02fr_0.98fr]">
+          <div className="min-w-0">
+            <HeroReveal>
+              <span className="inline-flex items-center gap-2 rounded-full border border-navy-900/10 bg-white/85 px-3.5 py-1.5 text-[0.76rem] font-bold uppercase tracking-[0.065em] text-navy-900 shadow-[0_10px_24px_-20px_rgba(11,28,63,.5)]">
+                <span className="h-[7px] w-[7px] rounded-full bg-[#3a9d32] shadow-[0_0_0_4px_rgba(58,157,50,.16)]" aria-hidden="true" />
+                {HERO.eyebrow} · Cancer-focused NGO
+              </span>
+            </HeroReveal>
+
+            <HeroReveal delay={0.08}>
+              <h1
+                id="hero-title"
+                className="mt-5 text-[clamp(2.45rem,4.7vw,4.2rem)] font-extrabold leading-[1.04] tracking-[-0.034em] text-navy-900"
+              >
+                {titleRest !== undefined ? (
+                  <>
+                    <span className="block">{titleFirst}</span>
+                    <span className="mt-1 block text-navy-900">
+                      a health crisis{' '}
+                      <span className="relative inline-block text-orange-500">
+                        {titleRest.trim().replace('.', '')}
+                        <svg
+                          className="absolute -bottom-1 left-0 h-[0.22em] w-full text-orange-500/35"
+                          viewBox="0 0 240 16"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 11C58 4 134 4 237 9" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                        </svg>
+                      </span>
+                      .
+                    </span>
+                  </>
+                ) : (
+                  HERO.title
+                )}
+              </h1>
+            </HeroReveal>
+
+            <HeroReveal delay={0.15}>
+              <p className="mt-5 max-w-[35rem] text-[clamp(1rem,1.18vw,1.12rem)] leading-relaxed text-[#41536d]">
+                {HERO.intro}
+              </p>
+            </HeroReveal>
+
+            <HeroReveal delay={0.22}>
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] font-semibold text-navy-900/75" aria-label="Our focus areas">
+                {['Awareness', 'Early screening', 'Care navigation'].map((item) => (
+                  <li key={item} className="inline-flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </HeroReveal>
+
+            <HeroReveal delay={0.28}>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Button variant="primary" size="lg" onClick={() => open('support')}>
+                  Talk to our care team
+                  <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/camps">
+                    Explore our health camps
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+            </HeroReveal>
+
+            <HeroReveal delay={0.34}>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.84rem] text-[#51627a]">
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-blue-700" aria-hidden="true" />
+                  {BRAND.region}
+                </span>
+                <a href={BRAND.phoneTel} className="inline-flex items-center gap-2 font-semibold text-navy-900 underline decoration-navy-900/20 underline-offset-4 hover:text-blue-700">
+                  <Phone className="h-4 w-4 text-blue-700" aria-hidden="true" />
+                  {BRAND.phoneDisplay}
+                </a>
+                <Link href="/donate?amount=1000" className="font-semibold text-orange-700 underline decoration-orange-500/30 underline-offset-4 hover:text-orange-600">
+                  Support our work
+                </Link>
+              </div>
+            </HeroReveal>
+          </div>
+
+          <div className="min-w-0 lg:pb-5">
+            <HeroReveal delay={0.12}>
+              <div className="relative mx-auto max-w-[620px]">
+                <div className="absolute -right-5 -top-5 hidden h-[86%] w-[86%] rounded-[30px] border border-blue-700/15 bg-blue-100/60 sm:block" aria-hidden="true" />
+                <div className="absolute -bottom-5 -left-5 hidden h-28 w-28 rounded-[26px] bg-orange-500/15 sm:block" aria-hidden="true" />
+
+                <figure className="relative m-0 rounded-[28px] border border-white/80 bg-white p-2.5 shadow-[0_38px_76px_-38px_rgba(11,28,63,.55),0_12px_28px_-18px_rgba(11,28,63,.25)]">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-navy-900">
+                    <HeroVideo />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(11,28,63,.42)_100%)]" aria-hidden="true" />
+                    <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/55 px-3 py-1.5 text-[0.72rem] font-bold text-white backdrop-blur-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#67d65a]" aria-hidden="true" />
+                      Awareness · Early screening · Compassionate care
+                    </div>
+                    <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                      <p className="max-w-[18rem] text-[0.9rem] font-bold leading-snug text-white">
+                        Together, we create hope.
+                      </p>
+                      <Link href="/camps" className="hidden items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[0.72rem] font-bold text-navy-900 shadow-sm transition hover:bg-orange-50 sm:inline-flex">
+                        Our Health Camps
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </figure>
+
+                <div className="relative z-10 mx-auto -mt-5 flex w-[calc(100%-1.5rem)] items-center gap-3 rounded-2xl border border-navy-900/[0.07] bg-white px-4 py-3 shadow-[0_22px_44px_-24px_rgba(11,28,63,.5)] sm:absolute sm:-bottom-6 sm:right-4 sm:mx-0 sm:mt-0 sm:w-[300px]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#3a9d32]/[0.12] text-[#2f8f28]">
+                    <HeartPulse className="h-[19px] w-[19px]" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <strong className="block text-[0.9rem] leading-tight text-navy-900">
+                      Care starts with connection
+                    </strong>
+                    <small className="mt-0.5 block text-[0.76rem] leading-snug text-muted">
+                      Awareness, care navigation and community support
+                    </small>
+                  </div>
+                </div>
+              </div>
+            </HeroReveal>
+            <p className="mt-4 text-right text-[0.72rem] text-[#7a8aa0] sm:mt-10">
+              Illustrative visual · {BRAND.nameCompact}
             </p>
-          </HeroReveal>
-          <HeroReveal delay={0.26}>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button variant="primary" size="lg" onClick={() => open('support')}>
-                Get medical help
-                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/donate?amount=1000">Support us</Link>
-              </Button>
-            </div>
-          </HeroReveal>
-          <HeroReveal delay={0.34}>
-            <div className="mt-7 flex max-w-[30rem] items-center gap-3 rounded-2xl border border-navy-900/[0.08] bg-white/80 px-4 py-3 shadow-[0_12px_30px_-22px_rgba(11,28,63,.45)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3a9d32]/[0.12] text-[#2f8f28]">
-                <HeartPulse className="h-[18px] w-[18px]" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 leading-tight">
-                <strong className="block text-[0.95rem] font-bold text-navy-900">
-                  Cancer care navigation & family support
-                </strong>
-                <small className="block text-[0.82rem] text-muted">
-                  {BRAND.region} · {BRAND.phoneDisplay}
-                </small>
-              </span>
-            </div>
-          </HeroReveal>
+          </div>
         </div>
 
-        <div className="min-w-0 pb-4">
-          <HeroReveal delay={0.16}>
-            <figure className="relative m-0 rounded-[28px] bg-white p-2.5 shadow-[0_34px_70px_-34px_rgba(11,28,63,.5),0_12px_28px_-18px_rgba(11,28,63,.28)]">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-navy-900">
-                <HeroVideo />
-              </div>
-            </figure>
-          </HeroReveal>
-          <HeroReveal delay={0.4}>
-            <div className="relative z-10 mx-2 -mt-7 flex max-w-[340px] items-center gap-3 rounded-2xl border border-navy-900/[0.07] bg-white px-4 py-3 shadow-[0_22px_44px_-22px_rgba(11,28,63,.5)] sm:absolute sm:-bottom-3 sm:left-[-18px] sm:mx-0 sm:-mt-0">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/[0.12] text-orange-500">
-                <Handshake className="h-[19px] w-[19px]" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <strong className="block text-[0.9rem] leading-tight text-navy-900">
-                  Care starts with connection
-                </strong>
-                <small className="mt-0.5 block text-[0.78rem] leading-snug text-muted">
-                  Awareness, care navigation and community support
-                </small>
-              </div>
-            </div>
-          </HeroReveal>
-          <p className="mt-3 text-right text-[0.72rem] text-[#7a8aa0] sm:absolute sm:-bottom-6 sm:right-1 sm:mt-0">
-            Illustrative visual · {BRAND.nameCompact}
-          </p>
-        </div>
+        <HeroReveal delay={0.38}>
+          <div className="mt-10 grid gap-3 rounded-card border border-navy-900/[0.08] bg-white/85 p-2.5 shadow-[0_18px_40px_-32px_rgba(11,28,63,.45)] backdrop-blur-sm sm:grid-cols-3">
+            {pathways.map((pathway, index) => {
+              const Icon = pathway.icon;
+              return (
+                <Link
+                  key={pathway.label}
+                  href={pathway.href}
+                  className="group flex items-center gap-3 rounded-[12px] px-3.5 py-3.5 transition-colors duration-150 hover:bg-paper-100"
+                >
+                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${index === 0 ? 'bg-orange-500/[0.12] text-orange-600' : index === 1 ? 'bg-blue-700/[0.1] text-blue-700' : 'bg-[#3a9d32]/[0.12] text-[#2f8f28]'}`}>
+                    <Icon className="h-[19px] w-[19px]" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[0.9rem] font-bold leading-snug text-navy-900">{pathway.label}</span>
+                    <span className="mt-0.5 block text-[0.76rem] leading-snug text-muted">{pathway.note}</span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-navy-900/35 transition duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-600" aria-hidden="true" />
+                </Link>
+              );
+            })}
+          </div>
+        </HeroReveal>
       </div>
     </section>
   );

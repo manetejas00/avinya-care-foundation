@@ -90,6 +90,11 @@ Options -Indexes
   RewriteRule ^(?:README\.md|AGENTS\.md|package\.json|package-lock\.json|tsconfig\.json|next\.config\.ts|postcss\.config\.mjs|eslint\.config\.[A-Za-z]+|server\.mjs|\.gitignore|\.gitattributes|\.env.*)$ - [F,L,NC]
   RewriteRule \.(?:tsx?|mjs|cjs|md|lock|map)$ - [F,L,NC]
 
+  # Hostinger auto-deploy serves the repo root: block source, tooling and docs files
+  RewriteRule ^(?:app|components|content|lib|config|services|tests|design-system|\.github|\.opencode|\.agents|\.commandcode)(?:/|$) - [F,L,NC]
+  RewriteRule ^(?:README\.md|AGENTS\.md|package\.json|package-lock\.json|tsconfig\.json|next\.config\.ts|postcss\.config\.mjs|eslint\.config\.[A-Za-z]+|server\.mjs|\.gitignore|\.gitattributes|\.env.*)$ - [F,L,NC]
+  RewriteRule \.(?:tsx?|mjs|cjs|md|lock|map)$ - [F,L,NC]
+
   # Never serve data exports directly over HTTP.
   RewriteRule ^data/.*\.json$ - [F,L,NC]
 
