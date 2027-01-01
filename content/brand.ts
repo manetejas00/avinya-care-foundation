@@ -20,6 +20,7 @@ export const BRAND = {
       label: 'Instagram',
       handle: '@avinyacare_foundation',
       href: 'https://www.instagram.com/avinyacare_foundation/',
+      previewImage: 'https://instagram.com/avinyacare.foundation/',
     },
     x: {
       label: 'X (Twitter)',

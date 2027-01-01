@@ -17,6 +17,9 @@ export function canonical(path: string): string {
 }
 
 export function ogImage(): string {
+  // Use Instagram preview image if available, otherwise fall back to logo
+  const instaPreview = BRAND.socials.instagram.previewImage;
+  if (instaPreview) return instaPreview;
   return `${BRAND.siteUrl}/assets/logo.png`;
 }
 
