@@ -75,18 +75,6 @@ export const TEAM: TeamProfile[] = [
       'Advice on responsible NGO practices',
     ],
   },
-  {
-    name: 'Ravindra Singh',
-    role: 'CSR Head',
-    image: '/assets/team/ravindra-singh.jpg',
-    summary:
-      'As CSR Head, Ravindra Singh is the team’s point of focus for corporate social responsibility and partnership conversations.',
-    focus: [
-      'CSR partnership conversations',
-      'Alignment between partners and community initiatives',
-      'Coordination of proposed corporate contributions',
-    ],
-  },
 ];
 
 export const ABOUT_SEO = {
@@ -186,5 +174,5 @@ export const ABOUT_TEAM = {
   eyebrow: 'Our team',
   titleLines: ['The people behind', 'our purpose.'],
   description:
-    'Seven people. One shared purpose. Meet the team behind Avinya Care Foundation and explore the roles that bring our work together.',
+    'Six people. One shared purpose. Meet the team behind Avinya Care Foundation and explore the roles that bring our work together.',
 };
