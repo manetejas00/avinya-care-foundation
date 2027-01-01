@@ -240,7 +240,11 @@ export default function AdminCampsPage() {
             <tbody>
               {pageRows.map((row) => (
                 <tr key={row.id}>
-                  <Td className="font-mono text-[0.78rem] text-navy-900">{row.reference}</Td>
+                  <Td className="w-36 max-w-36 text-navy-900">
+                    <span className="block max-w-28 truncate font-mono text-[0.78rem]" title={row.reference}>
+                      {row.reference}
+                    </span>
+                  </Td>
                   <Td className="max-w-[14rem] text-muted">{row.camp}</Td>
                   <Td>
                     <span className="block font-semibold text-navy-900">{row.name}</span>
@@ -268,7 +272,7 @@ export default function AdminCampsPage() {
           <DialogContent className="max-w-2xl">
             <div className="border-b border-line/80 bg-paper-50 px-6 pb-5 pt-6">
               <DialogHeader>
-                <DialogTitle>Camp registration {selected.reference}</DialogTitle>
+                <DialogTitle className="break-all">Camp registration {selected.reference}</DialogTitle>
                 <DialogDescription>{selected.camp} · Registered {formatAdminDate(selected.createdAt)}</DialogDescription>
               </DialogHeader>
             </div>
@@ -281,7 +285,7 @@ export default function AdminCampsPage() {
                 <DetailRow label="Source">{selected.source}</DetailRow>
                 <DetailRow label="Registration status"><StatusPill status={selected.registrationStatus} /></DetailRow>
                 <DetailRow label="Attendance"><StatusPill status={selected.attendanceStatus} /></DetailRow>
-                <DetailRow label="Submission reference">{selected.id}</DetailRow>
+                <DetailRow label="Submission reference"><span className="break-all">{selected.id}</span></DetailRow>
               </dl>
               <p className="mt-4 rounded-xl border border-line bg-paper-50 p-4 text-[0.82rem] text-muted">
                 Attendance and confirmation updates are managed through the existing camp registration workflow. Google Form

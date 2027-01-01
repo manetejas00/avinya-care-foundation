@@ -218,7 +218,9 @@ export default function AdminSubmissionsPage() {
               {pageRows.map((item) => (
                 <tr key={item.id}>
                   <Td><Badge tone={item.formType === 'donation' ? 'orange' : 'green'}>{submissionTypeLabel(item.formType)}</Badge></Td>
-                  <Td className="font-mono text-[0.78rem] text-navy-900">{item.id}</Td>
+                  <Td className="w-36 max-w-36 text-navy-900">
+                    <span className="block max-w-28 truncate font-mono text-[0.78rem]" title={item.id}>{item.id}</span>
+                  </Td>
                   <Td className="font-semibold text-navy-900">{item.name || '—'}</Td>
                   <Td className="text-muted">
                     {item.email ? <span className="block break-all">{item.email}</span> : null}
@@ -254,7 +256,7 @@ export default function AdminSubmissionsPage() {
           <DialogContent className="max-w-2xl">
             <div className="border-b border-line/80 bg-paper-50 px-6 pb-5 pt-6">
               <DialogHeader>
-                <DialogTitle>{submissionTypeLabel(selected.formType)} · {selected.id}</DialogTitle>
+                <DialogTitle className="break-all">{submissionTypeLabel(selected.formType)} · {selected.id}</DialogTitle>
                 <DialogDescription>Received {formatAdminDate(selected.createdAt)}</DialogDescription>
               </DialogHeader>
             </div>

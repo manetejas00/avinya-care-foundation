@@ -152,7 +152,7 @@ export default function AdminLogsPage() {
             <tbody>
               {emailRows.map((log) => (
                 <tr key={log.id}>
-                  <Td className="font-mono text-[0.78rem] text-navy-900">{log.referenceId || log.id}</Td>
+                  <Td className="max-w-36 break-all font-mono text-[0.78rem] text-navy-900">{log.referenceId || log.id}</Td>
                   <Td className="text-muted">{log.type || '—'}</Td>
                   <Td className="text-muted">
                     {log.recipientEmail || '—'}

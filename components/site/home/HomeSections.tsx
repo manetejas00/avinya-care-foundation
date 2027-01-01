@@ -277,12 +277,12 @@ export function HomeHealthConnect() {
     <section id="healthcare-services" className="section-space scroll-mt-20 bg-paper-50">
       <div className="container-site">
         <SectionHeading eyebrow="Core healthcare services" title="Cancer-focused care and support" intro="Connecting families in Vasai–Virar and Mumbai with subsidized specialist doctor consultations, cancer-awareness and early-screening camps, and medical fundraising enquiries." />
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-3">
           {HEALTH_CONNECT.map((service, index) => {
             const Icon = SERVICE_ICONS[service.icon] ?? Stethoscope;
             return (
               <Reveal key={service.key} delay={index * 0.07}>
-                <article className={`flex h-full flex-col justify-between rounded-[20px] border p-6 ${service.featured ? 'border-orange-500/50 bg-white shadow-lift' : 'border-line bg-white shadow-soft'}`}>
+                <article className={`flex h-full min-w-0 flex-col justify-between rounded-[20px] border p-6 ${service.featured ? 'border-orange-500/50 bg-white shadow-lift' : 'border-line bg-white shadow-soft'}`}>
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <Badge tone={service.badgeTone === 'plain' ? 'neutral' : service.badgeTone}>{service.badge}</Badge>
