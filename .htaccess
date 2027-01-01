@@ -60,10 +60,20 @@ Options -Indexes
   RewriteCond %{DOCUMENT_ROOT}/$1/__next.$2/__PAGE__.txt -f
   RewriteRule ^(.+)/__next\.([^/.]+)\.__PAGE__\.txt$ $1/__next.$2/__PAGE__.txt [L]
 
+  # Explicit admin clean URLs
+  RewriteRule ^admin/?$ admin.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/.html -f
+  RewriteRule ^admin/([A-Za-z0-9_-]+)/?$ .html [L]
+
   # Clean page URLs served from Next static export (.html files)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # Hostinger auto-deploy serves the repo root: block source, tooling and docs files
+  RewriteRule ^(?:app|components|content|lib|config|services|tests|design-system|\.github|\.opencode|\.agents|\.commandcode)(?:/|$) - [F,L,NC]
+  RewriteRule ^(?:README\.md|AGENTS\.md|package\.json|package-lock\.json|tsconfig\.json|next\.config\.ts|postcss\.config\.mjs|eslint\.config\.[A-Za-z]+|server\.mjs|\.gitignore|\.gitattributes|\.env.*)$ - [F,L,NC]
+  RewriteRule \.(?:tsx?|mjs|cjs|md|lock|map)$ - [F,L,NC]
 
   # Hostinger auto-deploy serves the repo root: block source, tooling and docs files
   RewriteRule ^(?:app|components|content|lib|config|services|tests|design-system|\.github|\.opencode|\.agents|\.commandcode)(?:/|$) - [F,L,NC]

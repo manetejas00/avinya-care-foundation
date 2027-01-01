@@ -73,9 +73,9 @@ const DIAGNOSTIC_FILTERS = {
   tests: (t) => ({
     id: Number(t.id) || 0,
     name: String(t.name || ''),
-    category: String(t.category || 'Diagnostic test'),
+    category: String(t.category || t.category_name || 'Diagnostic test'),
     description: String(t.description || ''),
-    price: typeof t.price === 'number' ? t.price : null,
+    price: typeof t.price === 'number' ? t.price : (typeof t.selling_amount === 'number' ? t.selling_amount : null),
     sampleType: String(t.sample_type || ''),
     reportTurnaroundHours: typeof t.report_turnaround_hours === 'number' ? t.report_turnaround_hours : null,
     homeCollectionAvailable: Boolean(t.home_collection_available),
@@ -86,7 +86,7 @@ const DIAGNOSTIC_FILTERS = {
     slug: String(p.slug || ''),
     description: String(p.description || ''),
     price: typeof p.price === 'number' ? p.price : null,
-    testCount: Number(p.test_count) || 0,
+    testCount: Number(p.test_count) || (Array.isArray(p.items) ? p.items.length : 0),
     reportTurnaroundHours: typeof p.report_turnaround_hours === 'number' ? p.report_turnaround_hours : null,
     homeCollectionAvailable: Boolean(p.home_collection_available),
   }),
@@ -96,31 +96,37 @@ async function fetchDiagnosticCatalogue(resource) {
   const base = String(process.env.DIAGNOSTICS_API_BASE_URL || 'https://diagnostics.avinyacarefoundation.org').replace(/\/+$/, '');
   const key = String(process.env.DIAGNOSTICS_INTEGRATION_KEY || '').trim();
   const cached = diagnosticIntegrationCache.get(resource);
-  if (!key) return { available: false, stale: false, updatedAt: null, items: [] };
-  try {
+  const transform = DIAGNOSTIC_FILTERS[resource];
+  const requestJson = async (url, headers = {}) => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    let response;
+    const timer = setTimeout(() => controller.abort(), 7000);
     try {
-      response = await fetch(`${base}/api/v1/integration/${resource}`, {
-        headers: { Accept: 'application/json', 'X-Integration-Key': key },
-        signal: controller.signal,
-      });
+      const response = await fetch(url, { headers: { Accept: 'application/json', ...headers }, signal: controller.signal });
+      if (!response.ok) return null;
+      return await response.json();
     } finally {
       clearTimeout(timer);
     }
-    if (!response.ok) throw new Error(`Diagnostics API HTTP ${response.status}`);
-    const payload = await response.json();
-    if (!payload || payload.status !== 'ok' || !Array.isArray(payload[resource])) throw new Error('Invalid diagnostics catalogue response');
-    const transform = DIAGNOSTIC_FILTERS[resource];
-    const data = {
-      available: true,
-      stale: false,
-      updatedAt: payload.updated_at || new Date().toISOString(),
-      items: payload[resource].map(transform),
-    };
-    diagnosticIntegrationCache.set(resource, data);
-    return data;
+  };
+  try {
+    if (key) {
+      const payload = await requestJson(`${base}/api/v1/integration/${resource}`, { 'X-Integration-Key': key });
+      if (payload && payload.status === 'ok' && Array.isArray(payload[resource])) {
+        const data = { available: true, stale: false, updatedAt: payload.updated_at || new Date().toISOString(), items: payload[resource].map(transform) };
+        diagnosticIntegrationCache.set(resource, data);
+        return data;
+      }
+    }
+    const publicPayload = resource === 'tests'
+      ? await requestJson(`${base}/api/public/tests?per_page=60&page=1`)
+      : await requestJson(`${base}/api/public/packages`);
+    const rawItems = resource === 'tests' ? publicPayload?.data?.items : publicPayload?.data;
+    if (Array.isArray(rawItems)) {
+      const data = { available: true, stale: false, updatedAt: new Date().toISOString(), items: rawItems.map(transform) };
+      diagnosticIntegrationCache.set(resource, data);
+      return data;
+    }
+    throw new Error('No diagnostics catalogue data returned');
   } catch (error) {
     console.warn(`[Integration] Diagnostics ${resource} unavailable: ${error.message}`);
     if (cached) return { ...cached, stale: true };

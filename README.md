@@ -9,6 +9,7 @@ Avinya Care Foundation is a cancer-focused NGO helping people in Vasai–Virar a
 - `/` — homepage (hero, programmes, Health Connect services, impact, health news, contact)
 - `/about` — purpose, values, team profiles
 - `/services` — healthcare programmes and Health Connect services
+- `/camps` — Our Health Camps (upcoming & completed camps, status badges, Google Form pre-registration)
 - `/diagnostic-services` — selected public diagnostic tests/packages from Avinya Diagnostics via secure server-side integration API (with fallback), plus cross-links for booking
 - `/news` — external health & oncology news reading section
 - `/stories` — patient & caregiver stories and how to request support
@@ -26,6 +27,7 @@ The operational admin panel is part of the Next.js app (noindex, excluded from t
 
 - `/admin/login` — email/username + password sign-in, remember me, forgot-password request, forced password change for temporary passwords
 - `/admin` — overview dashboard (verified donations, pending payment verification, form submissions, catalogue counts, recent activity)
+- `/admin/camps` — health camp registrations with camp/status/attendance filters and CSV export
 - `/admin/submissions` — all website form submissions with type filters, search, detail view, donation payment verification (admin) and two-step delete (admin/manager)
 - `/admin/gallery` — publish toggle, reorder and delete gallery media (admin/manager)
 - `/admin/users` — user directory with account deactivation (admin)

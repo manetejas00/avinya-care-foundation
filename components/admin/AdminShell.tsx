@@ -18,6 +18,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
+  Tent,
   Users,
   X,
   ExternalLink,
@@ -37,6 +38,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     title: 'Care operations',
     items: [
       { href: '/admin/submissions', label: 'Form submissions', icon: Inbox },
+      { href: '/admin/camps', label: 'Health camps', icon: Tent },
     ],
   },
   {
@@ -56,6 +58,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
 const PAGE_LABELS: Record<string, string> = {
   '/admin': 'Overview',
   '/admin/submissions': 'Form submissions',
+  '/admin/camps': 'Health camps',
   '/admin/gallery': 'Gallery',
   '/admin/users': 'Users',
   '/admin/settings': 'Site settings',

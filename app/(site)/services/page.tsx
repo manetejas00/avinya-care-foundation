@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: 'Our Services & Healthcare Programmes | AvinyaCareFoundation',
     description:
-      'Explore AvinyaCareFoundation healthcare programmes — blood donation drives, dialysis assistance, cataract and heart care navigation, cancer care support, early detection camps and Health Connect consultations across Vasai–Virar and Mumbai.',
+      'Explore AvinyaCareFoundation healthcare programmes — blood donation drives, dialysis assistance, cataract and heart care navigation, cancer care support, early detection camps and Care Navigation consultations across Vasai–Virar and Mumbai.',
     path: '/services',
   }),
   keywords:
-    'healthcare NGO services Mumbai, cancer care navigation, early detection camps, Health Connect consultations, dialysis assistance, blood donation drives Virar',
+    'healthcare NGO services Mumbai, cancer care navigation, early detection camps, Care Navigation consultations, dialysis assistance, blood donation drives Virar',
 };
 
 const jsonLd = {

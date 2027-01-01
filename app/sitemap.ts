@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: canonical('/donate'), changeFrequency: 'monthly', priority: 0.8, lastModified },
     { url: canonical('/crowdfunding'), changeFrequency: 'weekly', priority: 0.8, lastModified },
     { url: canonical('/diagnostic-services'), changeFrequency: 'weekly', priority: 0.8, lastModified },
+    { url: canonical('/camps'), changeFrequency: 'weekly', priority: 0.85, lastModified },
     { url: canonical('/services'), changeFrequency: 'weekly', priority: 0.9, lastModified },
     { url: canonical('/news'), changeFrequency: 'daily', priority: 0.7, lastModified },
     { url: canonical('/contact'), changeFrequency: 'monthly', priority: 0.8, lastModified },

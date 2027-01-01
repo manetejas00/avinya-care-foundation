@@ -304,7 +304,7 @@ export function HomeHealthConnect() {
   const { open } = useModal();
 
   return (
-    <section id="health-connect" className="section-space scroll-mt-20 border-y border-line bg-white">
+    <section id="healthcare-services" className="section-space scroll-mt-20 border-y border-line bg-white">
       <div className="container-site">
         <SectionHeading
           eyebrow="Core healthcare services"

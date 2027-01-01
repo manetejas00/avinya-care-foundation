@@ -146,7 +146,7 @@ export const HEALTH_CONNECT: HomeService[] = [
     key: 'consultations',
     badge: 'Doctor triage & care',
     badgeTone: 'orange',
-    title: 'Health Connect Consultations',
+    title: 'Specialist Consultations & Care Navigation',
     description:
       'Immediate triage and subsidized specialist consultations across Oncology, Cardiology, Nephrology, and General Medicine. Our care navigators assist you with hospital appointments and second opinions.',
     points: [
