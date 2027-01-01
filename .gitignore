@@ -11,6 +11,7 @@ live_admin_credentials.txt
 .next/
 out/
 next-env.d.ts
+tsconfig.tsbuildinfo
 
 # Server runtime cache & logs
 cache/

@@ -61,10 +61,9 @@ cp -p .htaccess "$stage/.htaccess"
 for required in index.html 404.html .htaccess api/booking/index.php api/submit-form.php assets/logo.png data/seed_diagnostic_tests.json; do
   [[ -s "$stage/$required" ]] || { echo "Missing release file: $required" >&2; exit 1; }
 done
-if [[ -e "$stage/admin.html" ]]; then
-  echo "Retired admin.html must not be deployed." >&2
-  exit 1
-fi
+# The /admin route is an active, auth-gated admin console (noindex, API-enforced),
+# so admin.html is an expected part of the static export.
+[[ -s "$stage/admin.html" ]] || { echo "Missing release file: admin.html" >&2; exit 1; }
 
 tar -czf "$archive" -C "$stage" .
 
@@ -83,7 +82,7 @@ copy_release_files() {
   release_temp="$(mktemp -d "${release_target}.pending-XXXXXX")"
   while IFS= read -r -d '' file; do
     relative="${file#"$release_source/"}"
-    case "$relative" in .env|.env.*|storage/*|cache/*|.git/*|node_modules/*) continue ;; esac
+    case "$relative" in .env|.env.*|storage/*|cache/*|.git/*|node_modules/*|diagnostics/*) continue ;; esac
     mkdir -p "$(dirname "$release_target/$relative")"
     cp -p "$file" "$release_temp/file"
     mv -f "$release_temp/file" "$release_target/$relative"
@@ -91,7 +90,7 @@ copy_release_files() {
   # Remove retired published files only after replacements are available.
   while IFS= read -r -d '' file; do
     relative="${file#"$release_target/"}"
-    case "$relative" in .env|.env.*|.release|storage/*|cache/*|.git/*|node_modules/*) continue ;; esac
+    case "$relative" in .env|.env.*|.release|storage/*|cache/*|.git/*|node_modules/*|diagnostics/*) continue ;; esac
     if [[ ! -f "$release_source/$relative" ]]; then rm -f "$file"; fi
   done < <(find "$release_target" \( -name .git -o -name node_modules -o -name storage -o -name cache \) -type d -prune -o -type f -print0)
   rmdir "$release_temp"
@@ -126,8 +125,9 @@ cp "$target/.env" "$stage/.env"
 rm -rf "$backup"
 mkdir -p "$backup"
 if command -v rsync >/dev/null 2>&1; then
-  rsync -a --delete --exclude='.env' --exclude='.env.production' --exclude='.env.staging' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' "$target/" "$backup/"
-  rsync -a --delete --exclude='.env' --exclude='.env.production' --exclude='.env.staging' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' "$stage/" "$target/"
+  # Never delete a nested diagnostics/ site that may live under this public_html.
+  rsync -a --delete --exclude='.env' --exclude='.env.production' --exclude='.env.staging' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' --exclude='diagnostics/' "$target/" "$backup/"
+  rsync -a --delete --exclude='.env' --exclude='.env.production' --exclude='.env.staging' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' --exclude='diagnostics/' "$stage/" "$target/"
 else
   cp -a "$target/." "$backup/"
   copy_release_files "$stage" "$target"
@@ -145,7 +145,7 @@ copy_release_files() {
   release_temp="$(mktemp -d "${release_target}.pending-XXXXXX")"
   while IFS= read -r -d '' file; do
     relative="${file#"$release_source/"}"
-    case "$relative" in .env|.env.*|storage/*|cache/*|.git/*|node_modules/*) continue ;; esac
+    case "$relative" in .env|.env.*|storage/*|cache/*|.git/*|node_modules/*|diagnostics/*) continue ;; esac
     mkdir -p "$(dirname "$release_target/$relative")"
     cp -p "$file" "$release_temp/file"
     mv -f "$release_temp/file" "$release_target/$relative"
@@ -153,7 +153,7 @@ copy_release_files() {
   # Remove retired published files only after replacements are available.
   while IFS= read -r -d '' file; do
     relative="${file#"$release_target/"}"
-    case "$relative" in .env|.env.*|.release|storage/*|cache/*|.git/*|node_modules/*) continue ;; esac
+    case "$relative" in .env|.env.*|.release|storage/*|cache/*|.git/*|node_modules/*|diagnostics/*) continue ;; esac
     if [[ ! -f "$release_source/$relative" ]]; then rm -f "$file"; fi
   done < <(find "$release_target" \( -name .git -o -name node_modules -o -name storage -o -name cache \) -type d -prune -o -type f -print0)
   rmdir "$release_temp"

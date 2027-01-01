@@ -7,7 +7,9 @@ if (!/^https:\/\//.test(base)) {
 const checks = [
   { path: '/', type: 'text', contains: 'No one should face a health crisis alone' },
   { path: '/crowdfunding', type: 'text', contains: 'Healthcare project proposals' },
-  { path: '/about', type: 'text', contains: 'Care begins' },
+  { path: '/about', type: 'text', contains: 'No One Should Face a Health Crisis Alone' },
+  { path: '/mission', type: 'text', contains: 'Nine areas of focus' },
+  { path: '/members', type: 'text', contains: 'Foundation members' },
   { path: '/assistance', type: 'text', contains: 'A little guidance' },
   { path: '/get-involved', type: 'text', contains: 'Volunteer with the community' },
   { path: '/gallery', type: 'text', contains: 'Our' },
