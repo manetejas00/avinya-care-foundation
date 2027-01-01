@@ -4,8 +4,6 @@ import * as React from 'react';
 import Link from 'next/link';
 import { Menu, Phone, ChevronRight } from 'lucide-react';
 import { BRAND, NAV_LINKS, MOBILE_NAV_LINKS } from '@/content/brand';
-import { waLink } from '@/lib/whatsapp';
-import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { WhatsAppButton } from '@/components/site/WhatsAppButton';
 
@@ -32,7 +30,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const navLinkClass =
-    'rounded-lg px-2.5 py-2 text-[0.84rem] font-semibold text-[#24314a] transition-colors hover:bg-orange-50 hover:text-navy-900';
+    'rounded-lg px-2 py-2 text-[0.78rem] font-semibold text-[#24314a] transition-colors hover:bg-orange-50 hover:text-navy-900';
 
   return (
     <>
@@ -41,28 +39,22 @@ export function Navbar() {
           <BrandMark />
 
           <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
-            {NAV_LINKS.filter((link) => link.href !== '/contact').map((link) => (
+            {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href} className={navLinkClass}>
                 {link.label}
               </Link>
             ))}
-            <Link href="/contact" className={navLinkClass}>
-              Contact
-            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
             <a
               href={BRAND.phoneTel}
-              className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[0.84rem] font-semibold text-navy-900 transition-colors hover:bg-orange-50 lg:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-semibold text-navy-900 transition-colors hover:bg-orange-50 2xl:inline-flex"
             >
               <Phone className="h-4 w-4 text-orange-600" aria-hidden="true" />
               {BRAND.phoneDisplay}
             </a>
-            <WhatsAppButton topic="general" label="WhatsApp" variant="outline" size="sm" className="hidden sm:inline-flex" />
-            <Button asChild variant="primary" size="sm">
-              <Link href="/donate">Donate</Link>
-            </Button>
+            <WhatsAppButton topic="general" label="WhatsApp" variant="primary" size="sm" className="hidden sm:inline-flex" />
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -106,11 +98,6 @@ export function Navbar() {
             </ul>
             <div className="mt-6 space-y-2.5">
               <WhatsAppButton topic="general" label="Get healthcare support on WhatsApp" size="lg" className="w-full" />
-              <Button asChild variant="outline" size="lg" className="w-full">
-                <Link href="/donate" onClick={() => setMobileOpen(false)}>
-                  Donate
-                </Link>
-              </Button>
               <div className="rounded-[14px] border border-line bg-paper-50 px-4 py-3 text-center">
                 <p className="text-[0.78rem] font-semibold uppercase tracking-[0.09em] text-orange-700">
                   Helpline &amp; patient support

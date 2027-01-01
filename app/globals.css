@@ -584,21 +584,3 @@
     }
   }
 }
-
-@layer components {
-  /* Diagnostics-style page hero banner */
-  .page-hero {
-    position: relative;
-    overflow: hidden;
-    color: #ffffff;
-    background:
-      radial-gradient(700px 280px at 95% 0%, rgba(242, 107, 15, 0.4), transparent 60%),
-      radial-gradient(520px 280px at 5% 100%, rgba(58, 157, 50, 0.18), transparent 60%),
-      linear-gradient(120deg, #0b1c3f, #122a58 55%, #0b4ea2);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .page-hero .eyebrow {
-    color: #ffb56f;
-  }
-}

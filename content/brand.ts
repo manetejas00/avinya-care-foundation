@@ -21,7 +21,6 @@ export const BRAND = {
       label: 'Instagram',
       handle: '@avinyacare.foundation',
       href: 'https://www.instagram.com/avinyacare_foundation/',
-      previewImage: 'https://instagram.com/avinyacare.foundation/',
     },
     x: {
       label: 'X (Twitter)',
@@ -44,10 +43,6 @@ export const BRAND = {
       href: 'https://wa.me/917447441116',
     },
   },
-  volunteerFormUrl:
-    'https://docs.google.com/forms/d/e/1FAIpQLSeiRxf0Cv3OktSKILJScVgsNHpTVAEj0M-9rOD-7vMeECXZUA/viewform',
-  campFormUrl:
-    'https://docs.google.com/forms/d/e/1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/viewform',
 } as const;
 
 /**
@@ -57,28 +52,17 @@ export const BRAND = {
  */
 export const MEMBERSHIP_FORM_URL: string | null = null;
 
+/** Primary desktop and mobile navigation aligned with the master brief §10. */
 export const NAV_LINKS = [
-  { label: 'About', href: '/about' },
-  { label: 'Mission', href: '/mission' },
-  { label: 'Our Health Camps', href: '/camps' },
-  { label: 'Services', href: '/services' },
+  { label: 'Home', href: '/' },
+  { label: 'Our Mission', href: '/mission' },
   { label: 'RAC Project', href: '/rac-project' },
+  { label: 'Our Health Camps', href: '/camps' },
+  { label: 'About Us', href: '/about' },
   { label: 'Members', href: '/members' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Diagnostics', href: '/diagnostic-services' },
+  { label: 'Donate', href: '/donate' },
 ] as const;
 
-export const MOBILE_NAV_LINKS = [
-  { label: 'About us', href: '/about' },
-  { label: 'Our mission', href: '/mission' },
-  { label: 'Our Health Camps', href: '/camps' },
-  { label: 'RAC Project', href: '/rac-project' },
-  { label: 'Services & programmes', href: '/services' },
-  { label: 'Members', href: '/members' },
-  { label: 'Patient support', href: '/assistance' },
-  { label: 'Get involved', href: '/get-involved' },
-  { label: 'Photo gallery', href: '/gallery' },
-  { label: 'Health news & updates', href: '/news' },
-  { label: 'FAQs', href: '/faqs' },
-  { label: 'Contact & help desk', href: '/contact' },
-] as const;
+export const MOBILE_NAV_LINKS = NAV_LINKS;

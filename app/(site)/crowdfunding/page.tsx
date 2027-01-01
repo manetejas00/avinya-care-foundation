@@ -61,36 +61,35 @@ export default function CrowdfundingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="on-dark page-hero relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(242,107,15,.35),transparent_55%)]" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-line bg-paper-50">
         <div className="container-site relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr]">
           <HeroReveal>
-            <Badge tone="onDark">{CROWDFUNDING_HERO.badge}</Badge>
-            <h1 className="display-title mt-5 text-[clamp(1.9rem,3.6vw,2.7rem)] text-white">
-              {CROWDFUNDING_HERO.titleLead} <span className="text-orange-500">{CROWDFUNDING_HERO.titleAccent}</span>
+            <Badge tone="orange">{CROWDFUNDING_HERO.badge}</Badge>
+            <h1 className="display-title mt-5 text-[clamp(1.9rem,3.6vw,2.7rem)] text-navy-900">
+              {CROWDFUNDING_HERO.titleLead} <span className="text-orange-600">{CROWDFUNDING_HERO.titleAccent}</span>
               <br />
               {CROWDFUNDING_HERO.titleAccent2}
             </h1>
-            <p className="mt-5 max-w-[54ch] text-[1.05rem] leading-relaxed text-white/80">{CROWDFUNDING_HERO.subtitle}</p>
+            <p className="mt-5 max-w-[54ch] text-[1.05rem] leading-relaxed text-muted">{CROWDFUNDING_HERO.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#urgent-spotlight"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-orange-500 px-6 text-[0.95rem] font-bold text-white shadow-[0_6px_16px_rgba(242,107,15,.28)] transition-colors hover:bg-orange-600"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] bg-orange-500 px-6 text-[0.95rem] font-bold text-white shadow-[0_6px_16px_rgba(242,107,15,.18)] transition-colors hover:bg-orange-600"
               >
                 {CROWDFUNDING_HERO.primaryCta} ↓
               </a>
               <a
                 href="/assistance"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-white/25 bg-white/5 px-6 text-[0.95rem] font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-[10px] border border-line bg-white px-6 text-[0.95rem] font-semibold text-navy-900 transition-colors hover:border-orange-300 hover:bg-orange-50"
               >
                 {CROWDFUNDING_HERO.secondaryCta}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
-            <p className="mt-5 max-w-[56ch] text-[0.83rem] text-white/60">{CROWDFUNDING_HERO.note}</p>
+            <p className="mt-5 max-w-[56ch] text-[0.83rem] text-muted">{CROWDFUNDING_HERO.note}</p>
           </HeroReveal>
           <HeroReveal delay={0.12} className="hidden lg:block">
-            <figure className="relative m-0 rounded-[28px] bg-white p-2.5 shadow-[0_34px_70px_-34px_rgba(11,28,63,.5)]">
+            <figure className="relative m-0 rounded-[28px] border border-line bg-white p-2.5 shadow-soft">
               <SmartImage
                 src="/assets/mobile_ambulance_clinic.jpg"
                 alt="Illustrative image for a proposed healthcare initiative"
@@ -98,7 +97,7 @@ export default function CrowdfundingPage() {
                 sizes="40vw"
                 priority
               />
-              <figcaption className="absolute bottom-3 right-3 rounded-md bg-navy-950/80 px-3 py-1 text-[0.7rem] text-white/80">
+              <figcaption className="absolute bottom-3 right-3 rounded-md border border-line bg-white/95 px-3 py-1 text-[0.7rem] font-semibold text-navy-900">
                 Illustrative image
               </figcaption>
             </figure>
@@ -138,15 +137,15 @@ export default function CrowdfundingPage() {
         </div>
       </section>
 
-      <section className="on-dark bg-navy-900">
+      <section className="border-t border-line bg-paper-50">
         <div className="container-site flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
           <div className="max-w-2xl">
-            <h2 className="display-title text-[clamp(1.4rem,2.4vw,1.9rem)] text-white">{CROWDFUNDING_CTA.title}</h2>
-            <p className="mt-3 text-[0.95rem] leading-relaxed text-white/70">{CROWDFUNDING_CTA.description}</p>
+            <h2 className="display-title text-[clamp(1.4rem,2.4vw,1.9rem)] text-navy-900">{CROWDFUNDING_CTA.title}</h2>
+            <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{CROWDFUNDING_CTA.description}</p>
           </div>
           <Link
             href="/assistance"
-            className="inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-orange-500 px-7 text-[0.95rem] font-bold text-white shadow-[0_6px_16px_rgba(242,107,15,.28)] transition-colors hover:bg-orange-600"
+            className="inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-orange-500 px-7 text-[0.95rem] font-bold text-white shadow-[0_6px_16px_rgba(242,107,15,.18)] transition-colors hover:bg-orange-600"
           >
             {CROWDFUNDING_CTA.action}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

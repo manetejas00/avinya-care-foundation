@@ -17,7 +17,9 @@ const EXPLORE_LINKS = [
   { label: 'RAC Project', href: '/rac-project' },
   { label: 'Members', href: '/members' },
   { label: 'Photo gallery', href: '/gallery' },
+  { label: 'Diagnostics', href: '/diagnostic-services' },
   { label: 'Health news & updates', href: '/news' },
+  { label: 'Contact & help desk', href: '/contact' },
   { label: 'FAQs', href: '/faqs' },
 ];
 

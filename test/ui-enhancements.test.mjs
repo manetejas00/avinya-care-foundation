@@ -27,7 +27,9 @@ test('donation CTAs route to the donate page and crowdfunding links carry campai
   const home = await read('components/site/home/HomeSections.tsx');
   const homeContent = await read('content/home.ts');
   const crowd = await read('components/site/crowdfunding/CrowdfundingClient.tsx');
-  assert.match(navbar, /<Link href="\/donate">Donate<\/Link>/);
+  const brand = await read('content/brand.ts');
+  assert.match(brand, /\{ label: 'Donate', href: '\/donate' \}/);
+  assert.match(navbar, /NAV_LINKS\.map/);
   assert.match(home, /HomeDonateSection/);
   assert.match(homeContent, /href: '\/donate'/);
   assert.match(crowd, /\/donate\?campaign=/);

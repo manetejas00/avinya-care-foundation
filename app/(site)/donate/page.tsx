@@ -58,17 +58,17 @@ export default function DonatePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="on-dark page-hero">
+      <section className="border-b border-line bg-paper-50">
         <div className="container-site py-12 md:py-16">
           <p className="eyebrow">Donate</p>
-          <h1 className="display-title mt-2 max-w-3xl text-[clamp(1.9rem,3.6vw,2.7rem)] text-white">
-            Support care that reaches people <span className="text-orange-400">early.</span>
+          <h1 className="display-title mt-2 max-w-3xl text-[clamp(1.9rem,3.6vw,2.7rem)] text-navy-900">
+            Support care that reaches people <span className="text-orange-600">early.</span>
           </h1>
-          <p className="mt-4 max-w-[62ch] text-[0.98rem] leading-relaxed text-white/80">
+          <p className="mt-4 max-w-[62ch] text-[0.98rem] leading-relaxed text-muted">
             {BRAND.slogan} Your contribution helps sustain awareness work, early-screening support and patient care
             navigation for families across {BRAND.region}.
           </p>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-[#ffd9b8]">
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-navy-800">
             <li className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Manual verification of every UPI payment</li>
             <li className="inline-flex items-center gap-1.5"><Lock className="h-4 w-4" aria-hidden="true" /> No card details or UPI PIN collected</li>
             <li className="inline-flex items-center gap-1.5"><FileText className="h-4 w-4" aria-hidden="true" /> Reference number for every submission</li>

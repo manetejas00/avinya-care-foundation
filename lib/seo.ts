@@ -17,9 +17,7 @@ export function canonical(path: string): string {
 }
 
 export function ogImage(): string {
-  // Use Instagram preview image if available, otherwise fall back to logo
-  const instaPreview = BRAND.socials.instagram.previewImage;
-  if (instaPreview) return instaPreview;
+  // Always serve a real image asset from this site (never a social profile URL).
   return `${BRAND.siteUrl}/assets/logo.png`;
 }
 
@@ -65,10 +63,10 @@ export const organizationJsonLd = {
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+91-7447441116',
-    contactType: 'emergency helpline',
+    contactType: 'customer support',
     email: BRAND.email,
     availableLanguage: ['English', 'Hindi', 'Marathi'],
-    areaServed: ['Vasai-Virar', 'Mumbai', 'Palghar', 'Maharashtra', 'India'],
+    areaServed: ['Vasai-Virar', 'Mumbai', 'Palghar', 'Maharashtra'],
   },
   areaServed: [
     { '@type': 'AdministrativeArea', name: 'Vasai-Virar' },

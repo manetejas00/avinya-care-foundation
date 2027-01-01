@@ -34,13 +34,14 @@ test('FAQ content covers required topics without fabricated claims', async () =>
   assert.doesNotMatch(faqs, /100% tax(?: deduction| benefit)/i);
 });
 
-test('FAQ route is linked from sitemap, footer and mobile navigation', async () => {
+test('FAQ route is linked from sitemap and footer while primary navigation stays focused', async () => {
   const sitemap = await read('app/sitemap.ts');
   assert.match(sitemap, /canonical\('\/faqs'\)/);
   const footer = await read('components/site/Footer.tsx');
   assert.match(footer, /label: 'FAQs', href: '\/faqs'/);
   const brand = await read('content/brand.ts');
-  assert.match(brand, /label: 'FAQs', href: '\/faqs'/);
+  assert.match(brand, /export const MOBILE_NAV_LINKS = NAV_LINKS/);
+  assert.doesNotMatch(brand, /href: '\/faqs'/);
 });
 
 test('homepage includes an FAQ preview linking to the FAQ page', async () => {
