@@ -934,6 +934,23 @@ const server = createServer(async (req, res) => {
     res.writeHead(301, {Location: '/'}); res.end(); return;
   }
 
+  if (req.method === 'GET' && ['/api/camps', '/api/camps.php'].includes(urlPath)) {
+    try {
+      const file = join(__dirname, 'storage', 'camps.json');
+      let raw = '';
+      try { raw = await readFile(file, 'utf-8'); } catch { raw = await readFile(join(__dirname, 'data', 'seed_camps.json'), 'utf-8'); }
+      const list = JSON.parse(raw || '[]');
+      const camps = (Array.isArray(list) ? list : []).filter((c) => c && c.isPublished !== false);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ status: 'ok', updatedAt: new Date().toISOString(), camps }));
+      return;
+    } catch (error) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ status: 'error', message: 'Unable to load camps.' }));
+      return;
+    }
+  }
+
   // Public donor identities, enquiry text and unverified totals are not published.
   if (req.method === 'GET' && ['/api/donations', '/api/donations/recent', '/api/donations/stats'].includes(urlPath)) {
     const body = urlPath.endsWith('/stats')
@@ -1888,6 +1905,59 @@ const server = createServer(async (req, res) => {
           await updateAppointmentStatus(id, newStatus, sessionUser.name);
           return sendJson(200, { status: 'ok', message: `Doctor booking ${id} updated to ${newStatus}.` });
         }
+      }
+
+      if (action === 'save_camp' || action === 'delete_camp') {
+        if (!['admin', 'manager'].includes(String(sessionUser.role || '').toLowerCase())) {
+          return sendJson(403, { status: 'error', message: 'Administrator permissions required.' });
+        }
+        const file = join(__dirname, 'storage', 'camps.json');
+        await mkdir(join(__dirname, 'storage'), { recursive: true });
+        let list = [];
+        try { list = JSON.parse(await readFile(file, 'utf-8')); } catch { try { list = JSON.parse(await readFile(join(__dirname, 'data', 'seed_camps.json'), 'utf-8')); } catch { list = []; } }
+        if (!Array.isArray(list)) list = [];
+        if (action === 'delete_camp') {
+          const id = String(payload.id || '').trim();
+          const next = list.filter((c) => String(c?.id || '') !== id);
+          if (next.length === list.length) return sendJson(404, { status: 'error', message: 'Camp not found.' });
+          await writeFile(file, JSON.stringify(next, null, 2), 'utf-8');
+          return sendJson(200, { status: 'ok', message: 'Camp deleted.' });
+        }
+        const input = payload.camp && typeof payload.camp === 'object' ? payload.camp : payload;
+        const title = String(input.title || '').trim();
+        if (!title) return sendJson(422, { status: 'error', message: 'Camp title is required.' });
+        const id = String(input.id || '').trim() || `camp-${Date.now()}`;
+        const slug = String(input.slug || '').trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || id;
+        const toList = (v) => Array.isArray(v) ? v.map((x) => String(x).trim()).filter(Boolean) : [];
+        const camp = {
+          id, slug, title,
+          category: String(input.category || 'Health Camp').trim(),
+          startDate: String(input.startDate || '').trim(),
+          endDate: String(input.endDate || input.startDate || '').trim(),
+          startTime: String(input.startTime || '09:00').trim(),
+          endTime: String(input.endTime || '16:00').trim(),
+          timeLabel: String(input.timeLabel || '').trim(),
+          venue: String(input.venue || '').trim(),
+          address: String(input.address || '').trim(),
+          city: String(input.city || '').trim(),
+          description: String(input.description || '').trim(),
+          services: toList(input.services),
+          eligibility: toList(input.eligibility),
+          registrationNotes: String(input.registrationNotes || '').trim(),
+          formUrl: String(input.formUrl || '').trim(),
+          registrationDeadline: String(input.registrationDeadline || '').trim(),
+          registrationOpen: input.registrationOpen !== false,
+          capacity: input.capacity === '' || input.capacity === null || input.capacity === undefined ? null : Number(input.capacity) || null,
+          statusOverride: String(input.statusOverride || '').trim(),
+          isPublished: input.isPublished !== false,
+          featured: Boolean(input.featured),
+          images: toList(input.images),
+          galleryCategory: String(input.galleryCategory || '').trim(),
+        };
+        const index = list.findIndex((c) => String(c?.id || '') === id);
+        if (index >= 0) list[index] = camp; else list.push(camp);
+        await writeFile(file, JSON.stringify(list, null, 2), 'utf-8');
+        return sendJson(200, { status: 'ok', message: 'Camp saved.', camp });
       }
 
       if (action === 'update_donation_payment_status') {

@@ -22,8 +22,17 @@ function matchesStatus(camp: HealthCamp, filter: StatusFilter, now: Date): boole
   return status === filter;
 }
 
-export function CampsClient({ camps }: { camps: HealthCamp[] }) {
+export function CampsClient({ camps: initialCamps }: { camps: HealthCamp[] }) {
+  const [camps, setCamps] = React.useState<HealthCamp[]>(initialCamps);
   const [status, setStatus] = React.useState<StatusFilter>('all');
+  React.useEffect(() => {
+    let active = true;
+    fetch('/api/camps', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((json) => { if (active && json?.status === 'ok' && Array.isArray(json.camps) && json.camps.length) setCamps(json.camps); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
   const [category, setCategory] = React.useState('all');
   const [year, setYear] = React.useState('all');
   const now = React.useMemo(() => new Date(), []);
@@ -194,7 +203,7 @@ export function CampsClient({ camps }: { camps: HealthCamp[] }) {
                       </div>
                       <div className="flex flex-wrap gap-2.5">
                         <Link
-                          href={`/camps/${camp.slug}`}
+                          href={`/camps/view?slug=${encodeURIComponent(camp.slug || camp.id)}`}
                           className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-white/20 px-4 text-[0.86rem] font-bold text-white transition-colors hover:bg-white/10"
                         >
                           View details <ArrowRight className="h-4 w-4" aria-hidden="true" />

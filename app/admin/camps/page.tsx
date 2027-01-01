@@ -24,6 +24,7 @@ import { formatAdminDate, type AdminSubmission } from '@/lib/admin';
 import { HEALTH_CAMPS } from '@/content/camps';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { CampManager } from '@/components/admin/CampManager';
 
 interface CampRegistrationRow {
   id: string;
@@ -166,6 +167,8 @@ export default function AdminCampsPage() {
           </>
         }
       />
+
+      <CampManager onChanged={reload} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <AdminPanel className="!p-4">

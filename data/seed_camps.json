@@ -1,0 +1,29 @@
+[
+  {
+    "id": "mega-health-2026-11-29",
+    "slug": "free-cancer-screening-mega-health-camp-nov-2026",
+    "title": "Free Cancer Screening & Mega Health Camp",
+    "category": "Cancer Awareness & Screening",
+    "startDate": "2026-11-29",
+    "endDate": "2026-11-29",
+    "startTime": "09:00",
+    "endTime": "16:00",
+    "timeLabel": "9:00 AM – 4:00 PM IST",
+    "venue": "Ameya Classic Club",
+    "address": "Yashwant Nagar, Virar West, Maharashtra 401303",
+    "city": "Virar West",
+    "description": "A community cancer-awareness and health screening camp organised by Avinya Care Foundation with the care team and community volunteers.",
+    "services": ["Cancer awareness and early-screening guidance", "Health checkup discussions with the care team", "Patient navigation and support enquiries"],
+    "eligibility": ["Open to community members in and around Virar West and Mumbai.", "Screening advice is not a diagnosis; follow up with a qualified clinician."],
+    "registrationNotes": "Online pre-registration for this camp has closed.",
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/viewform",
+    "registrationDeadline": "2026-11-29T16:00:00+05:30",
+    "registrationOpen": false,
+    "capacity": null,
+    "statusOverride": "",
+    "isPublished": true,
+    "featured": true,
+    "images": ["/public/assets/gallery/optimized/images/img-4136.webp", "/public/assets/gallery/optimized/images/img-4159.webp", "/public/assets/gallery/optimized/images/img-4178.webp", "/public/assets/gallery/optimized/images/img-4195.webp"],
+    "galleryCategory": "Medical Camps"
+  }
+]

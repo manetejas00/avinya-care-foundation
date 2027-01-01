@@ -113,6 +113,7 @@ if ($action === 'delete_record') {
 }
 
 if (in_array($action, ['camp_update','camp_delete','camp_send_email'],true)) { require __DIR__.'/camp-admin.php'; exit; }
+if (in_array($action, ['save_camp','delete_camp'],true)) { require __DIR__.'/camp-catalog-admin.php'; exit; }
 
 if ($action === 'camp_registrations') {
     header('Cache-Control: no-store');
