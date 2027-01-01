@@ -78,6 +78,20 @@ test('admin tables support sorting, pagination, CSV export and confirmation-safe
   assert.match(submissions, /const canVerifyDonations = role === 'admin'/);
 });
 
+test('camp registrations have compact mobile cards without losing the full reference or actions', async () => {
+  const camps = await read('app/admin/camps/page.tsx');
+  assert.match(camps, /reference\.length > 20 \? `\$\{reference\.slice\(0, 10\)\}…\$\{reference\.slice\(-5\)\}`/);
+  assert.match(camps, /className="space-y-3 md:hidden"/);
+  assert.match(camps, /className="hidden md:block"[\s\S]*<AdminTable caption="Health camp registrations">/);
+  for (const label of ['Reference', 'Camp', 'Participant', 'Phone', 'Registration status', 'Attendance', 'Registered']) {
+    assert.match(camps, new RegExp(`>${label}<`));
+  }
+  assert.match(camps, /View full registration/);
+  assert.match(camps, /<DialogTitle className="break-all">Camp registration \{selected\.reference\}<\/DialogTitle>/);
+  assert.match(camps, /<Pagination page=\{page\}/);
+  assert.match(camps, /onChange=\{\(event\) => toggleSort\(event\.target\.value\)\}/);
+});
+
 test('sitemap and llms.txt expose the donate page', async () => {
   const sitemap = await read('app/sitemap.ts');
   assert.match(sitemap, /canonical\('\/donate'\)/);

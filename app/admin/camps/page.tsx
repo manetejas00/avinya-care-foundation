@@ -49,6 +49,10 @@ function textOf(raw: Record<string, unknown>, keys: string[]): string {
   return '';
 }
 
+function shortReference(reference: string): string {
+  return reference.length > 20 ? `${reference.slice(0, 10)}…${reference.slice(-5)}` : reference;
+}
+
 function toRow(item: AdminSubmission): CampRegistrationRow {
   const raw = item.raw || {};
   const camp = textOf(raw, ['camp_title', 'campTitle', 'camp', 'camp_name', 'campName']) || item.interest || 'Health camp';
@@ -224,45 +228,128 @@ export default function AdminCampsPage() {
         />
       ) : (
         <>
-          <AdminTable caption="Health camp registrations">
-            <thead>
-              <tr>
-                <SortableTh label="Reference" sortKey="reference" sort={sort} onSort={toggleSort} />
-                <SortableTh label="Camp" sortKey="camp" sort={sort} onSort={toggleSort} />
-                <SortableTh label="Participant" sortKey="name" sort={sort} onSort={toggleSort} />
-                <SortableTh label="Phone" sortKey="phone" sort={sort} onSort={toggleSort} />
-                <SortableTh label="Registration status" sortKey="status" sort={sort} onSort={toggleSort} />
-                <SortableTh label="Attendance" sortKey="attendance" sort={sort} onSort={toggleSort} />
-                <SortableTh label="Registered" sortKey="created" sort={sort} onSort={toggleSort} />
-                <Th><span className="sr-only">Actions</span></Th>
-              </tr>
-            </thead>
-            <tbody>
+          <div className="space-y-3 md:hidden">
+            <div className="flex flex-wrap items-end gap-2">
+              <label htmlFor="camp-mobile-sort" className="flex min-w-0 flex-1 flex-col gap-1 text-xs font-semibold text-muted">
+                Sort registrations
+                <select
+                  id="camp-mobile-sort"
+                  value={sort?.key ?? 'created'}
+                  onChange={(event) => toggleSort(event.target.value)}
+                  className="field-input h-11 w-full rounded-[10px]"
+                >
+                  <option value="created">Registered</option>
+                  <option value="reference">Reference</option>
+                  <option value="camp">Camp</option>
+                  <option value="name">Participant</option>
+                  <option value="phone">Phone</option>
+                  <option value="status">Registration status</option>
+                  <option value="attendance">Attendance</option>
+                </select>
+              </label>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="min-h-11"
+                onClick={() => toggleSort(sort?.key ?? 'created')}
+                aria-label={`Sort ${sort?.dir === 'asc' ? 'descending' : 'ascending'}`}
+              >
+                {sort?.dir === 'asc' ? 'Ascending' : 'Descending'}
+              </Button>
+            </div>
+            <div className="space-y-3">
               {pageRows.map((row) => (
-                <tr key={row.id}>
-                  <Td className="w-36 max-w-36 text-navy-900">
-                    <span className="block max-w-28 truncate font-mono text-[0.78rem]" title={row.reference}>
-                      {row.reference}
-                    </span>
-                  </Td>
-                  <Td className="max-w-[14rem] text-muted">{row.camp}</Td>
-                  <Td>
-                    <span className="block font-semibold text-navy-900">{row.name}</span>
-                    {row.email ? <span className="block break-all text-[0.78rem] text-muted">{row.email}</span> : null}
-                  </Td>
-                  <Td className="whitespace-nowrap text-muted">{row.phone}</Td>
-                  <Td><StatusPill status={row.registrationStatus} /></Td>
-                  <Td><StatusPill status={row.attendanceStatus} /></Td>
-                  <Td className="whitespace-nowrap text-muted">{formatAdminDate(row.createdAt)}</Td>
-                  <Td>
-                    <Button type="button" variant="outline" size="sm" onClick={() => setSelected(row)} aria-label={`View registration ${row.reference}`}>
-                      View
-                    </Button>
-                  </Td>
-                </tr>
+                <article key={row.id} className="min-w-0 rounded-card border border-line bg-white p-4 shadow-soft">
+                  <p className="text-xs font-bold text-muted">Reference</p>
+                  <p className="mt-1 min-w-0 truncate font-mono text-[0.82rem] text-navy-900" title={row.reference}>
+                    <span aria-hidden="true">{shortReference(row.reference)}</span>
+                    <span className="sr-only">{row.reference}</span>
+                  </p>
+                  <dl className="mt-4 grid min-w-0 gap-3 text-sm">
+                    <div className="min-w-0">
+                      <dt className="text-xs font-semibold text-muted">Camp</dt>
+                      <dd className="mt-0.5 break-words text-navy-900">{row.camp}</dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="text-xs font-semibold text-muted">Participant</dt>
+                      <dd className="mt-0.5 break-words font-semibold text-navy-900">{row.name}</dd>
+                      {row.email ? <dd className="break-all text-muted">{row.email}</dd> : null}
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold text-muted">Phone</dt>
+                      <dd className="mt-0.5 break-all text-navy-900">{row.phone}</dd>
+                    </div>
+                    <div className="flex flex-wrap gap-x-4 gap-y-3">
+                      <div>
+                        <dt className="mb-1 text-xs font-semibold text-muted">Registration status</dt>
+                        <dd><StatusPill status={row.registrationStatus} /></dd>
+                      </div>
+                      <div>
+                        <dt className="mb-1 text-xs font-semibold text-muted">Attendance</dt>
+                        <dd><StatusPill status={row.attendanceStatus} /></dd>
+                      </div>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold text-muted">Registered</dt>
+                      <dd className="mt-0.5 text-navy-900">{formatAdminDate(row.createdAt)}</dd>
+                    </div>
+                  </dl>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="mt-4 min-h-11"
+                    onClick={() => setSelected(row)}
+                    aria-label={`View registration ${row.reference}`}
+                  >
+                    View full registration
+                  </Button>
+                </article>
               ))}
-            </tbody>
-          </AdminTable>
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <AdminTable caption="Health camp registrations">
+              <thead>
+                <tr>
+                  <SortableTh label="Reference" sortKey="reference" sort={sort} onSort={toggleSort} />
+                  <SortableTh label="Camp" sortKey="camp" sort={sort} onSort={toggleSort} />
+                  <SortableTh label="Participant" sortKey="name" sort={sort} onSort={toggleSort} />
+                  <SortableTh label="Phone" sortKey="phone" sort={sort} onSort={toggleSort} />
+                  <SortableTh label="Registration status" sortKey="status" sort={sort} onSort={toggleSort} />
+                  <SortableTh label="Attendance" sortKey="attendance" sort={sort} onSort={toggleSort} />
+                  <SortableTh label="Registered" sortKey="created" sort={sort} onSort={toggleSort} />
+                  <Th><span className="sr-only">Actions</span></Th>
+                </tr>
+              </thead>
+              <tbody>
+                {pageRows.map((row) => (
+                  <tr key={row.id}>
+                    <Td className="w-36 max-w-36 text-navy-900">
+                      <span className="block max-w-28 truncate font-mono text-[0.78rem]" title={row.reference}>
+                        {row.reference}
+                      </span>
+                    </Td>
+                    <Td className="max-w-[14rem] text-muted">{row.camp}</Td>
+                    <Td>
+                      <span className="block font-semibold text-navy-900">{row.name}</span>
+                      {row.email ? <span className="block break-all text-[0.78rem] text-muted">{row.email}</span> : null}
+                    </Td>
+                    <Td className="whitespace-nowrap text-muted">{row.phone}</Td>
+                    <Td><StatusPill status={row.registrationStatus} /></Td>
+                    <Td><StatusPill status={row.attendanceStatus} /></Td>
+                    <Td className="whitespace-nowrap text-muted">{formatAdminDate(row.createdAt)}</Td>
+                    <Td>
+                      <Button type="button" variant="outline" size="sm" onClick={() => setSelected(row)} aria-label={`View registration ${row.reference}`}>
+                        View
+                      </Button>
+                    </Td>
+                  </tr>
+                ))}
+              </tbody>
+            </AdminTable>
+          </div>
           <Pagination page={page} pageCount={pageCount} total={sorted.length} pageSize={PAGE_SIZE} onPageChange={setPage} />
         </>
       )}
