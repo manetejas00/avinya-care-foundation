@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: canonical('/privacy'), changeFrequency: 'yearly', priority: 0.3, lastModified },
     { url: canonical('/terms'), changeFrequency: 'yearly', priority: 0.3, lastModified },
     { url: canonical('/get-involved'), changeFrequency: 'monthly', priority: 0.7, lastModified },
+    { url: canonical('/faqs'), changeFrequency: 'monthly', priority: 0.6, lastModified },
   ];
 
   return staticRoutes;

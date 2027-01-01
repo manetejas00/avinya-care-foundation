@@ -70,5 +70,6 @@ export const MOBILE_NAV_LINKS = [
   { label: 'Patient stories', href: '/stories' },
   { label: 'Impact & transparency', href: '/transparency' },
   { label: 'Health news & updates', href: '/news' },
+  { label: 'FAQs', href: '/faqs' },
   { label: 'Contact & help desk', href: '/contact' },
 ] as const;

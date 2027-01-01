@@ -16,6 +16,7 @@ const checks = [
   { path: '/privacy', type: 'text', contains: 'Privacy notice' },
   { path: '/terms', type: 'text', contains: 'Website terms and service information' },
   { path: '/coming-soon', type: 'text', contains: 'Coming soon' },
+  { path: '/faqs', type: 'text', contains: 'Frequently asked' },
   { path: '/robots.txt', type: 'text', contains: 'sitemap.xml' },
   { path: '/llms.txt', type: 'text', contains: 'AvinyaCareFoundation' },
   { path: '/assets/logo.png', type: 'asset' },
@@ -78,7 +79,18 @@ for (const check of checks) {
 
     if (check.type === 'redirect') {
       const expectedStatus = check.status || 302;
-      ok = response.status === expectedStatus && response.headers.get('location') === check.location;
+      const actualLocation = response.headers.get('location') || '';
+      let locationOk = actualLocation === check.location;
+      if (!locationOk) {
+        try {
+          const expected = new URL(check.location);
+          const actual = new URL(actualLocation, url);
+          locationOk = expected.origin === actual.origin && expected.pathname === actual.pathname;
+        } catch {
+          locationOk = false;
+        }
+      }
+      ok = response.status === expectedStatus && locationOk;
     }
     if (ok && check.type === 'text') ok = body.includes(check.contains);
     if (ok && check.type === 'json') {

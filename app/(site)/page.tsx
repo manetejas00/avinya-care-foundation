@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Quote } from 'lucide-react';
+import { ArrowRight, ChevronDown, Quote } from 'lucide-react';
 import { COMMUNITY_VOICES, IMPACT } from '@/content/home';
+import { FAQ_ITEMS } from '@/content/faqs';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMeta, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 import { SectionHeading } from '@/components/site/SectionHeading';
@@ -116,6 +117,40 @@ export default function HomePage() {
       </section>
 
       <HomeGetInvolved />
+
+      <section className="section-space bg-white" aria-labelledby="home-faq-title">
+        <div className="container-site">
+          <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+            <div>
+              <p className="eyebrow">Frequently asked questions</p>
+              <h2 id="home-faq-title" className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">
+                Answers before you <span className="text-orange-500">reach out.</span>
+              </h2>
+              <p className="mt-4 max-w-[46ch] text-[1rem] leading-relaxed text-muted">
+                Common questions about assistance, camps, diagnostics, donations, and privacy — answered clearly.
+              </p>
+              <Button asChild variant="outline" className="mt-6">
+                <Link href="/faqs">
+                  View all FAQs
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+            <div className="divide-y divide-line rounded-card border border-line bg-paper-50">
+              {FAQ_ITEMS.slice(0, 5).map((item) => (
+                <details key={item.question} className="group">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-navy-900 marker:content-none [&::-webkit-details-marker]:hidden">
+                    <span>{item.question}</span>
+                    <ChevronDown className="h-5 w-5 shrink-0 text-orange-600 transition-transform duration-150 group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <p className="px-5 pb-5 text-[0.92rem] leading-relaxed text-muted">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <HomeContact />
       <HomeFinalCta />
     </>

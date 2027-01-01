@@ -18,6 +18,7 @@ const EXPLORE_LINKS = [
   { label: 'Cancer awareness & screening', href: '/services' },
   { label: 'Our gallery', href: '/gallery' },
   { label: 'Community events', href: '/events' },
+  { label: 'FAQs', href: '/faqs' },
 ];
 
 const INVOLVED_LINKS = [
