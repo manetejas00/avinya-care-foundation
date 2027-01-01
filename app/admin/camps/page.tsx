@@ -113,7 +113,7 @@ export default function AdminCampsPage() {
     });
   }, [allRows, search, campFilter, statusFilter, attendanceFilter]);
 
-  const { sorted, sort, toggleSort } = useSortedRows(
+  const { sorted, sort, toggleSort, setSort } = useSortedRows(
     filtered,
     {
       reference: (row) => row.reference,
@@ -235,7 +235,10 @@ export default function AdminCampsPage() {
                 <select
                   id="camp-mobile-sort"
                   value={sort?.key ?? 'created'}
-                  onChange={(event) => toggleSort(event.target.value)}
+                  onChange={(event) => setSort({
+                    key: event.target.value,
+                    dir: event.target.value === 'created' ? 'desc' : 'asc',
+                  })}
                   className="field-input h-11 w-full rounded-[10px]"
                 >
                   <option value="created">Registered</option>
@@ -280,15 +283,13 @@ export default function AdminCampsPage() {
                       <dt className="text-xs font-semibold text-muted">Phone</dt>
                       <dd className="mt-0.5 break-all text-navy-900">{row.phone}</dd>
                     </div>
-                    <div className="flex flex-wrap gap-x-4 gap-y-3">
-                      <div>
-                        <dt className="mb-1 text-xs font-semibold text-muted">Registration status</dt>
-                        <dd><StatusPill status={row.registrationStatus} /></dd>
-                      </div>
-                      <div>
-                        <dt className="mb-1 text-xs font-semibold text-muted">Attendance</dt>
-                        <dd><StatusPill status={row.attendanceStatus} /></dd>
-                      </div>
+                    <div>
+                      <dt className="mb-1 text-xs font-semibold text-muted">Registration status</dt>
+                      <dd><StatusPill status={row.registrationStatus} /></dd>
+                    </div>
+                    <div>
+                      <dt className="mb-1 text-xs font-semibold text-muted">Attendance</dt>
+                      <dd><StatusPill status={row.attendanceStatus} /></dd>
                     </div>
                     <div>
                       <dt className="text-xs font-semibold text-muted">Registered</dt>

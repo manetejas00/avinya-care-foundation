@@ -207,7 +207,7 @@ export function useSortedRows<T>(
   rows: T[],
   accessors: Record<string, (row: T) => string | number>,
   initial: SortState = null,
-): { sorted: T[]; sort: SortState; toggleSort: (key: string) => void } {
+): { sorted: T[]; sort: SortState; toggleSort: (key: string) => void; setSort: (state: SortState) => void } {
   const [sort, setSort] = React.useState<SortState>(initial);
   const sorted = React.useMemo(() => {
     if (!sort) return rows;
@@ -231,7 +231,7 @@ export function useSortedRows<T>(
     );
   }, []);
 
-  return { sorted, sort, toggleSort };
+  return { sorted, sort, toggleSort, setSort };
 }
 
 export function SortableTh({

@@ -1,6 +1,18 @@
 {
   "schema_version": 1,
-  "file_ownership": {},
+  "file_ownership": {
+    "C:/Tejas Project/avinya-care-foundation": "parent",
+    "C:/Tejas Project/avinya-diagnostics": "diagnostics-responsive-qa"
+  },
   "active_assignments": [],
-  "completed_assignments": []
+  "completed_assignments": [
+    {
+      "task_id": "D-RESP-2027-01-01",
+      "agent": "diagnostics-responsive-qa",
+      "assigned_files": ["C:/Tejas Project/avinya-diagnostics"],
+      "files_that_must_not_be_modified": ["C:/Tejas Project/avinya-care-foundation"],
+      "reporting_format": "evidence-based route and viewport matrix; tests, findings, blockers and changed files",
+      "result": "Implemented and tested limited public responsive improvements; authenticated and API-backed workflows remain blocked."
+    }
+  ]
 }
