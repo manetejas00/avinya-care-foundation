@@ -32,15 +32,18 @@ function isWithinRange(value: string | undefined, days: number | null): boolean 
 function BarRow({ label, count, total, tone }: { label: string; count: number; total: number; tone: string }) {
   const pct = total > 0 ? Math.round((count / total) * 100) : 0;
   return (
-    <div>
-      <div className="flex items-center justify-between gap-3 text-[0.82rem]">
-        <span className="font-semibold text-navy-900">{label}</span>
-        <span className="text-muted">
-          {count} <span className="text-[0.74rem]">({pct}%)</span>
-        </span>
+    <div className="flex items-start gap-3">
+      <div className="flex-1">
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <span className="font-semibold text-navy-900 text-[0.82rem]">{label}</span>
+          <span className="text-[0.72rem] text-muted">{count} <span className="text-[0.64rem]">({pct}%)</span></span>
+        </div>
+        <div className="h-2 rounded-full bg-paper-100 overflow-hidden" aria-hidden="true">
+          <div className={`h-full rounded-full ${tone}`} style={{ width: `${pct}%` }} />
+        </div>
       </div>
-      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-paper-100" aria-hidden="true">
-        <div className={`h-full rounded-full ${tone}`} style={{ width: `${pct}%` }} />
+      <div className="w-16 text-right text-[0.76rem] text-muted">
+        {formatCurrency(Number(total || 0), { maximumFractionDigits: 0 })}
       </div>
     </div>
   );
@@ -148,20 +151,17 @@ export default function AdminDashboardPage() {
         actions={
           <>
             <div className="flex items-center gap-1 rounded-[10px] border border-line bg-white p-1" role="group" aria-label="Filter dashboard by date range">
-              {([['all', 'All time'], ['30', 'Last 30 days'], ['7', 'Last 7 days']] as const).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={range === value}
-                  onClick={() => setRange(value)}
-                  className={`h-8 rounded-lg px-3 text-[0.78rem] font-semibold transition-colors ${
-                    range === value ? 'bg-navy-900 text-white' : 'text-navy-800 hover:bg-orange-50'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            {([['all', 'All time'], ['30', 'Last 30 days'], ['7', 'Last 7 days']] as const).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={range === value}
+                onClick={() => setRange(value)}
+                className={`h-8 rounded-lg px-3 text-[0.78rem] font-semibold transition-colors ${range === value ? 'bg-navy-900 text-white' : 'text-navy-800 hover:bg-orange-50'}`}
+              >
+                {label}
+              </button>
+            ))}
             <button
               type="button"
               onClick={reload}
@@ -169,9 +169,10 @@ export default function AdminDashboardPage() {
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh data
             </button>
+          </div>
           </>
         }
-      />
+        />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => {
@@ -204,9 +205,9 @@ export default function AdminDashboardPage() {
             <Link
               key={stat.label}
               href={stat.href}
-              className="flex items-center justify-between gap-3 rounded-card border border-line bg-white px-5 py-4 shadow-soft transition-colors hover:border-orange-100 hover:bg-orange-50/40"
+              className="flex items-center justify-between rounded-card border border-line bg-white px-5 py-4 shadow-soft transition-colors hover:border-orange-100 hover:bg-orange-50/40"
             >
-              <span className="inline-flex items-center gap-2.5 text-[0.86rem] font-semibold text-navy-900">
+              <span className="inline-flex items-center gap-2 text-[0.86rem] font-semibold text-navy-900">
                 <Icon className="h-4 w-4 text-blue-700" aria-hidden="true" /> {stat.label}
               </span>
               <span className="text-[1.05rem] font-extrabold text-navy-900">{stat.value}</span>
@@ -239,8 +240,7 @@ export default function AdminDashboardPage() {
           <p className="mt-1 text-[0.8rem] text-muted">Donation records that need a human follow-up.</p>
           {pendingTaskItems.length === 0 ? (
             <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-line bg-paper-50 p-4 text-sm text-muted">
-              <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#2f8f28]" aria-hidden="true" />
-              Nothing pending right now. Verified payments show up under all time.
+              <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#2f8f28]" aria-hidden="true" /> Nothing pending right now. Verified payments show up under all time.
             </div>
           ) : (
             <ul className="mt-3 divide-y divide-line/70">

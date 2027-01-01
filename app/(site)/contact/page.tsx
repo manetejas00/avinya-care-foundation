@@ -27,7 +27,7 @@ const jsonLd = {
 const QUICK_CARDS = [
   { icon: Phone, title: 'Call the help desk', text: BRAND.phoneDisplay, href: BRAND.phoneTel, note: BRAND.hours },
   { icon: Mail, title: 'Email the team', text: BRAND.email, href: `mailto:${BRAND.email}`, note: 'Response times depend on team availability.' },
-  { icon: MapPin, title: 'Visit the office', text: `${BRAND.addressLine1}, ${BRAND.addressLine2}`, href: undefined, note: BRAND.region },
+  { icon: MapPin, title: 'Visit the office', text: BRAND.addressLine1 + ', ' + BRAND.addressLine2, href: undefined, note: BRAND.region },
 ];
 
 export default function ContactPage() {

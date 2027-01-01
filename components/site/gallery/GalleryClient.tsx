@@ -13,13 +13,13 @@ import { Reveal } from '@/components/site/Reveal';
 function MediaThumb({ item, aspect }: { item: GalleryItem; aspect?: string }) {
   return (
     <div className={`relative ${aspect ?? 'h-full'} w-full overflow-hidden bg-navy-900`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* eslint-disable-next-line @next/next/no-img-element */ }
       <img
         src={item.image}
         alt={item.alt_text || item.title}
         loading="lazy"
         decoding="async"
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
       />
       {isVideoItem(item) ? (
         <span className="absolute inset-0 flex items-center justify-center bg-navy-950/25">
@@ -116,11 +116,7 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
                 setCategory(name);
                 setOpenIndex(null);
               }}
-              className={`h-10 rounded-[10px] border px-4 text-[0.84rem] font-semibold transition-colors ${
-                category === name
-                  ? 'border-navy-900 bg-navy-900 text-white'
-                  : 'border-line bg-white text-navy-800 hover:border-orange-200 hover:bg-orange-50'
-              }`}
+              className={`h-10 rounded-[10px] border px-4 text-[0.84rem] font-semibold transition-colors ${category === name ? 'border-navy-900 bg-navy-900 text-white' : 'border-line bg-white text-navy-800 hover:border-orange-200 hover:bg-orange-50'}`}
             >
               {name}
             </button>
@@ -175,7 +171,9 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
 
             {others.length ? (
               <div className="mt-10">
-                {featured.length ? <h2 className="mb-4 text-[1rem] font-extrabold text-navy-900">More from our work</h2> : null}
+                {featured.length ? (
+                  <h2 className="mb-4 text-[1rem] font-extrabold text-navy-900">More from our work</h2>
+                ) : null}
                 <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 [column-fill:_balance]">
                   {others.map((item, position) => {
                     const index = filtered.indexOf(item);
@@ -222,128 +220,6 @@ export function GalleryClient({ initial }: { initial: GalleryItem[] }) {
           </>
         )}
       </div>
-
-      <Dialog open={openIndex !== null} onOpenChange={(open) => (!open ? setOpenIndex(null) : undefined)}>
-        {activeItem ? (
-          <DialogContent
-            className="max-w-5xl bg-navy-950 text-white"
-            closeLabel="Close gallery viewer"
-            showClose={false}
-            onKeyDown={(event) => {
-              if (event.key === 'ArrowRight') {
-                event.preventDefault();
-                go(1);
-              } else if (event.key === 'ArrowLeft') {
-                event.preventDefault();
-                go(-1);
-              }
-            }}
-            onTouchStart={(event) => {
-              touchStartX.current = event.touches[0]?.clientX ?? null;
-            }}
-            onTouchEnd={(event) => {
-              if (touchStartX.current === null) return;
-              const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
-              touchStartX.current = null;
-              if (Math.abs(delta) > 44) go(delta < 0 ? 1 : -1);
-            }}
-          >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-              <span className="font-mono text-[0.8rem] text-white/70" aria-hidden="true">
-                {String((openIndex ?? 0) + 1).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
-              </span>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => go(-1)}
-                  aria-label="Previous gallery item"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10"
-                >
-                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => go(1)}
-                  aria-label="Next gallery item"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10"
-                >
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(null)}
-                  aria-label="Close gallery viewer"
-                  className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy-900 transition-colors hover:bg-paper-100"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className="overflow-y-auto">
-              <div className="relative flex max-h-[56dvh] items-center justify-center bg-black">
-                {isVideoItem(activeItem) ? (
-                  <video
-                    key={activeItem.id}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={activeItem.image}
-                    className="max-h-[56dvh] w-full"
-                    src={activeItem.video || undefined}
-                  >
-                    Your browser does not support the video tag.
-                  </video>
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={activeItem.image}
-                    alt={activeItem.alt_text || activeItem.title}
-                    className="max-h-[56dvh] w-auto object-contain"
-                  />
-                )}
-                <button
-                  type="button"
-                  onClick={() => go(-1)}
-                  aria-label="Previous gallery item"
-                  className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy-950/70 text-white hover:bg-navy-950 sm:inline-flex"
-                >
-                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => go(1)}
-                  aria-label="Next gallery item"
-                  className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy-950/70 text-white hover:bg-navy-950 sm:inline-flex"
-                >
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-              <div className="space-y-3 p-6">
-                <Badge tone="onDark">{activeItem.category}</Badge>
-                <DialogTitle className="text-white">{activeItem.title}</DialogTitle>
-                <DialogDescription className="text-white/75">
-                  {activeItem.description || activeItem.short_description}
-                </DialogDescription>
-                <div className="flex flex-wrap items-center gap-4 pt-1 text-[0.82rem] text-white/65">
-                  {activeItem.location ? (
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-orange-500" aria-hidden="true" />
-                      {activeItem.location}
-                    </span>
-                  ) : null}
-                  {activeItem.event_date ? (
-                    <span className="inline-flex items-center gap-1.5">
-                      <CalendarDays className="h-4 w-4 text-orange-500" aria-hidden="true" />
-                      {formatDate(activeItem.event_date)}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          </DialogContent>
-        ) : null}
-      </Dialog>
     </section>
   );
 }

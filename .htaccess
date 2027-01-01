@@ -60,6 +60,11 @@ Options -Indexes
   RewriteCond %{DOCUMENT_ROOT}/$1/__next.$2/__PAGE__.txt -f
   RewriteRule ^(.+)/__next\.([^/.]+)\.__PAGE__\.txt$ $1/__next.$2/__PAGE__.txt [L]
 
+  # Explicit admin clean URLs (avoid repo/admin directory resolution)
+  RewriteRule ^admin/?$ admin.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^admin/([A-Za-z0-9_-]+)/?$ $1.html [L]
+
   # Clean page URLs served from Next static export (.html files)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
