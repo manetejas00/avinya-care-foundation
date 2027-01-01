@@ -63,7 +63,7 @@ Options -Indexes
   # Explicit admin clean URLs (avoid repo/admin directory resolution)
   RewriteRule ^admin/?$ admin.html [L]
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-  RewriteRule ^admin/([A-Za-z0-9_-]+)/?$ $1.html [L]
+  RewriteRule ^admin/([A-Za-z0-9_-]+)/?$ admin/$1.html [L]
 
   # Clean page URLs served from Next static export (.html files)
   RewriteCond %{REQUEST_FILENAME} !-f
