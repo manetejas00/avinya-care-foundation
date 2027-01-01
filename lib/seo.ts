@@ -59,7 +59,7 @@ export const organizationJsonLd = {
   logo: `${BRAND.siteUrl}/assets/logo.png`,
   image: `${BRAND.siteUrl}/assets/logo.png`,
   description:
-    'Cancer-focused humanitarian nonprofit organization providing awareness, early-screening support, subsidized doctor consultations, patient care navigation and medical crowdfunding across Vasai-Virar and Mumbai.',
+    'Avinya Care Foundation is a registered public charitable trust established in 2022, focused on cancer awareness, early screening, preventive healthcare, affordable diagnostics and patient support across Maharashtra.',
   telephone: '+91-7447441116',
   email: BRAND.email,
   contactPoint: {

@@ -1,8 +1,8 @@
 import * as React from 'react';
 import Link from 'next/link';
-import { AlertTriangle, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { InfoPage } from '@/content/pages';
-import { Reveal } from '@/components/site/Reveal';
+import { breadcrumbJsonLd } from '@/lib/seo';
 
 interface InfoPageViewProps {
   page: InfoPage;
@@ -14,48 +14,58 @@ interface InfoPageViewProps {
 export function InfoPageView({ page, children, actions }: InfoPageViewProps) {
   return (
     <>
-      <section className="on-dark page-hero relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(242,107,15,.32),transparent_55%)]" aria-hidden="true" />
-        <div className="container-narrow relative py-14 md:py-20">
-          <Reveal>
-            {page.eyebrow ? <p className="eyebrow">{page.eyebrow}</p> : null}
-            <h1 className="display-title mt-3 text-[clamp(1.9rem,3.6vw,2.7rem)] text-white">{page.title}</h1>
-            <p className="mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-white/80">{page.lead}</p>
-            {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
-            {page.alert ? (
-              <div className="mt-7 flex items-start gap-3 rounded-2xl border border-orange-500/40 bg-orange-500/10 p-5">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" aria-hidden="true" />
-                <div>
-                  <p className="text-[0.95rem] font-bold text-white">{page.alert.title}</p>
-                  <p className="mt-1 text-[0.9rem] leading-relaxed text-white/75">{page.alert.body}</p>
-                </div>
-              </div>
-            ) : null}
-          </Reveal>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              '@context': 'https://schema.org',
+              '@type': 'WebPage',
+              name: page.seo.title,
+              description: page.seo.description,
+            },
+            breadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: page.title, path: page.seo.path },
+            ]),
+          ]),
+        }}
+      />
+      <section className="border-b border-line bg-paper-50">
+        <div className="container-narrow py-12 md:py-16">
+          {page.eyebrow ? <p className="eyebrow">{page.eyebrow}</p> : null}
+          <h1 className="display-title mt-3 text-[clamp(1.9rem,3.8vw,2.8rem)]">{page.title}</h1>
+          <p className="mt-4 max-w-[62ch] text-[1.02rem] leading-relaxed text-muted">{page.lead}</p>
+          {actions ? <div className="mt-7 flex flex-wrap gap-2.5">{actions}</div> : null}
+          {page.alert ? (
+            <div className="mt-7 rounded-[12px] border border-orange-200 bg-orange-50 p-5" role="note">
+              <p className="text-[0.95rem] font-extrabold text-orange-800">{page.alert.title}</p>
+              <p className="mt-1 text-[0.92rem] leading-relaxed text-orange-900/90">{page.alert.body}</p>
+            </div>
+          ) : null}
         </div>
       </section>
 
-      <section className="section-space bg-paper-50">
+      <section className="section-space bg-white">
         <div className="container-narrow space-y-6">
           {children}
           {page.sections.map((section, index) => (
-            <Reveal key={section.heading} delay={index * 0.04}>
-              <article className="rounded-card border border-line bg-white p-7 shadow-soft md:p-9">
-                <p className="text-[0.78rem] font-extrabold uppercase tracking-[0.09em] text-orange-700">
-                  {String(index + 1).padStart(2, '0')}
-                </p>
-                <h2 className="mt-2 font-extrabold text-[1.15rem] leading-tight text-navy-900">{section.heading}</h2>
-                <div className="prose-editorial mt-3 text-[0.98rem] text-ink">
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-              </article>
-            </Reveal>
+            <article key={section.heading} className="rounded-card border border-line bg-paper-50 p-6 md:p-8">
+              <p className="text-[0.78rem] font-extrabold uppercase tracking-[0.09em] text-orange-700">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <h2 className="mt-2 font-extrabold text-[1.15rem] leading-tight text-navy-900">{section.heading}</h2>
+              <div className="prose-editorial mt-3 text-[0.98rem] text-ink">
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </article>
           ))}
-          <p className="pt-4 text-center text-[0.82rem] text-muted">
+          <p className="pt-4 text-[0.88rem]">
             <Link href="/" className="inline-flex items-center gap-1 font-semibold text-blue-700 underline-offset-4 hover:underline">
-              Back to home <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Back to home <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </p>
         </div>

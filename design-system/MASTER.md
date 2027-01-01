@@ -8,19 +8,23 @@
 
 ## 1. Brand & Visual Identity
 
-### Primary Color Palette
-- **Navy**: `#1e293b` — Primary text, navigation, reliable trust
-- **Orange**: `#ff6b35` — Accent actions, CTAs, highlights
-- **Paper**: `#f8fafc` — Backgrounds, cards, clean canvas
-- **Ink**: `#0f172a` — Primary body text (accessible contrast)
-- **Muted**: `#64748b` — Secondary text, disabled states
-- **Success**: `#10b981` — Positive status, verified
-- **Warning**: `#f59e0b` — Warnings, pending attention
-- **Error**: `#ef4444` — Errors, failed states
+> **2027 redesign note:** the tokens below are now defined in `app/globals.css` (`@theme`).
+> The Foundation uses a premium light theme: warm off-white surfaces (`#fbf9f6`), soft healthcare blue
+> (`#0b4ea2` family) as primary, healthcare green (`#2f8f5b` family) as the trustworthy secondary accent, and
+> the original brand orange (`#f26b0f`) kept for CTAs and section labels. Navy (`#0b1c3f`) remains the ink colour.
+> No dark page themes, no scroll-triggered animations, minimal shadows, radius ≤ 12–14px, 44px+ touch targets.
+> All public enquiries use contextual WhatsApp buttons; the only public forms are the donation flow and the
+> membership Google Form (URL pending).
 
-### Secondary Accent Palette (Optional)
-- **Teal**: `#0d9488` — Health/wellness emphasis
-- **Rose**: `#f87171` — Alert/caution states
+### Primary Color Palette (current tokens)
+- **Navy**: `#0b1c3f` — Primary ink and headings (navy scale 50–950)
+- **Blue**: `#0b4ea2` — Primary links and secondary actions (blue 50–800)
+- **Green**: `#2f8f5b` — Healthcare trust accents, verified facts (green 50–800)
+- **Orange**: `#f26b0f` — Primary CTAs and section labels (orange 50–800)
+- **Paper**: `#fbf9f6` — Warm off-white surfaces (paper 50–300)
+- **Ink**: `#111c36` — Primary body text (accessible contrast)
+- **Muted**: `#5c6678` — Secondary text
+- **Line**: `#e8dfd5` — Soft borders
 
 ### Brand Values Reflected in Design
 - **Trust**: Navy conveys reliability and professionalism

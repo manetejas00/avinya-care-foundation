@@ -66,12 +66,12 @@ export function DiagnosticsCatalogue() {
               </a>
             </Button>
             <Button asChild variant="outline" size="sm">
-              <a href={diagnosticsUrl('/packages')} target="_blank" rel="noopener noreferrer">
+              <a href={diagnosticsUrl('/health-packages')} target="_blank" rel="noopener noreferrer">
                 All packages <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
             <Button asChild variant="primary" size="sm">
-              <a href={diagnosticsUrl('/book')} target="_blank" rel="noopener noreferrer">
+              <a href={diagnosticsUrl('/tests')} target="_blank" rel="noopener noreferrer">
                 Book a test <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
@@ -146,7 +146,7 @@ export function DiagnosticsCatalogue() {
                       </dl>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <Button asChild variant="primary" size="sm" className="flex-1">
-                          <a href={diagnosticsUrl(`/book?test=${test.id}`)} target="_blank" rel="noopener noreferrer">
+                          <a href={diagnosticsUrl(`/tests/${test.id}`)} target="_blank" rel="noopener noreferrer">
                             Book on Diagnostics <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         </Button>
@@ -182,12 +182,12 @@ export function DiagnosticsCatalogue() {
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         <Button asChild variant="primary" size="sm" className="flex-1">
-                          <a href={diagnosticsUrl(`/book?package=${pkg.id}`)} target="_blank" rel="noopener noreferrer">
+                          <a href={diagnosticsUrl(`/health-packages/${pkg.slug || pkg.id}`)} target="_blank" rel="noopener noreferrer">
                             Book package <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         </Button>
                         <Button asChild variant="outline" size="sm">
-                          <a href={diagnosticsUrl(`/packages/${pkg.slug || pkg.id}`)} target="_blank" rel="noopener noreferrer">
+                          <a href={diagnosticsUrl(`/health-packages/${pkg.slug || pkg.id}`)} target="_blank" rel="noopener noreferrer">
                             Details
                           </a>
                         </Button>

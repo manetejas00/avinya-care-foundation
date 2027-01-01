@@ -29,16 +29,20 @@ test('NGO exposes read-only diagnostics integration proxy with sanitisation and 
 test('diagnostics services page integrates cross-site links and fallback UI', async () => {
   const page = await read('app/(site)/diagnostic-services/page.tsx');
   const catalogue = await read('components/site/diagnostics-integration/DiagnosticsCatalogue.tsx');
-  const brand = await read('content/brand.ts');
   const footer = await read('components/site/Footer.tsx');
   assert.match(page, /Avinya Diagnostics/);
-  assert.match(page, /Book a diagnostic test/);
+  assert.match(page, /Explore diagnostic tests/);
+  assert.match(page, /diagnosticsUrl\('\/tests'\)/);
+  assert.match(page, /diagnosticsUrl\('\/health-packages'\)/);
   assert.match(catalogue, /loadDiagnosticTestsCatalogue/);
   assert.match(catalogue, /temporarily unavailable/);
-  assert.match(catalogue, /diagnosticsUrl\(`\/book\?test=/);
-  assert.match(catalogue, /diagnosticsUrl\('\/packages'\)/);
-  assert.match(brand, /\/diagnostic-services/);
-  assert.match(footer, /diagnostics\.avinyacarefoundation\.org/);
+  assert.match(catalogue, /diagnosticsUrl\(`\/tests\/\$\{test\.id\}`\)/);
+  assert.match(catalogue, /diagnosticsUrl\('\/health-packages'\)/);
+  const bridge = await read('components/site/home/DiagnosticsBridge.tsx');
+  assert.match(bridge, /\/diagnostic-services/);
+  assert.match(footer, /diagnosticsUrl/);
+  const integration = await read('content/integration.ts');
+  assert.match(integration, /diagnostics\.avinyacarefoundation\.org/);
   const home = await read('app/(site)/page.tsx');
   assert.match(home, /DiagnosticsBridge/);
   for (const source of [page, catalogue]) {
@@ -60,9 +64,11 @@ test('diagnostics repository integration API and foundation links exist', async 
   assert.match(routes, /\/v1\/integration\/tests/);
   assert.match(routes, /\/v1\/integration\/packages/);
   assert.match(routes, /\/v1\/integration\/health/);
-  const layout = await readFile(new URL('src/layouts/PublicLayout.jsx', diagRoot), 'utf8');
-  assert.match(layout, /\/ngo-support/);
-  assert.match(layout, /BRAND\.foundation\.assistance/);
-  const brand = await readFile(new URL('src/lib/brand.js', diagRoot), 'utf8');
+  const header = await readFile(new URL('components/site/SiteHeader.tsx', diagRoot), 'utf8');
+  const footer = await readFile(new URL('components/site/SiteFooter.tsx', diagRoot), 'utf8');
+  assert.match(header, /Avinya Diagnostics/);
+  assert.match(footer, /\/ngo-support/);
+  assert.match(footer, /FOUNDATION/);
+  const brand = await readFile(new URL('content/site.ts', diagRoot), 'utf8');
   assert.match(brand, /avinyacarefoundation\.org/);
 });

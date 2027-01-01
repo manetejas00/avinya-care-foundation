@@ -11,6 +11,7 @@ import { submitForm } from '@/lib/api';
 import { formatCurrency } from '@/lib/format';
 import { validateDonation, type ValidationErrors } from '@/lib/validation';
 import { BRAND } from '@/content/brand';
+import { waLink } from '@/lib/whatsapp';
 import { trackEvent } from '@/lib/analytics';
 
 export interface DonateCampaignOption {
@@ -285,7 +286,7 @@ export function DonateExperience({ campaigns }: Props) {
           <p className="font-semibold text-navy-900">Every contribution helps us build awareness, early-screening support and care navigation.</p>
           <p className="mt-1">
             Want to do more?{' '}
-            <a href={BRAND.volunteerFormUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 underline underline-offset-4">
+            <a href={waLink('volunteer')} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 underline underline-offset-4">
               Volunteer with us
             </a>{' '}
             or{' '}

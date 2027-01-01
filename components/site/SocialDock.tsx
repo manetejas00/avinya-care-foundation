@@ -1,10 +1,15 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowUp, Phone } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { BRAND } from '@/content/brand';
+import { waLink } from '@/lib/whatsapp';
 import { SocialIcon } from '@/components/site/SocialIcon';
 
+/**
+ * Desktop-only floating actions. On small screens the sticky MobileActionBar
+ * provides the primary actions instead.
+ */
 export function SocialDock() {
   const [showTop, setShowTop] = React.useState(false);
 
@@ -16,7 +21,7 @@ export function SocialDock() {
   }, []);
 
   return (
-    <div className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2 print:hidden">
+    <div className="fixed bottom-5 right-5 z-30 hidden flex-col items-end gap-2 print:hidden md:flex">
       {showTop ? (
         <button
           type="button"
@@ -28,14 +33,7 @@ export function SocialDock() {
         </button>
       ) : null}
       <a
-        href={BRAND.phoneTel}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/15 bg-white/95 text-navy-900 shadow-soft transition-colors hover:border-blue-600 hover:text-blue-700 sm:hidden"
-        aria-label={`Call ${BRAND.phoneDisplay}`}
-      >
-        <Phone className="h-4 w-4" aria-hidden="true" />
-      </a>
-      <a
-        href={BRAND.whatsapp}
+        href={waLink('general')}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex h-13 w-13 items-center justify-center rounded-full bg-blue-700 text-white shadow-lift transition-colors hover:bg-blue-800"

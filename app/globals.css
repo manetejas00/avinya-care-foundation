@@ -31,6 +31,13 @@
   --color-orange-100: #ffe9d6;
   --color-orange-50: #fff4ea;
 
+  /* Healthcare green — care, wellbeing and verified-fact accents */
+  --color-green-800: #1f6b42;
+  --color-green-700: #26784b;
+  --color-green-600: #2f8f5b;
+  --color-green-100: #e8f5ee;
+  --color-green-50: #f2faf6;
+
   /* Warm neutrals — page background and hairlines */
   --color-paper-50: #fbf9f6;
   --color-paper-100: #f6f1ec;

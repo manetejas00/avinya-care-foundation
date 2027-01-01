@@ -7,6 +7,7 @@ export const BRAND = {
   phoneDisplay: '+91 744 744 1116',
   phoneTel: 'tel:+917447441116',
   phoneDigits: '7447441116',
+  whatsappNumber: '917447441116',
   whatsapp: 'https://wa.me/917447441116',
   email: 'info@avinyacarefoundation.org',
   addressLine1: '210, Global Plaza, Global City',
@@ -18,7 +19,7 @@ export const BRAND = {
   socials: {
     instagram: {
       label: 'Instagram',
-      handle: '@avinyacare_foundation',
+      handle: '@avinyacare.foundation',
       href: 'https://www.instagram.com/avinyacare_foundation/',
       previewImage: 'https://instagram.com/avinyacare.foundation/',
     },
@@ -49,26 +50,34 @@ export const BRAND = {
     'https://docs.google.com/forms/d/e/1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/viewform',
 } as const;
 
+/**
+ * Official free-membership Google Form URL.
+ * Pending owner confirmation — while null, "Become a Member" falls back to a
+ * prefilled WhatsApp enquiry so the flow never dead-ends.
+ */
+export const MEMBERSHIP_FORM_URL: string | null = null;
+
 export const NAV_LINKS = [
   { label: 'About', href: '/about' },
+  { label: 'Mission', href: '/mission' },
+  { label: 'Our Health Camps', href: '/camps' },
   { label: 'Services', href: '/services' },
-  { label: 'Camps', href: '/camps' },
-  { label: 'Diagnostics', href: '/diagnostic-services' },
-  { label: 'Crowdfunding', href: '/crowdfunding' },
+  { label: 'RAC Project', href: '/rac-project' },
+  { label: 'Members', href: '/members' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'News', href: '/news' },
   { label: 'Contact', href: '/contact' },
 ] as const;
 
 export const MOBILE_NAV_LINKS = [
   { label: 'About us', href: '/about' },
-  { label: 'Healthcare programs', href: '/services' },  { label: 'Diagnostic tests & packages (Avinya Diagnostics)', href: '/diagnostic-services' },
-  { label: 'Book a diagnostic test (Avinya Diagnostics)', href: 'https://diagnostics.avinyacarefoundation.org/book', external: true },  { label: 'Our Health Camps', href: '/camps' },
-  { label: 'Project & contribution enquiries', href: '/crowdfunding' },
+  { label: 'Our mission', href: '/mission' },
+  { label: 'Our Health Camps', href: '/camps' },
+  { label: 'RAC Project', href: '/rac-project' },
+  { label: 'Services & programmes', href: '/services' },
+  { label: 'Members', href: '/members' },
+  { label: 'Patient support', href: '/assistance' },
+  { label: 'Get involved', href: '/get-involved' },
   { label: 'Photo gallery', href: '/gallery' },
-  { label: 'Volunteer registration', href: BRAND.volunteerFormUrl, external: true },
-  { label: 'Patient stories', href: '/stories' },
-  { label: 'Impact & transparency', href: '/transparency' },
   { label: 'Health news & updates', href: '/news' },
   { label: 'FAQs', href: '/faqs' },
   { label: 'Contact & help desk', href: '/contact' },

@@ -1,0 +1,147 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+
+const read = (rel) => readFile(new URL(`../${rel}`, import.meta.url), 'utf8');
+const exists = async (rel) => {
+  try {
+    await access(new URL(`../${rel}`, import.meta.url));
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+test('WhatsApp link builder encodes non-sensitive prefilled messages to the official number', async () => {
+  const lib = await read('lib/whatsapp.ts');
+  const brand = await read('content/brand.ts');
+  assert.match(lib, /export function waLinkForMessage/);
+  assert.match(lib, /encodeURIComponent\(message\)/);
+  assert.match(lib, /BRAND\.whatsapp/);
+  assert.match(lib, /WHATSAPP_TEMPLATES/);
+  assert.match(brand, /whatsappNumber: '917447441116'/);
+  assert.match(brand, /whatsapp: 'https:\/\/wa\.me\/917447441116'/);
+  assert.match(lib, /I would like to know more about your cancer screening and patient support services/);
+});
+
+test('public enquiry modals and forms were removed; only donation modals remain', async () => {
+  const context = await read('components/site/modal-context.tsx');
+  assert.match(context, /export type ModalName = 'donate' \| 'donation-guide'/);
+  assert.equal(await exists('components/site/modals/SimpleModals.tsx'), false, 'enquiry modal forms must be removed');
+  const host = await read('components/site/ModalHost.tsx');
+  assert.doesNotMatch(host, /SimpleModals/);
+  assert.doesNotMatch(host, /\b(SupportModal|ContactModal|CsrModal|VolunteerModal|NewsletterModal|FeedbackModal)\b/);
+  assert.doesNotMatch(host, /case '(support|contact|csr|volunteer|newsletter|feedback)'/);
+  const homeSections = await read('components/site/home/HomeSections.tsx');
+  assert.doesNotMatch(homeSections, /submitForm\('contact'/);
+  assert.doesNotMatch(homeSections, /<form/);
+  const navbar = await read('components/site/Navbar.tsx');
+  assert.doesNotMatch(navbar, /open\('support'\)/);
+  assert.match(navbar, /WhatsAppButton/);
+});
+
+test('homepage follows the required section order', async () => {
+  const page = await read('app/(site)/page.tsx');
+  const order = [
+    'HomeHero',
+    'HomeMission',
+    'HomeVision',
+    'HomeRacTeaser',
+    'HomeAwareness',
+    'HomeAffordable',
+    'HomeProgrammes',
+    'HomeCamps',
+    'HomePatientSupport',
+    'HomeAboutSection',
+    'HomeTeamPreview',
+    'HomeMembersSection',
+    'HomePartnersSection',
+    'HomeGalleryPreview',
+    'HomeImpact',
+    'HomeMembershipSection',
+    'HomeCsr',
+    'HomeDonateSection',
+    'HomeFaq',
+    'HomeContact',
+  ];
+  let cursor = -1;
+  for (const name of order) {
+    const index = page.indexOf(`<${name} />`);
+    assert.ok(index > cursor, `${name} should render after the previous section`);
+    cursor = index;
+  }
+});
+
+test('fake impact counters and synthetic analytics are removed', async () => {
+  const home = await read('content/home.ts');
+  assert.doesNotMatch(home, /IMPACT\.stats|COMMUNITY_VOICES/);
+  assert.doesNotMatch(home, /value: 250|value: 150|value: 50,|value: 25,/);
+  assert.equal(await exists('components/site/Counter.tsx'), false, 'animated counters component must be removed');
+  const server = await read('server.mjs');
+  assert.doesNotMatch(server, /Math\.max\(85, Math\.round\(totalActions \* 8\.5/);
+  assert.doesNotMatch(server, /securityScore: '100%'/);
+  assert.doesNotMatch(server, /const dayUsers = Math\.max\(15/);
+  assert.match(server, /No analytics metrics are estimated or displayed/);
+});
+
+test('members directory stores names only and renders no contact details', async () => {
+  const data = await read('data/approved-members.json');
+  const parsed = JSON.parse(data);
+  assert.ok(Array.isArray(parsed));
+  const directory = await read('components/site/members/MembersDirectory.tsx');
+  assert.match(directory, /approved names only/);
+  assert.doesNotMatch(directory, /<img|\.phone|\.email|\.address|\.photo|member\.phone|member\.email/);
+  const page = await read('app/(site)/members/page.tsx');
+  const homeContent = await read('content/home.ts');
+  assert.match(page, /MEMBERSHIP_FORM_URL/);
+  assert.match(homeContent, /Become a Member — Free/);
+  assert.match(page, /WhatsAppButton/);
+});
+
+test('pending owner data is gated instead of invented', async () => {
+  const rac = await read('content/racProject.ts');
+  assert.match(rac, /enabled: false/);
+  assert.match(rac, /objectives: \[\]/);
+  assert.match(rac, /services: \[\]/);
+  const brand = await read('content/brand.ts');
+  assert.match(brand, /export const MEMBERSHIP_FORM_URL: string \| null = null/);
+  const members = await read('app/(site)/members/page.tsx');
+  assert.match(members, /id="become-member"/);
+});
+
+test('new pages exist and camps use WhatsApp instead of public registration forms', async () => {
+  for (const rel of ['app/(site)/mission/page.tsx', 'app/(site)/rac-project/page.tsx', 'app/(site)/members/page.tsx']) {
+    assert.equal(await exists(rel), true, `${rel} should exist`);
+  }
+  const campsPage = await read('app/(site)/camps/page.tsx');
+  const campsClient = await read('components/site/camps/CampsClient.tsx');
+  assert.doesNotMatch(campsPage, /BRAND\.campFormUrl/);
+  assert.doesNotMatch(campsClient, /BRAND\.campFormUrl/);
+  assert.match(campsClient, /Registration Open/);
+  assert.match(campsClient, /Registration Closed/);
+  assert.match(campsClient, /Upcoming Camps/);
+  assert.match(campsClient, /Completed Camps/);
+  assert.match(campsClient, /WhatsAppButton/);
+  const campDetail = await read('app/(site)/camps/[id]/page.tsx');
+  assert.doesNotMatch(campDetail, /camp\.formUrl|BRAND\.campFormUrl/);
+});
+
+test('scroll-driven motion components are removed or neutralised', async () => {
+  assert.equal(await exists('components/site/home/ScrollTypography.tsx'), false);
+  assert.equal(await exists('components/site/HeroVideo.tsx'), false);
+  const reveal = await read('components/site/Reveal.tsx');
+  assert.doesNotMatch(reveal, /IntersectionObserver|'use client'|reveal-init/);
+  const layout = await read('app/(site)/layout.tsx');
+  assert.match(layout, /MobileActionBar/);
+});
+
+test('footer and bridge interconnect to Avinya Diagnostics routes', async () => {
+  const footer = await read('components/site/Footer.tsx');
+  for (const topic of ['Explore Diagnostic Tests', 'Cancer Marker Tests', 'Preventive Health Packages', 'Eye Care', 'Healthcare Assistance']) {
+    assert.ok(footer.includes(topic), `footer should link ${topic}`);
+  }
+  assert.match(footer, /diagnosticsUrl\('\/tests'\)/);
+  assert.match(footer, /diagnosticsUrl\('\/health-packages'\)/);
+  assert.match(footer, /diagnosticsUrl\('\/eye-care'\)/);
+  assert.match(footer, /diagnosticsUrl\('\/insurance'\)/);
+});

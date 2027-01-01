@@ -27,7 +27,7 @@ export default function FaqsPage() {
         eyebrow="Help & answers"
         title={
           <>
-            Frequently asked <span className="text-orange-400">questions.</span>
+            Frequently asked <span className="text-orange-600">questions.</span>
           </>
         }
         description="Clear answers about assistance, camps, diagnostics, donations, and getting involved. If your question is not covered here, the care team is one call away."

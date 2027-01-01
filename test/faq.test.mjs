@@ -46,5 +46,6 @@ test('FAQ route is linked from sitemap, footer and mobile navigation', async () 
 test('homepage includes an FAQ preview linking to the FAQ page', async () => {
   const home = await read('app/(site)/page.tsx');
   assert.match(home, /FAQ_ITEMS/);
-  assert.match(home, /href="\/faqs"/);
+  const sections = await read('components/site/home/HomeSections.tsx');
+  assert.match(sections, /href="\/faqs"/);
 });

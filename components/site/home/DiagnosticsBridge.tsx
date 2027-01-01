@@ -29,8 +29,8 @@ export function DiagnosticsBridge() {
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href={diagnosticsUrl('/book')} target="_blank" rel="noopener noreferrer">
-                  Book a diagnostic test <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <a href={diagnosticsUrl('/tests')} target="_blank" rel="noopener noreferrer">
+                  Explore diagnostic tests <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               </Button>
             </div>

@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/site/Navbar';
 import { Footer } from '@/components/site/Footer';
 import { SocialDock } from '@/components/site/SocialDock';
+import { MobileActionBar } from '@/components/site/MobileActionBar';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,11 +13,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Skip to content
       </a>
       <Navbar />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className="pb-[calc(3.4rem+env(safe-area-inset-bottom))] md:pb-0">
         {children}
       </main>
       <Footer />
+      <div className="h-0 md:h-0" aria-hidden="true" />
       <SocialDock />
+      <MobileActionBar />
     </>
   );
 }

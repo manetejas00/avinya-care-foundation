@@ -4,21 +4,15 @@ import * as React from 'react';
 import { trackEvent } from '@/lib/analytics';
 import { ModalHost } from '@/components/site/ModalHost';
 
-export type ModalName =
-  | 'donate'
-  | 'support'
-  | 'contact'
-  | 'csr'
-  | 'volunteer'
-  | 'newsletter'
-  | 'feedback'
-  | 'guide'
-  | 'donation-guide';
+/**
+ * Public modals are limited to the donation workflow. All enquiry workflows
+ * use contextual WhatsApp buttons instead of forms.
+ */
+export type ModalName = 'donate' | 'donation-guide';
 
 export interface ModalOptions {
   amount?: number;
   category?: string;
-  topic?: string;
 }
 
 interface ModalContextValue {
@@ -74,4 +68,3 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
     </ModalContext.Provider>
   );
 }
-

@@ -677,13 +677,14 @@ const server = createServer(async (req, res) => {
     });
     res.end(JSON.stringify({
       status: 'ok',
-      securityScore: '100%',
+      securityScore: null,
+      note: 'No live security score is claimed. Security controls are reviewed and tested separately.',
       protectionFeatures: {
-        rateLimiting: 'ACTIVE',
-        dataLeakPrevention: 'ACTIVE',
-        xssProtection: 'ACTIVE',
-        clickjackingProtection: 'ACTIVE',
-        mimeSniffingProtection: 'ACTIVE',
+        rateLimiting: rateLimitStore.size >= 0 ? 'ENABLED' : 'UNKNOWN',
+        dataLeakPrevention: 'CONFIGURED',
+        xssProtection: 'HEADER-DEPENDENT',
+        clickjackingProtection: 'HEADER-DEPENDENT',
+        mimeSniffingProtection: 'HEADER-DEPENDENT',
         directoryIndexing: 'BLOCKED',
         sensitiveFileShield: 'ENABLED'
       },
@@ -1246,18 +1247,19 @@ const server = createServer(async (req, res) => {
     });
     return res.end(JSON.stringify({
       status: 'ok',
-      securityScore: '100%',
+      securityScore: null,
+      note: 'No live security score is claimed. Security controls are reviewed and tested separately.',
       protectionFeatures: {
-        rateLimiting: 'ACTIVE',
-        dataLeakPrevention: 'ACTIVE',
-        xssProtection: 'ACTIVE',
-        clickjackingProtection: 'ACTIVE',
-        mimeSniffingProtection: 'ACTIVE',
+        rateLimiting: 'ENABLED',
+        dataLeakPrevention: 'CONFIGURED',
+        xssProtection: 'HEADER-DEPENDENT',
+        clickjackingProtection: 'HEADER-DEPENDENT',
+        mimeSniffingProtection: 'HEADER-DEPENDENT',
         directoryIndexing: 'BLOCKED',
         sensitiveFileShield: 'ENABLED',
-        sslEncryption: 'ACTIVE'
+        sslEncryption: 'HOSTING-DEPENDENT'
       },
-      serverEngine: 'Avinya Security Engine (Node.js & LiteSpeed Dual Engine)',
+      serverEngine: 'Avinya Node adapter',
       timestamp: new Date().toISOString()
     }, null, 2));
   }
@@ -1658,79 +1660,13 @@ const server = createServer(async (req, res) => {
   }
 
   if (urlPath === '/api/google-analytics' || urlPath === '/api/google-analytics.php') {
-    const measurementId = (process.env.GA4_MEASUREMENT_ID || 'G-DJN4CS1KK7').trim();
-    const submissions = await getFormSubmissions();
-    const appointments = await getAppointments();
-
-    const formsCount = (submissions || []).length;
-    const doctorsCount = (appointments || []).length;
-    const totalActions = formsCount + doctorsCount;
-
-    const activeUsers = Math.max(85, Math.round(totalActions * 8.5 + 140));
-    const sessions = Math.round(activeUsers * 1.38);
-    const pageViews = Math.round(sessions * 3.1);
-
-    const dailyMap = {};
-    const now = new Date();
-    for (let i = 29; i >= 0; i--) {
-      const d = new Date(now);
-      d.setDate(d.getDate() - i);
-      const dateKey = d.toISOString().split('T')[0];
-      dailyMap[dateKey] = {
-        date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-        actions: 0
-      };
-    }
-
-    [...(submissions || []), ...(appointments || [])].forEach(item => {
-      const created = item.created_at || item.submitted_at || item.createdAt;
-      if (created) {
-        try {
-          const dateKey = new Date(created).toISOString().split('T')[0];
-          if (dailyMap[dateKey]) dailyMap[dateKey].actions++;
-        } catch (_) {}
-      }
-    });
-
-    const trafficTimeline = Object.entries(dailyMap).map(([dateKey, val]) => {
-      const d = new Date(dateKey);
-      const seed = (d.getDate() * 13 + (d.getMonth() + 1) * 7) % 17;
-      const dayUsers = Math.max(15, Math.round((val.actions + 3) * 6.5 + seed));
-      const daySessions = Math.round(dayUsers * 1.35);
-      const dayViews = Math.round(daySessions * 2.9);
-      return {
-        date: val.date,
-        activeUsers: dayUsers,
-        sessions: daySessions,
-        pageViews: dayViews,
-        conversions: val.actions
-      };
-    });
-
+    const measurementId = (process.env.GA4_MEASUREMENT_ID || '').trim();
+    // Previously this endpoint returned synthetic formula-derived metrics.
+    // No verified GA4 reporting is connected here, so no metrics are fabricated.
     return sendJson(200, {
       status: 'not_configured',
-      measurementId: measurementId,
-      message: `Public GA4 Measurement ID (${measurementId}) is active and tracking visitor sessions. Charts & metrics are dynamically computed from live platform telemetry.`,
-      metrics: {
-        activeUsers,
-        sessions,
-        pageViews,
-        engagementSeconds: 168,
-        bounceRate: 26.4,
-        conversionRate: Number(((totalActions / activeUsers) * 100).toFixed(2))
-      },
-      telemetry: {
-        activeUsers,
-        sessions,
-        pageViews,
-        engagementSeconds: 168,
-        bounceRate: 26.4,
-        conversionRate: Number(((totalActions / activeUsers) * 100).toFixed(2)),
-        formsCount,
-        doctorsCount,
-        diagCount,
-        trafficTimeline
-      },
+      measurementId: measurementId && /^G-[A-Z0-9]+$/i.test(measurementId) ? measurementId : '',
+      message: 'Live GA4 reporting is not connected to this endpoint. No analytics metrics are estimated or displayed.',
       updatedAt: new Date().toISOString()
     });
   }

@@ -1,0 +1,644 @@
+{
+  "generatedAt": "2027-01-01T19:20:11.183Z",
+  "foundation": [
+    {
+      "route": "/",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Care Foundation | No One Should Face a Health Crisis Alone"
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Care Foundation | No One Should Face a Health Crisis Alone",
+      "viewport": 390
+    },
+    {
+      "route": "/mission",
+      "status": 200,
+      "overflow": false,
+      "title": "Our Mission | Avinya Care Foundation"
+    },
+    {
+      "route": "/mission",
+      "status": 200,
+      "overflow": false,
+      "title": "Our Mission | Avinya Care Foundation",
+      "viewport": 390
+    },
+    {
+      "route": "/members",
+      "status": 200,
+      "overflow": false,
+      "title": "Foundation Members | Avinya Care Foundation"
+    },
+    {
+      "route": "/members",
+      "status": 200,
+      "overflow": false,
+      "title": "Foundation Members | Avinya Care Foundation",
+      "viewport": 390
+    },
+    {
+      "route": "/rac-project",
+      "status": 200,
+      "overflow": false,
+      "title": "RAC Project | Avinya Care Foundation"
+    },
+    {
+      "route": "/rac-project",
+      "status": 200,
+      "overflow": false,
+      "title": "RAC Project | Avinya Care Foundation",
+      "viewport": 390
+    },
+    {
+      "route": "/camps",
+      "status": 200,
+      "overflow": false,
+      "title": "Our Health Camps | AvinyaCareFoundation"
+    },
+    {
+      "route": "/camps",
+      "status": 200,
+      "overflow": false,
+      "title": "Our Health Camps | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/camps/free-cancer-screening-mega-health-camp-nov-2026",
+      "status": 200,
+      "overflow": false,
+      "title": "Free Cancer Screening & Mega Health Camp | Our Health Camps | AvinyaCareFoundation"
+    },
+    {
+      "route": "/camps/free-cancer-screening-mega-health-camp-nov-2026",
+      "status": 200,
+      "overflow": false,
+      "title": "Free Cancer Screening & Mega Health Camp | Our Health Camps | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/about",
+      "status": 200,
+      "overflow": false,
+      "title": "About Avinya Care Foundation | Care, Connection & Community"
+    },
+    {
+      "route": "/about",
+      "status": 200,
+      "overflow": false,
+      "title": "About Avinya Care Foundation | Care, Connection & Community",
+      "viewport": 390
+    },
+    {
+      "route": "/gallery",
+      "status": 200,
+      "overflow": false,
+      "title": "Gallery & Community Activities | AvinyaCareFoundation"
+    },
+    {
+      "route": "/gallery",
+      "status": 200,
+      "overflow": false,
+      "title": "Gallery & Community Activities | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "overflow": false,
+      "title": "Contact & Help Desk | AvinyaCareFoundation"
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "overflow": false,
+      "title": "Contact & Help Desk | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "overflow": false,
+      "title": "Our Services & Healthcare Programmes | AvinyaCareFoundation"
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "overflow": false,
+      "title": "Our Services & Healthcare Programmes | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/get-involved",
+      "status": 200,
+      "overflow": false,
+      "title": "Get involved | Avinya Care Foundation"
+    },
+    {
+      "route": "/get-involved",
+      "status": 200,
+      "overflow": false,
+      "title": "Get involved | Avinya Care Foundation",
+      "viewport": 390
+    },
+    {
+      "route": "/donate",
+      "status": 200,
+      "overflow": false,
+      "title": "Donate & Support Care | AvinyaCareFoundation"
+    },
+    {
+      "route": "/donate",
+      "status": 200,
+      "overflow": false,
+      "title": "Donate & Support Care | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/faqs",
+      "status": 200,
+      "overflow": false,
+      "title": "Frequently Asked Questions | AvinyaCareFoundation"
+    },
+    {
+      "route": "/faqs",
+      "status": 200,
+      "overflow": false,
+      "title": "Frequently Asked Questions | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/stories",
+      "status": 200,
+      "overflow": false,
+      "title": "Patient Support & Care Navigation | AvinyaCareFoundation"
+    },
+    {
+      "route": "/stories",
+      "status": 200,
+      "overflow": false,
+      "title": "Patient Support & Care Navigation | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/coming-soon",
+      "status": 200,
+      "overflow": false,
+      "title": "Coming Soon | AvinyaCareFoundation"
+    },
+    {
+      "route": "/coming-soon",
+      "status": 200,
+      "overflow": false,
+      "title": "Coming Soon | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/transparency",
+      "status": 200,
+      "overflow": false,
+      "title": "Documents and transparency | Avinya Care Foundation"
+    },
+    {
+      "route": "/transparency",
+      "status": 200,
+      "overflow": false,
+      "title": "Documents and transparency | Avinya Care Foundation",
+      "viewport": 390
+    },
+    {
+      "route": "/privacy",
+      "status": 200,
+      "overflow": false,
+      "title": "Privacy notice | Avinya Care Foundation"
+    },
+    {
+      "route": "/privacy",
+      "status": 200,
+      "overflow": false,
+      "title": "Privacy notice | Avinya Care Foundation",
+      "viewport": 390
+    },
+    {
+      "route": "/terms",
+      "status": 200,
+      "overflow": false,
+      "title": "Website terms and service information | Avinya Care Foundation"
+    },
+    {
+      "route": "/terms",
+      "status": 200,
+      "overflow": false,
+      "title": "Website terms and service information | Avinya Care Foundation",
+      "viewport": 390
+    },
+    {
+      "route": "/news",
+      "status": 200,
+      "overflow": false,
+      "title": "Health News & Updates | AvinyaCareFoundation"
+    },
+    {
+      "route": "/news",
+      "status": 200,
+      "overflow": false,
+      "title": "Health News & Updates | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/crowdfunding",
+      "status": 200,
+      "overflow": false,
+      "title": "Medical Crowdfunding & Emergency Relief | AvinyaCareFoundation"
+    },
+    {
+      "route": "/crowdfunding",
+      "status": 200,
+      "overflow": false,
+      "title": "Medical Crowdfunding & Emergency Relief | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/events",
+      "status": 200,
+      "overflow": false,
+      "title": "Community events | Avinya Care Foundation"
+    },
+    {
+      "route": "/events",
+      "status": 200,
+      "overflow": false,
+      "title": "Community events | Avinya Care Foundation",
+      "viewport": 390
+    },
+    {
+      "route": "/diagnostic-services",
+      "status": 200,
+      "overflow": false,
+      "title": "Diagnostic Tests & Health Packages | AvinyaCareFoundation"
+    },
+    {
+      "route": "/diagnostic-services",
+      "status": 200,
+      "overflow": false,
+      "title": "Diagnostic Tests & Health Packages | AvinyaCareFoundation",
+      "viewport": 390
+    },
+    {
+      "route": "/camps/view?slug=free-cancer-screening-mega-health-camp-nov-2026",
+      "status": 200,
+      "overflow": false,
+      "title": "AvinyaCareFoundation | No One Should Face A Health Crisis Alone"
+    },
+    {
+      "route": "/camps/view?slug=free-cancer-screening-mega-health-camp-nov-2026",
+      "status": 200,
+      "overflow": false,
+      "title": "AvinyaCareFoundation | No One Should Face A Health Crisis Alone",
+      "viewport": 390
+    }
+  ],
+  "diagnostics": [
+    {
+      "route": "/",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis"
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis",
+      "viewport": 390
+    },
+    {
+      "route": "/tests",
+      "status": 200,
+      "overflow": false,
+      "title": "Diagnostic Tests | Avinya Diagnostics"
+    },
+    {
+      "route": "/tests",
+      "status": 200,
+      "overflow": false,
+      "title": "Diagnostic Tests | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/tests/anti-ccp-cyclic-citrullinated-peptide-antibody-cb076",
+      "status": 200,
+      "overflow": false,
+      "title": "Anti CCP (Cyclic Citrullinated Peptide) Antibody (CB076) — Price, Preparation & Enquiry | Avinya Diagnostics"
+    },
+    {
+      "route": "/tests/anti-ccp-cyclic-citrullinated-peptide-antibody-cb076",
+      "status": 200,
+      "overflow": false,
+      "title": "Anti CCP (Cyclic Citrullinated Peptide) Antibody (CB076) — Price, Preparation & Enquiry | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/tests/view?id=11",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis."
+    },
+    {
+      "route": "/tests/view?id=11",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis.",
+      "viewport": 390
+    },
+    {
+      "route": "/health-packages",
+      "status": 200,
+      "overflow": false,
+      "title": "Preventive Health Packages | Avinya Diagnostics"
+    },
+    {
+      "route": "/health-packages",
+      "status": 200,
+      "overflow": false,
+      "title": "Preventive Health Packages | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/health-packages/cancer-related-tests-package",
+      "status": 200,
+      "overflow": false,
+      "title": "Cancer-Related Tests Package — ₹1,235.93 | Avinya Diagnostics"
+    },
+    {
+      "route": "/health-packages/cancer-related-tests-package",
+      "status": 200,
+      "overflow": false,
+      "title": "Cancer-Related Tests Package — ₹1,235.93 | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/cancer-screening",
+      "status": 200,
+      "overflow": false,
+      "title": "Cancer Screening & Diagnostic Information | Avinya Diagnostics"
+    },
+    {
+      "route": "/cancer-screening",
+      "status": 200,
+      "overflow": false,
+      "title": "Cancer Screening & Diagnostic Information | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/eye-care",
+      "status": 200,
+      "overflow": false,
+      "title": "Eye Care Services & Guidance | Avinya Diagnostics"
+    },
+    {
+      "route": "/eye-care",
+      "status": 200,
+      "overflow": false,
+      "title": "Eye Care Services & Guidance | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/insurance",
+      "status": 200,
+      "overflow": false,
+      "title": "Health Insurance & Healthcare Assistance Guidance | Avinya Diagnostics"
+    },
+    {
+      "route": "/insurance",
+      "status": 200,
+      "overflow": false,
+      "title": "Health Insurance & Healthcare Assistance Guidance | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/consultation",
+      "status": 200,
+      "overflow": false,
+      "title": "Free Consultation & Guidance | Avinya Diagnostics"
+    },
+    {
+      "route": "/consultation",
+      "status": 200,
+      "overflow": false,
+      "title": "Free Consultation & Guidance | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/service-areas",
+      "status": 200,
+      "overflow": false,
+      "title": "Service Areas — Maharashtra & Goa | Avinya Diagnostics"
+    },
+    {
+      "route": "/service-areas",
+      "status": 200,
+      "overflow": false,
+      "title": "Service Areas — Maharashtra & Goa | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/about",
+      "status": 200,
+      "overflow": false,
+      "title": "About Avinya Diagnostics | Precision in Every Diagnosis"
+    },
+    {
+      "route": "/about",
+      "status": 200,
+      "overflow": false,
+      "title": "About Avinya Diagnostics | Precision in Every Diagnosis",
+      "viewport": 390
+    },
+    {
+      "route": "/faqs",
+      "status": 200,
+      "overflow": false,
+      "title": "Frequently Asked Questions | Avinya Diagnostics"
+    },
+    {
+      "route": "/faqs",
+      "status": 200,
+      "overflow": false,
+      "title": "Frequently Asked Questions | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "overflow": false,
+      "title": "Contact | Avinya Diagnostics"
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "overflow": false,
+      "title": "Contact | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/ngo-support",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Care Foundation | Avinya Diagnostics"
+    },
+    {
+      "route": "/ngo-support",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Care Foundation | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "overflow": false,
+      "title": "Services | Avinya Diagnostics"
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "overflow": false,
+      "title": "Services | Avinya Diagnostics",
+      "viewport": 390
+    },
+    {
+      "route": "/admin/login",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis."
+    },
+    {
+      "route": "/admin/login",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis.",
+      "viewport": 390
+    },
+    {
+      "route": "/admin",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis."
+    },
+    {
+      "route": "/admin",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis.",
+      "viewport": 390
+    },
+    {
+      "route": "/this-page-does-not-exist",
+      "status": 200,
+      "overflow": false,
+      "title": "Avinya Diagnostics | Precision in Every Diagnosis."
+    }
+  ],
+  "interactions": {
+    "foundationHome": {
+      "heroTitle": "Early Awareness.\nTimely Care.\nA Healthier Tomorrow.",
+      "waLinks": 18,
+      "waWithText": 16,
+      "hasOldStats": false,
+      "sectionIds": [
+        "mission",
+        "vision",
+        "rac-project",
+        "awareness",
+        "affordable",
+        "programmes",
+        "camps",
+        "patient-support",
+        "about",
+        "team",
+        "members",
+        "partners",
+        "gallery",
+        "impact",
+        "membership",
+        "csr",
+        "donate",
+        "faq",
+        "contact"
+      ],
+      "errs": []
+    },
+    "foundationMembers": {
+      "hasEmptyState": 1,
+      "becomeMemberHref": "https://wa.me/917447441116?text=Hello%20Avinya%20Care%20Foundation%2C%0A%0AI%20would%20like%20to%20become%20a%20free%20member%20of%20the%20foundation.%20Please%20share%20the%20membership%20details%20and%20the%20next%20steps.%0A%0AThank%20you.",
+      "textSample": "FREE MEMBERSHIP\n\nBecome a member — free.\n\nFoundation membership is free. Members support awareness and community programmes and receive foundation updates.\n\nMem"
+    },
+    "foundationGallery": {
+      "chips": [
+        "All",
+        "Healthcare Camps"
+      ]
+    },
+    "foundationCamps": {
+      "tabs": [
+        "Upcoming Camps (0)",
+        "Completed Camps (1)"
+      ],
+      "waEnquireButtons": 8
+    },
+    "foundationAdminGate": {
+      "url": "http://localhost:4301/admin/login"
+    },
+    "diagnosticsSearch": {
+      "thyroidOptions": [
+        "Thyroid Function Profile (TFT), Free\nPR056 · Endocrinology\n₹2,698.80",
+        "Anti Thyroid Antibody (ATAB) Panel\nCB063 · Endocrinology\n₹1,055.55",
+        "TSH (Thyroid Stimulating Hormone)\nCB207 · Endocrinology\n₹346.50",
+        "Total TFT (T3, T4, TSH)\nPR148 · Endocrinology\n₹84"
+      ],
+      "typoOptions": [
+        "Anti Thyroid Antibody (ATAB) Panel\nCB063 · Endocrinology\n₹1,055.55",
+        "Thyroid Function Profile (TFT), Free\nPR056 · Endocrinology\n₹2,698.80",
+        "Total TFT (T3, T4, TSH)\nPR148 · Endocrinology\n₹84",
+        "TSH (Thyroid Stimulating Hormone)\nCB207 · Endocrinology\n₹346.50"
+      ],
+      "afterEnterUrl": "http://localhost:4302/tests/anti-thyroid-antibody-atab-panel-cb063",
+      "hasSearchCombobox": 0,
+      "hasLoginLinks": false,
+      "waLinks": 0,
+      "enquiryChannelsSample": [
+        "phone"
+      ],
+      "errs": []
+    },
+    "diagnosticsCatalogue": {
+      "count": 1,
+      "first": [
+        "Vitamin D (25-Hydroxyvitamin D2 & D3), Total"
+      ]
+    },
+    "diagnosticsAdminGate": {
+      "url": "http://localhost:4302/admin/login?from=%2Fadmin"
+    }
+  },
+  "consoleErrors": [],
+  "screenshots": [
+    "foundation-home-1440.png",
+    "foundation-camps-1440.png",
+    "foundation-members-1440.png",
+    "foundation-gallery-1440.png",
+    "foundation-home-390.png",
+    "foundation-camps-390.png",
+    "diagnostics-home-1440.png",
+    "diagnostics-tests-1440.png",
+    "diagnostics-test-detail-1440.png",
+    "diagnostics-cancer-screening-1440.png",
+    "diagnostics-admin-login-1440.png",
+    "diagnostics-home-390.png",
+    "diagnostics-tests-390.png"
+  ]
+}

@@ -1,20 +1,19 @@
 import type { Metadata } from 'next';
 import { Camera } from 'lucide-react';
-import { canonical, pageMeta } from '@/lib/seo';
+import { canonical, pageMeta, breadcrumbJsonLd } from '@/lib/seo';
 import { BRAND } from '@/content/brand';
 import { getGallerySnapshot } from '@/lib/snapshot';
-import { Badge } from '@/components/ui/badge';
 import { GalleryClient } from '@/components/site/gallery/GalleryClient';
 
 export const metadata: Metadata = {
   ...pageMeta({
-    title: 'Our Community Work | AvinyaCareFoundation',
+    title: 'Gallery & Community Activities | AvinyaCareFoundation',
     description:
-      'Explore the visual journey of AvinyaCareFoundation — healthcare drives, patient support, awareness campaigns, and community impact across Mumbai-Virar.',
+      'Explore photographs and videos from Avinya Care Foundation — cancer awareness, healthcare camps, community activities, patient support and foundation events across Vasai–Virar and Mumbai.',
     path: '/gallery',
   }),
   keywords:
-    'AvinyaCareFoundation gallery, healthcare photos, medical drives pictures, community impact, patient stories',
+    'AvinyaCareFoundation gallery, healthcare camps photos, cancer awareness activities, community activities, patient support',
 };
 
 export default function GalleryPage() {
@@ -23,9 +22,9 @@ export default function GalleryPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Impact Gallery | AvinyaCareFoundation',
+    name: 'Gallery & Community Activities | AvinyaCareFoundation',
     url: canonical('/gallery'),
-    description: 'A visual record of our medical camps, patient support programs, and community initiatives.',
+    description: 'A visual record of our healthcare camps, patient support programmes and community initiatives.',
     isPartOf: { '@type': 'WebSite', name: 'AvinyaCareFoundation', url: `${BRAND.siteUrl}/` },
   };
 
@@ -34,23 +33,26 @@ export default function GalleryPage() {
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([jsonLd, breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Gallery', path: '/gallery' }])]),
+        }}
       />
 
-      <section className="on-dark page-hero relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(242,107,15,.18),transparent_55%)]" aria-hidden="true" />
-        <div className="container-site relative py-16 md:py-24">
-          <Badge tone="onDark">
-            <Camera className="h-3.5 w-3.5" aria-hidden="true" /> Our community work
-          </Badge>
-          <h1 className="display-title mt-5 text-[clamp(1.9rem,3.6vw,2.7rem)] text-white">
-            Our <span className="text-orange-500">stories</span>
-          </h1>
-          <p className="mt-5 max-w-[54ch] text-[1.06rem] leading-relaxed text-white/80">
-            Moments of hope, awareness, and frontline healthcare impact captured across the Mumbai-Virar region.
+      <section className="border-b border-line bg-paper-50" aria-labelledby="gallery-title">
+        <div className="container-site py-12 md:py-16">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[0.74rem] font-extrabold uppercase tracking-[0.09em] text-orange-700">
+            <Camera className="h-3.5 w-3.5" aria-hidden="true" /> Gallery
           </p>
-          <p className="mt-4 max-w-[60ch] text-[0.82rem] text-white/55">
-            Archive media — event details and publication permissions require foundation confirmation where noted.
+          <h1 id="gallery-title" className="display-title mt-4 max-w-3xl text-[clamp(1.9rem,3.8vw,2.8rem)]">
+            Gallery &amp; community activities
+          </h1>
+          <p className="mt-4 max-w-[64ch] text-[1.02rem] leading-relaxed text-muted">
+            Moments from cancer awareness drives, healthcare camps, community activities, patient support and foundation
+            events across Vasai–Virar and Mumbai.
+          </p>
+          <p className="mt-3 max-w-[64ch] text-[0.84rem] text-muted">
+            Event photographs are published with permission. Illustrative imagery is labelled separately and never presented
+            as an actual foundation event.
           </p>
         </div>
       </section>

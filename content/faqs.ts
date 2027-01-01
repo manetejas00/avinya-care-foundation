@@ -28,13 +28,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'About the foundation',
     question: 'Where is the foundation located, and how do I contact the team?',
     answer:
-      'Our office is at 210, Global Plaza, Global City, Virar West, Maharashtra 401305. You can call +91 744 744 1116 (Monday–Saturday, 9:00 AM–6:00 PM IST), email info@avinyacarefoundation.org, or use the contact form on this website.',
+      'Our office is at 210, Global Plaza, Global City, Virar West, Maharashtra 401305. You can call +91 744 744 1116 (Monday–Saturday, 9:00 AM–6:00 PM IST), email info@avinyacarefoundation.org, or message the team on WhatsApp.',
   },
   {
     category: 'Cancer awareness & camps',
     question: 'How can I register for an upcoming health camp?',
     answer:
-      'Open the Our Health Camps page to see upcoming camps. Where registration is open, use the camp’s pre-registration button, which opens the camp’s Google Form. A form submission is a pre-registration request — the team confirms participation. If registration is closed, the camp page will say so.',
+      'Open the Our Health Camps page to see upcoming camps, each with its date, venue, services and status. Participation enquiries are handled on WhatsApp with the foundation team, who confirm availability and next steps. A WhatsApp enquiry is not a confirmed seat.',
   },
   {
     category: 'Cancer awareness & camps',
@@ -58,13 +58,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Assistance & diagnostics',
     question: 'How can I apply for healthcare assistance?',
     answer:
-      'Use the Healthcare Assistance page or the contact form to tell us what you need. Availability, eligibility, and any funding are confirmed individually after the team reviews your enquiry, so please do not assume a service or amount is confirmed until the team responds.',
+      'Use the Healthcare Assistance page or message the team on WhatsApp to tell us what you need. Availability, eligibility, and any funding are confirmed individually after the team reviews your enquiry, so please do not assume a service or amount is confirmed until the team responds.',
   },
   {
     category: 'Assistance & diagnostics',
     question: 'How can I access affordable diagnostic services?',
     answer:
-      'Browse the Diagnostic Services page on this website, which shows live tests and packages from Avinya Diagnostics, or visit Avinya Diagnostics directly to search the catalogue and book. If cost is a concern, contact our team to ask about currently available assistance options.',
+      'Browse the Diagnostic Services page on this website, which shows selected tests and packages from Avinya Diagnostics, or visit Avinya Diagnostics to search the catalogue and enquire on WhatsApp. If cost is a concern, contact our team to ask about currently available assistance options.',
   },
   {
     category: 'Assistance & diagnostics',
@@ -112,7 +112,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Get involved',
     question: 'How can I become a free member?',
     answer:
-      'Membership registration is listed under Get Involved. Complete the membership form so the team can add you to foundation updates and community programmes.',
+      'Membership is free and is listed under Get Involved and on the Members page. Registration uses the official Google Form — if the form link is not shown yet, message the team on WhatsApp and they will share the current link.',
   },
   {
     category: 'Get involved',
@@ -124,7 +124,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Get involved',
     question: 'How can my company participate through CSR or partnerships?',
     answer:
-      'Companies can contact the team through the contact form to discuss CSR partnerships and community health initiatives. Proposed contributions and activities are confirmed individually with the foundation.',
+      'Companies can message the team on WhatsApp or call to discuss CSR partnerships and community health initiatives. Proposed contributions and activities are confirmed individually with the foundation.',
   },
   {
     category: 'Privacy',

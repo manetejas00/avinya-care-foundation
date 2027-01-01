@@ -51,17 +51,17 @@ export default function DiagnosticServicesPage() {
         eyebrow="Diagnostic services"
         title={
           <>
-            Diagnostic tests &amp; <span className="text-orange-400">health packages.</span>
+            Diagnostic tests &amp; <span className="text-orange-600">health packages.</span>
           </>
         }
         description="Selected public test and package information from Avinya Diagnostics, a separate diagnostic healthcare service. AvinyaCareFoundation shares this information for awareness and care navigation."
       >
         <Button asChild variant="primary" size="lg">
-          <a href={diagnosticsUrl('/book')} target="_blank" rel="noopener noreferrer">
-            Book a diagnostic test <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          <a href={diagnosticsUrl('/tests')} target="_blank" rel="noopener noreferrer">
+            Explore diagnostic tests <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
         </Button>
-        <Button asChild variant="onDark" size="lg">
+        <Button asChild variant="outline" size="lg">
           <Link href="/assistance">
             Request support <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -100,7 +100,7 @@ export default function DiagnosticServicesPage() {
             <a href={diagnosticsUrl('/tests')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-700 hover:text-orange-700">
               Affordable diagnostic tests <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <a href={diagnosticsUrl('/packages')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-700 hover:text-orange-700">
+            <a href={diagnosticsUrl('/health-packages')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-700 hover:text-orange-700">
               Health checkup packages <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <a href={diagnosticsUrl('/tests')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-700 hover:text-orange-700">

@@ -25,19 +25,21 @@ test('donate page provides the full step-by-step donation journey', async () => 
 test('donation CTAs route to the donate page and crowdfunding links carry campaign context', async () => {
   const navbar = await read('components/site/Navbar.tsx');
   const home = await read('components/site/home/HomeSections.tsx');
+  const homeContent = await read('content/home.ts');
   const crowd = await read('components/site/crowdfunding/CrowdfundingClient.tsx');
   assert.match(navbar, /<Link href="\/donate">Donate<\/Link>/);
-  assert.match(home, /href="\/donate\?amount=1000"/);
-  assert.match(home, /href="\/donate\?amount=2500"/);
+  assert.match(home, /HomeDonateSection/);
+  assert.match(homeContent, /href: '\/donate'/);
   assert.match(crowd, /\/donate\?campaign=/);
   assert.match(crowd, /Search project proposals/);
 });
 
-test('gallery has editorial masonry, search and lightbox controls', async () => {
+test('gallery has category filters, search and lightbox controls', async () => {
   const gallery = await read('components/site/gallery/GalleryClient.tsx');
-  assert.match(gallery, /columns-1 gap-5 sm:columns-2 lg:columns-3/);
+  assert.match(gallery, /CATEGORY_GROUPS/);
+  assert.match(gallery, /'Healthcare Camps'/);
   assert.match(gallery, /Search the gallery/);
-  assert.match(gallery, /Featured moments/);
+  assert.match(gallery, /aria-pressed=/);
   assert.match(gallery, /Previous gallery item/);
   assert.match(gallery, /onTouchStart/);
 });
