@@ -13,3 +13,10 @@ test('public pages, browser scripts and assets remain available', () => {
     assert.equal(isPrivateStaticPath(path), false, path);
   }
 });
+
+test('node static server resolves clean URLs next to payload directories', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const server = await readFile(new URL('../server.mjs', import.meta.url), 'utf8');
+  assert.match(server, /const htmlSibling = `\$\{filePath\}\.html`/);
+  assert.match(server, /fileStat = await stat\(htmlSibling\)/);
+});

@@ -2576,8 +2576,20 @@ Sitemap: ${BASE_URL}/sitemap.xml`;
     }
 
     if (fileStat.isDirectory()) {
-      filePath = join(filePath, 'index.html');
-      fileStat = await stat(filePath);
+      const indexFile = join(filePath, 'index.html');
+      let resolvedFile = indexFile;
+      try {
+        fileStat = await stat(indexFile);
+      } catch (err) {
+        if (err.code !== 'ENOENT') throw err;
+        // Next static export (trailingSlash: false) creates payload directories
+        // such as /about/ next to /about.html without an index.html. Prefer the
+        // sibling .html page so clean URLs resolve instead of returning 404.
+        const htmlSibling = `${filePath}.html`;
+        fileStat = await stat(htmlSibling);
+        resolvedFile = htmlSibling;
+      }
+      filePath = resolvedFile;
     }
 
     const ext = extname(filePath).toLowerCase();
