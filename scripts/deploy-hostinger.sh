@@ -58,7 +58,7 @@ cp -a api/. "$stage/api/"
 cp -a data/. "$stage/data/"
 cp -p .htaccess "$stage/.htaccess"
 
-for required in index.html 404.html .htaccess api/booking/index.php api/submit-form.php assets/logo.png data/seed_diagnostic_tests.json; do
+for required in index.html 404.html .htaccess api/booking/index.php api/submit-form.php assets/logo.png data/seed_galleries.json; do
   [[ -s "$stage/$required" ]] || { echo "Missing release file: $required" >&2; exit 1; }
 done
 # The /admin route is an active, auth-gated admin console (noindex, API-enforced),
