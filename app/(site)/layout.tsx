@@ -13,12 +13,15 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Skip to content
       </a>
       <Navbar />
-      <main id="main" tabIndex={-1} className="pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
+      <main id="main" tabIndex={-1}>
         {children}
       </main>
       <Footer />
       <div className="h-0 md:h-0" aria-hidden="true" />
       <SocialDock />
+      {/* End-of-document clearance so the fixed mobile bottom nav never covers
+          the final footer/data rows (height matches MobileActionBar + margin). */}
+      <div aria-hidden="true" className="h-[calc(5.75rem+env(safe-area-inset-bottom))] md:hidden" />
       <MobileActionBar />
     </>
   );
