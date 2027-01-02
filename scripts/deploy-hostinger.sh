@@ -126,8 +126,8 @@ rm -rf "$backup"
 mkdir -p "$backup"
 if command -v rsync >/dev/null 2>&1; then
   # Never delete a nested diagnostics/ site that may live under this public_html.
-  rsync -a --delete --exclude='.env' --exclude='.env.production' --exclude='.env.staging' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' --exclude='diagnostics/' "$target/" "$backup/"
-  rsync -a --delete --exclude='.env' --exclude='.env.production' --exclude='.env.staging' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' --exclude='diagnostics/' "$stage/" "$target/"
+  rsync -a --delete --exclude='.env' --exclude='.env.*' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' --exclude='diagnostics/' "$target/" "$backup/"
+  rsync -a --delete --exclude='.env' --exclude='.env.*' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' --exclude='diagnostics/' "$stage/" "$target/"
 else
   cp -a "$target/." "$backup/"
   copy_release_files "$stage" "$target"
@@ -163,7 +163,7 @@ target="$1"
 backup="${target}.rollback"
 [[ -d "$backup" ]] || { echo "Rollback backup is missing." >&2; exit 1; }
 if command -v rsync >/dev/null 2>&1; then
-  rsync -a --delete --exclude='.env' --exclude='.env.production' --exclude='.env.staging' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' "$backup/" "$target/"
+  rsync -a --delete --exclude='.env' --exclude='.env.*' --exclude='storage/' --exclude='cache/' --exclude='.git/' --exclude='node_modules/' --exclude='diagnostics/' "$backup/" "$target/"
 else
   copy_release_files "$backup" "$target"
 fi
