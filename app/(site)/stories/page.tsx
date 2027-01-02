@@ -10,10 +10,10 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: 'Patient Support & Care Navigation | AvinyaCareFoundation',
     description:
-      'How AvinyaCareFoundation stands with patients and caregivers across Vasai–Virar and Mumbai — and how to request care navigation and support.',
+      'How AvinyaCareFoundation stands with patients and caregivers across Vasaiâ€“Virar and Mumbai â€” and how to request care navigation and support.',
     path: '/stories',
   }),
-  keywords: 'patient support Mumbai, caregiver guidance, cancer care navigation, NGO patient support Virar',
+  keywords: 'patient support Maharashtra, caregiver guidance, cancer care navigation, NGO patient support Maharashtra',
 };
 
 const jsonLd = {
@@ -57,7 +57,7 @@ export default function StoriesPage() {
             Support for your next step.
           </h1>
           <p className="mt-4 max-w-[64ch] text-[1.02rem] leading-relaxed text-muted">
-            Every journey is different. This page explains the ways we stand with patients, caregivers and clinicians — and
+            Every journey is different. This page explains the ways we stand with patients, caregivers and clinicians â€” and
             how to ask for support when you need it. We do not publish identifiable patient details or unverified stories.
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">

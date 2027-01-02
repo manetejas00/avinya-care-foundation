@@ -27,7 +27,16 @@ import { useAdmin } from '@/components/admin/AdminProvider';
 import { ADMIN_TOKEN_KEY } from '@/lib/admin';
 import { toast } from 'sonner';
 
-type NavItem = { href: string; label: string; icon: React.ComponentType<{ className?: string }>; exact?: boolean };
+type NavItem = {
+  href: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  exact?: boolean;
+  external?: boolean;
+  roles?: readonly string[];
+};
+
+const DIAGNOSTICS_ADMIN = 'https://diagnostics.avinyacarefoundation.org/admin';
 
 const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
@@ -51,6 +60,15 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { href: '/admin/users', label: 'Users', icon: Users },
       { href: '/admin/settings', label: 'Site settings', icon: Settings },
       { href: '/admin/logs', label: 'Email & activity logs', icon: FileText },
+    ],
+  },
+  {
+    title: 'Diagnostics (separate domain)',
+    items: [
+      { href: DIAGNOSTICS_ADMIN, label: 'Diagnostics dashboard', icon: BarChart3, external: true, roles: ['admin', 'super_admin', 'manager', 'diag_admin', 'diag_staff'] },
+      { href: `${DIAGNOSTICS_ADMIN}/tests`, label: 'Lab test catalogue', icon: FileText, external: true, roles: ['admin', 'super_admin', 'manager', 'diag_admin', 'diag_staff'] },
+      { href: `${DIAGNOSTICS_ADMIN}/appointments`, label: 'Appointments & samples', icon: Inbox, external: true, roles: ['admin', 'super_admin', 'manager', 'diag_admin', 'diag_staff'] },
+      { href: `${DIAGNOSTICS_ADMIN}/crm`, label: 'Enquiries & CRM', icon: Users, external: true, roles: ['admin', 'super_admin', 'manager', 'diag_admin', 'diag_staff'] },
     ],
   },
 ];
@@ -177,28 +195,44 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <p className="sr-only">{group.title}</p>
           )}
           <div className="flex flex-col gap-1">
-            {group.items.map((item) => {
-              const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  title={isCollapsed ? item.label : undefined}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-[0.88rem] font-semibold transition-colors ${
-                    isCollapsed ? 'justify-center px-2' : ''
-                  } ${
-                    active
-                      ? 'bg-orange-500/20 text-white shadow-[inset_0_0_0_1px_rgba(242,107,15,.45)]'
-                      : 'text-white/70 hover:bg-white/10 hover:text-white'
-                  }`}
-                >
-                  <Icon className="h-[1.1rem] w-[1.1rem] shrink-0" aria-hidden="true" />
-                  <span className={isCollapsed ? 'sr-only' : 'truncate'}>{item.label}</span>
-                </Link>
-              );
-            })}
+            {group.items
+              .filter((item) => !item.roles || item.roles.includes(String(user?.role || '').toLowerCase()))
+              .map((item) => {
+                const active = !item.external && (item.exact ? pathname === item.href : pathname.startsWith(item.href));
+                const Icon = item.icon;
+                const linkClass = `flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-[0.88rem] font-semibold transition-colors ${
+                  isCollapsed ? 'justify-center px-2' : ''
+                } ${
+                  active
+                    ? 'bg-orange-500/20 text-white shadow-[inset_0_0_0_1px_rgba(242,107,15,.45)]'
+                    : 'text-white/70 hover:bg-white/10 hover:text-white'
+                }`;
+                return item.external ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={isCollapsed ? item.label : undefined}
+                    className={linkClass}
+                  >
+                    <Icon className="h-[1.1rem] w-[1.1rem] shrink-0" aria-hidden="true" />
+                    <span className={isCollapsed ? 'sr-only' : 'truncate'}>{item.label}</span>
+                    {!isCollapsed ? <ExternalLink className="ml-auto h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : null}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    title={isCollapsed ? item.label : undefined}
+                    aria-current={active ? 'page' : undefined}
+                    className={linkClass}
+                  >
+                    <Icon className="h-[1.1rem] w-[1.1rem] shrink-0" aria-hidden="true" />
+                    <span className={isCollapsed ? 'sr-only' : 'truncate'}>{item.label}</span>
+                  </Link>
+                );
+              })}
           </div>
         </div>
       ))}

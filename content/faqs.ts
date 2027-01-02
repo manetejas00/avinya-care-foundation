@@ -16,7 +16,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'About the foundation',
     question: 'What is Avinya Care Foundation?',
     answer:
-      'Avinya Care Foundation is a cancer-focused NGO based in Virar West, serving Vasai–Virar and Mumbai. We work on cancer awareness, early-screening support, patient care navigation, community health camps, and medical crowdfunding enquiries so that no one faces a health crisis alone.',
+      'Avinya Care Foundation is a cancer-focused NGO based in Maharashtra, serving communities across the state. We work on cancer awareness, early-screening support, patient care navigation, community health camps, and medical crowdfunding enquiries so that no one faces a health crisis alone.',
   },
   {
     category: 'About the foundation',

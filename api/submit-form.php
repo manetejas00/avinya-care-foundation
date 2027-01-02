@@ -55,9 +55,20 @@ $submissionId = 'SUB-' . time() . '-' . strtoupper(substr(md5(uniqid()), 0, 5));
 date_default_timezone_set('Asia/Kolkata');
 $timestampIST = date('d F Y, g:i A \I\S\T');
 
-$allowedFormTypes = ['donation', 'volunteer', 'support', 'contact', 'partnership', 'newsletter', 'feedback', 'guide', 'coming_soon_feedback', 'preregistration', 'camp_registration'];
+// Only the NGO donation form and the Google-Forms-backed preregistration sync
+// remain. All other public enquiries are redirected to WhatsApp.
+$allowedFormTypes = ['donation', 'preregistration'];
+if (!in_array($formType, $allowedFormTypes, true)) {
+    http_response_code(410);
+    echo json_encode([
+        'status' => 'error',
+        'code' => 'RETIRED_PUBLIC_FORM',
+        'message' => 'This public form has been replaced by WhatsApp. Please use the WhatsApp button on the website.',
+        'whatsappUrl' => 'https://wa.me/917447441116?text=' . rawurlencode('Hello Avinya Care Foundation, I would like to enquire.'),
+    ]);
+    exit(0);
+}
 $errors = [];
-if (!in_array($formType, $allowedFormTypes, true)) $errors['form_type'] = ['Unsupported form type.'];
 if ((!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) && !($formType === 'support' && $email === '') && !($formType === 'preregistration' && $email === '') && !($formType === 'camp_registration' && $email === '')) $errors['email'] = ['Please provide a valid email address.'];
 if (in_array($formType, ['donation', 'volunteer', 'support', 'contact', 'partnership', 'coming_soon_feedback', 'preregistration', 'camp_registration'], true) && $name === '') $errors['name'] = ['Please enter your name.'];
 $normalizedPhone = preg_replace('/[\s()\-]/', '', $phone);

@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: 'Contact & Help Desk | AvinyaCareFoundation',
     description:
-      'Reach the AvinyaCareFoundation care team in Virar West and Mumbai on WhatsApp, phone or email for patient support, health screening camps, volunteering, CSR partnerships or general enquiries.',
+      'Reach the AvinyaCareFoundation care team across Maharashtra on WhatsApp, phone or email for patient support, health screening camps, volunteering, CSR partnerships or general enquiries.',
     path: '/contact',
   }),
-  keywords: 'contact AvinyaCareFoundation, NGO Virar West, patient support helpline, health camp enquiry Mumbai',
+  keywords: 'contact AvinyaCareFoundation, NGO Maharashtra, patient support helpline, health camp enquiry Maharashtra',
 };
 
 const jsonLd = {
@@ -47,7 +47,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-4 max-w-[64ch] text-[1.02rem] leading-relaxed text-muted">
             Whether you need patient navigation, want to organise a health screening camp, or are exploring a partnership,
-            our team in Virar West and Mumbai is ready to help — on WhatsApp, phone or email.
+            our team across Maharashtra is ready to help â€” on WhatsApp, phone or email.
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
             <WhatsAppButton topic="general" label="Message on WhatsApp" size="lg" />

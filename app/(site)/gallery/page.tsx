@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: 'Gallery & Community Activities | AvinyaCareFoundation',
     description:
-      'Explore photographs and videos from Avinya Care Foundation — cancer awareness, healthcare camps, community activities, patient support and foundation events across Vasai–Virar and Mumbai.',
+      'Explore photographs and videos from Avinya Care Foundation — cancer awareness, healthcare camps, community activities, patient support and foundation events across Maharashtra.',
     path: '/gallery',
   }),
   keywords:
@@ -48,7 +48,7 @@ export default function GalleryPage() {
           </h1>
           <p className="mt-4 max-w-[64ch] text-[1.02rem] leading-relaxed text-muted">
             Moments from cancer awareness drives, healthcare camps, community activities, patient support and foundation
-            events across Vasai–Virar and Mumbai.
+            events across Maharashtra.
           </p>
           <p className="mt-3 max-w-[64ch] text-[0.84rem] text-muted">
             Event photographs are published with permission. Illustrative imagery is labelled separately and never presented

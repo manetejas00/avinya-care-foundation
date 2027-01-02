@@ -731,8 +731,20 @@ const server = createServer(async (req, res) => {
         return;
       }
 
-      const allowedFormTypes = new Set(['donation', 'volunteer', 'support', 'contact', 'partnership', 'newsletter', 'feedback', 'guide', 'coming_soon_feedback', 'preregistration', 'camp_registration']);
+      // Only the NGO donation form and the Google-Forms-backed camp preregistration
+      // endpoint remain. All other public enquiries use WhatsApp redirection.
+      const allowedFormTypes = new Set(['donation', 'preregistration']);
       const formType = String(payload.form_type || payload.formType || 'contact').trim().toLowerCase();
+      if (!allowedFormTypes.has(formType)) {
+        res.writeHead(410, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({
+          status: 'error',
+          code: 'RETIRED_PUBLIC_FORM',
+          message: 'This public form has been replaced by WhatsApp. Please use the WhatsApp button on the website.',
+          whatsappUrl: 'https://wa.me/917447441116?text=' + encodeURIComponent('Hello Avinya Care Foundation, I would like to enquire.')
+        }));
+        return;
+      }
       const text = (value, max = 500) => String(value ?? '').trim().replace(/\s+/g, ' ').slice(0, max);
       const errors = {};
       const addError = (field, message) => { errors[field] = [message]; };

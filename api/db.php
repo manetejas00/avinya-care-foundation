@@ -109,6 +109,47 @@ function verifyAndRehydrateAdminToken(?PDO $pdo, string $token): bool {
     return false;
 }
 
+/**
+ * Shared-database compatibility layer.
+ *
+ * When SHARED_DB_ENABLED=true, all NGO queries against unprefixed table names are
+ * transparently prefixed with acf_ so both websites can safely share one MySQL
+ * database per environment without table-name collisions. Central admin tables
+ * (adm_*) are never rewritten.
+ */
+if (!class_exists('AvinyaPrefixedPDO')) {
+    final class AvinyaPrefixedPDO extends PDO {
+        private const PREFIX = 'acf_';
+        private const TABLES = [
+            'activity_logs', 'camp_mail_attempts', 'camp_registrations',
+            'coming_soon_feedbacks', 'crowdfunding_campaigns', 'diagnostic_bookings',
+            'diagnostic_providers', 'diagnostic_tests', 'doctor_bookings', 'doctors',
+            'email_logs', 'form_submissions', 'galleries', 'google_form_config',
+            'google_form_sync_receipts', 'password_resets', 'site_settings', 'users',
+        ];
+
+        private function prefixSql(string $sql): string {
+            $pattern = '/\b(FROM|JOIN|INTO|UPDATE|TABLE)\s+`?(' . implode('|', self::TABLES) . ')`?\b/i';
+            return preg_replace_callback($pattern,
+                static fn (array $m): string => $m[1] . ' `' . self::PREFIX . $m[2] . '`',
+                $sql
+            ) ?? $sql;
+        }
+
+        public function prepare(string $query, array $options = []): PDOStatement|false {
+            return parent::prepare($this->prefixSql($query), $options);
+        }
+
+        public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false {
+            return parent::query($this->prefixSql($query), $fetchMode, ...$fetchModeArgs);
+        }
+
+        public function exec(string $statement): int|false {
+            return parent::exec($this->prefixSql($statement));
+        }
+    }
+}
+
 function getDatabaseConnection(): ?PDO {
     static $pdo = null;
     static $attempted = false;
@@ -132,7 +173,10 @@ function getDatabaseConnection(): ?PDO {
             foreach ($passwords as $p) {
                 try {
                     $dsn = "mysql:host=localhost;port=3306;dbname={$db};charset=utf8mb4";
-                    $conn = new PDO($dsn, $u, $p, [
+                    $pdoClass = strtolower(getDbEnv('SHARED_DB_ENABLED')) === 'true'
+                        ? 'AvinyaPrefixedPDO'
+                        : 'PDO';
+                    $conn = new $pdoClass($dsn, $u, $p, [
                         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                         PDO::ATTR_TIMEOUT => 2
@@ -796,52 +840,13 @@ function seedCatalogFromJSON(PDO $pdo, bool $force = false): array {
     return $results;
 }
 
+/**
+ * Fictional diagnostic provider seeds were removed: unverified provider names,
+ * addresses, phone numbers and cities must never be presented as genuine.
+ * Provider records are now created only by authorised administrators.
+ */
 function seedDiagnosticProviders(PDO $pdo, bool $force = false): int {
-    $seeded = 0;
-    try {
-        $count = (int) $pdo->query("SELECT COUNT(*) FROM `diagnostic_providers`")->fetchColumn();
-        if ($count === 0 || $force) {
-            $providers = [
-                [
-                    'provider_id' => 'provider-1',
-                    'name' => 'Avinya Central Diagnostics & Pathology',
-                    'email' => 'lab.mumbai@avinyacarefoundation.org',
-                    'phone' => '+91 98765 43210',
-                    'city' => 'Mumbai',
-                    'address' => 'Avinya Center, Bandra West, Mumbai 400050'
-                ],
-                [
-                    'provider_id' => 'provider-2',
-                    'name' => 'Metropolis Cancer Diagnostics & Advanced Imaging',
-                    'email' => 'lab.delhi@metropolis.in',
-                    'phone' => '+91 11 2692 5858',
-                    'city' => 'New Delhi',
-                    'address' => 'A-23, Hauz Khas Enclave, New Delhi 110016'
-                ]
-            ];
-
-            $stmt = $pdo->prepare("INSERT INTO `diagnostic_providers`
-                (`provider_id`, `name`, `email`, `phone`, `city`, `address`, `is_active`)
-                VALUES (:p_id, :name, :email, :phone, :city, :addr, 1)
-                ON DUPLICATE KEY UPDATE
-                `name` = VALUES(`name`), `email` = VALUES(`email`), `phone` = VALUES(`phone`)");
-
-            foreach ($providers as $p) {
-                $stmt->execute([
-                    ':p_id' => $p['provider_id'],
-                    ':name' => $p['name'],
-                    ':email' => $p['email'],
-                    ':phone' => $p['phone'],
-                    ':city' => $p['city'],
-                    ':addr' => $p['address']
-                ]);
-                $seeded++;
-            }
-        }
-    } catch (Throwable $e) {
-        error_log('Error seeding diagnostic providers: ' . $e->getMessage());
-    }
-    return $seeded;
+    return 0;
 }
 
 function seedDefaultUsers(PDO $pdo): int {

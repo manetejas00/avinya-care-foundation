@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: 'Donate & Support Care | AvinyaCareFoundation',
     description:
-      'Support AvinyaCareFoundation health awareness, screening support and patient care navigation across Vasai–Virar and Mumbai. Record a donation interest or submit a UPI payment reference for verification.',
+      'Support AvinyaCareFoundation health awareness, screening support and patient care navigation across Vasaiâ€“Virar and Mumbai. Record a donation interest or submit a UPI payment reference for verification.',
     path: '/donate',
   }),
   keywords:
-    'donate NGO Mumbai, support cancer care, medical crowdfunding India, UPI donation, AvinyaCareFoundation donate',
+    'donate NGO Maharashtra, support cancer care, medical crowdfunding India, UPI donation, AvinyaCareFoundation donate',
 };
 
 const PRINCIPLES = [
@@ -81,7 +81,7 @@ export default function DonatePage() {
           <Suspense
             fallback={
               <div className="rounded-card border border-line bg-white p-8 shadow-soft" role="status" aria-live="polite">
-                Loading donation form…
+                Loading donation formâ€¦
               </div>
             }
           >

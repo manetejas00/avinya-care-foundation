@@ -113,7 +113,8 @@ test('pending owner data is gated instead of invented', async () => {
   assert.match(rac, /objectives: \[\]/);
   assert.match(rac, /services: \[\]/);
   const brand = await read('content/brand.ts');
-  assert.match(brand, /export const MEMBERSHIP_FORM_URL: string \| null = null/);
+  assert.match(brand, /export const MEMBERSHIP_FORM_URL: string \| null =/);
+  assert.match(brand, /NEXT_PUBLIC_MEMBERSHIP_GOOGLE_FORM_URL/);
   const members = await read('app/(site)/members/page.tsx');
   assert.match(members, /id="become-member"/);
 });
@@ -197,7 +198,7 @@ test('camp registration redirects to /camps, not a legacy Google Form', async ()
   const campContent = await read('content/camps.ts');
   assert.doesNotMatch(campContent, /campFormUrl|Google Form/);
   const brand = await read('content/brand.ts');
-  assert.doesNotMatch(brand, /campFormUrl|docs\.google\.com/);
+  assert.doesNotMatch(brand, /campFormUrl|1FAIpQLSe/);
   const htaccess = await read('.htaccess');
   assert.match(htaccess, /\^\(\?:health-camp\|preregistration\)/);
   assert.doesNotMatch(htaccess, /1FAIpQLSeTJhxRvhfLdXYVn42D4ZjvZKa-eezs3awprflhlwQ76TboYg/);

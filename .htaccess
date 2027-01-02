@@ -54,6 +54,9 @@ Options -Indexes
   # Retired diagnostic routes (catalogue, doctors and test details) -> home
   RewriteRule ^(?:diagnostic-tests|diagnostics|doctors|test)(?:/.*)?$ / [R=301,L,NC]
 
+  # Retired public booking / payment APIs — all enquiries now go through WhatsApp
+  RewriteRule ^api/(?:booking|bookings|healthcare/appointments|camp-registration)(?:/.*)?$ - [R=410,L,NC]
+
   # Next.js client segment prefetch payloads use dot-separated segments in the URL
   RewriteCond %{DOCUMENT_ROOT}/$1/__next.$2/$3/__PAGE__.txt -f
   RewriteRule ^(.+)/__next\.([^/.]+)\.([^/.]+)\.__PAGE__\.txt$ $1/__next.$2/$3/__PAGE__.txt [L]
@@ -117,6 +120,7 @@ Options -Indexes
   # Route /api/submit-form to submit-form.php on Apache/PHP hosts
   RewriteRule ^api/submit-form/?$ api/submit-form.php [L,NC]
   RewriteRule ^api/security-health/?$ api/security-health.php [L,NC]
+  RewriteRule ^api/central-admin/?$ api/central-admin.php [L,NC]
   RewriteRule ^api/analytics-config/?$ api/analytics-config.php [L,NC]
   RewriteRule ^api/v1/integration/(tests|packages|health)/?$ api/integration/index.php?resource=$1 [QSA,L,NC]
   RewriteRule ^api/camps/?$ api/camps.php [L,NC]

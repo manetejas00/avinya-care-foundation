@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: 'Our Services & Healthcare Programmes | AvinyaCareFoundation',
     description:
-      'Explore Avinya Care Foundation healthcare programmes — cancer awareness and early screening, care navigation and patient support, and affordable diagnostic access across Vasai–Virar and Mumbai.',
+      'Explore Avinya Care Foundation healthcare programmes â€” cancer awareness and early screening, care navigation and patient support, and affordable diagnostic access across Vasaiâ€“Virar and Mumbai.',
     path: '/services',
   }),
   keywords:
-    'healthcare NGO services Mumbai, cancer care navigation, early detection camps, patient support, dialysis assistance, blood donation drives Virar',
+    'healthcare NGO services Maharashtra, cancer care navigation, early detection camps, patient support, dialysis assistance, blood donation drives Maharashtra',
 };
 
 const jsonLd = {
@@ -22,7 +22,7 @@ const jsonLd = {
   '@type': 'WebPage',
   name: 'Our Services & Healthcare Programmes | AvinyaCareFoundation',
   url: canonical('/services'),
-  description: 'Healthcare programmes, care navigation and support services across Vasai–Virar and Mumbai.',
+  description: 'Healthcare programmes, care navigation and support services across Vasaiâ€“Virar and Mumbai.',
 };
 
 export default function ServicesPage() {
@@ -42,7 +42,7 @@ export default function ServicesPage() {
             Healthcare programmes and care navigation.
           </h1>
           <p className="mt-4 max-w-[64ch] text-[1.02rem] leading-relaxed text-muted">
-            Avinya Care Foundation helps people in Vasai–Virar and Mumbai explore healthcare information and support options.
+            Avinya Care Foundation helps people in Vasaiâ€“Virar and Mumbai explore healthcare information and support options.
             Contact the team to confirm the services, eligibility, funding and providers currently available.
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">

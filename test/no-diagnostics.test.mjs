@@ -35,7 +35,12 @@ test('admin, home and content no longer reference diagnostic bookings, tests or 
   const footer = await read('components/site/Footer.tsx');
   const pages = await read('content/pages.ts');
   for (const source of [shell, dashboard]) {
-    assert.doesNotMatch(source, /diagnostic|\/admin\/tests|\/admin\/bookings/i);
+    // Centralized admin links to the separate Diagnostics domain are permitted;
+    // local NGO diagnostic bookings, tests and admin routes remain removed.
+    const withoutExternalAdminLinks = source
+      .replace(/const DIAGNOSTICS_ADMIN = [^\r\n]+\r?\n/g, '')
+      .replace(/  \{\r?\n    title: 'Diagnostics \(separate domain\)',[\s\S]*?\r?\n  \},\r?\n/g, '');
+    assert.doesNotMatch(withoutExternalAdminLinks, /diagnostic|\/admin\/tests|\/admin\/bookings/i);
   }
   for (const source of [home, footer, pages]) {
     assert.doesNotMatch(source, /\/test\/test-|biomarker|Diagnostic booking|diagnostic booking/i);

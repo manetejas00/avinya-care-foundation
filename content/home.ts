@@ -14,7 +14,7 @@ export const HOME_HERO = {
   ],
   trustPoints: [
     'Registered public charitable trust (2022)',
-    'Based in Virar West, serving Vasai–Virar & Mumbai',
+    'Based in Maharashtra, serving communities across the state',
     'Cancer awareness, early screening & patient support',
   ],
 } as const;
@@ -62,7 +62,7 @@ export const MISSION_FOCUS_AREAS = [
   {
     icon: 'book',
     title: 'Healthcare education',
-    text: 'Simple, plain-language health education for communities across Vasai–Virar and Mumbai.',
+    text: 'Simple, plain-language health education for communities across Maharashtra.',
   },
   {
     icon: 'handshake',
@@ -82,7 +82,7 @@ export const HOME_VISION = {
     'A community where every person has access to timely awareness, screening and support — so no one faces a health crisis alone.',
   objectives: [
     'Make cancer awareness and early screening information easy to find and understand.',
-    'Organise and support community healthcare camps across Vasai–Virar and Mumbai.',
+    'Organise and support community healthcare camps across Maharashtra.',
     'Help individuals and families navigate healthcare options and patient support.',
     'Enable affordable diagnostic access through collaboration with Avinya Diagnostics.',
     'Build partnerships with healthcare professionals, organisations and CSR partners.',
@@ -170,7 +170,7 @@ export const HOME_ABOUT = {
   title: 'A registered public charitable trust, established in 2022.',
   paragraphs: [
     'Avinya Care Foundation is a registered public charitable trust established in 2022, focused on cancer awareness, early screening, preventive healthcare, affordable healthcare and patient support.',
-    'The foundation is based in Virar West and works with communities, volunteers, clinicians and partner organisations across Vasai–Virar and Mumbai — so nobody has to face a health crisis alone.',
+    'The foundation works with communities, volunteers, clinicians and partner organisations across Maharashtra - so nobody has to face a health crisis alone.',
   ],
   trustPoints: [
     'Registered public charitable trust — established 2022',

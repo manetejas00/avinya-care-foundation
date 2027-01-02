@@ -13,7 +13,7 @@ export const BRAND = {
   addressLine1: '210, Global Plaza, Global City',
   addressLine2: 'Virar West, Maharashtra 401305',
   addressShort: '210, Global Plaza, Global City, Virar West',
-  region: 'Vasai–Virar & Mumbai',
+  region: 'Maharashtra, India',
   hours: 'Monday – Saturday, 9:00 AM – 6:00 PM IST; Sunday closed',
   upiId: 'avinyacarefoundation1225@aubank',
   socials: {
@@ -47,10 +47,13 @@ export const BRAND = {
 
 /**
  * Official free-membership Google Form URL.
- * Pending owner confirmation — while null, "Become a Member" falls back to a
- * prefilled WhatsApp enquiry so the flow never dead-ends.
+ * Supplied through NEXT_PUBLIC_MEMBERSHIP_GOOGLE_FORM_URL once the owner confirms
+ * the live form link. Only a docs.google.com/forms URL is accepted; while unset,
+ * "Become a Member" falls back to a prefilled WhatsApp enquiry so it never dead-ends.
  */
-export const MEMBERSHIP_FORM_URL: string | null = null;
+const configuredMembershipForm = (process.env.NEXT_PUBLIC_MEMBERSHIP_GOOGLE_FORM_URL || '').trim();
+export const MEMBERSHIP_FORM_URL: string | null =
+  /^https:\/\/docs\.google\.com\/forms\//i.test(configuredMembershipForm) ? configuredMembershipForm : null;
 
 /** Primary desktop and mobile navigation aligned with the master brief §10. */
 export const NAV_LINKS = [

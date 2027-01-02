@@ -11,15 +11,15 @@ import { Button } from '@/components/ui/button';
 export const metadata: Metadata = pageMeta({
   title: 'About Avinya Care Foundation | Care, Connection & Community',
   description:
-    'Get to know Avinya Care Foundation — a registered public charitable trust established in 2022, focused on cancer awareness, early screening, preventive healthcare and patient support in Virar West and Mumbai.',
+    'Get to know Avinya Care Foundation â€” a registered public charitable trust established in 2022, focused on cancer awareness, early screening, preventive healthcare and patient support across Maharashtra.',
   path: '/about',
 });
 
 const FACTS = [
-  'Registered public charitable trust — established in 2022',
+  'Registered public charitable trust â€” established in 2022',
   '12AB, 80G and CSR-1 registration details are maintained by the foundation and available on request',
   'Based at 210, Global Plaza, Global City, Virar West, Maharashtra',
-  'Serving communities across Vasai–Virar and Mumbai',
+  'Serving communities across Vasaiâ€“Virar and Mumbai',
 ];
 
 const OBJECTIVES = [

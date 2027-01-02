@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     path: '/diagnostic-services',
   }),
   keywords:
-    'diagnostic tests Mumbai, health checkup packages Virar, cancer screening tests, affordable diagnostics, Avinya Diagnostics, AvinyaCareFoundation',
+    'diagnostic tests Maharashtra, health checkup packages Maharashtra, cancer screening tests, affordable diagnostics, Avinya Diagnostics, AvinyaCareFoundation',
 };
 
 const jsonLd = {
@@ -93,7 +93,7 @@ export default function DiagnosticServicesPage() {
                   </h2>
                   <ul className="mt-3 space-y-1.5 text-[0.86rem] text-muted">
                     {item.points.map((point) => (
-                      <li key={point}>• {point}</li>
+                      <li key={point}>â€¢ {point}</li>
                     ))}
                   </ul>
                 </article>

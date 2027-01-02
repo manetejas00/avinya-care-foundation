@@ -2,7 +2,7 @@ import { BRAND } from '@/content/brand';
 
 export const DEFAULT_TITLE = 'AvinyaCareFoundation | No One Should Face A Health Crisis Alone';
 export const DEFAULT_DESCRIPTION =
-  'AvinyaCareFoundation is a humanitarian organization dedicated to health awareness, early screening drives, compassionate patient support, and caregiver navigation across Mumbai-Virar. No one should face a health crisis alone.';
+  'AvinyaCareFoundation is a humanitarian organization dedicated to health awareness, early screening drives, compassionate patient support, and caregiver navigation across Maharashtra. No one should face a health crisis alone.';
 
 export interface PageSeo {
   title: string;
@@ -66,13 +66,9 @@ export const organizationJsonLd = {
     contactType: 'customer support',
     email: BRAND.email,
     availableLanguage: ['English', 'Hindi', 'Marathi'],
-    areaServed: ['Vasai-Virar', 'Mumbai', 'Palghar', 'Maharashtra'],
+    areaServed: ['Maharashtra'],
   },
-  areaServed: [
-    { '@type': 'AdministrativeArea', name: 'Vasai-Virar' },
-    { '@type': 'City', name: 'Mumbai' },
-    { '@type': 'State', name: 'Maharashtra' },
-  ],
+  areaServed: [{ '@type': 'State', name: 'Maharashtra' }],
   address: {
     '@type': 'PostalAddress',
     streetAddress: BRAND.addressLine1,

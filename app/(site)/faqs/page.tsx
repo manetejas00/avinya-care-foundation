@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     path: '/faqs',
   }),
   keywords:
-    'AvinyaCareFoundation FAQ, health camp registration, healthcare assistance Virar, donate NGO Mumbai, medical crowdfunding questions',
+    'AvinyaCareFoundation FAQ, health camp registration, healthcare assistance Virar, donate NGO Maharashtra, medical crowdfunding questions',
 };
 
 export default function FaqsPage() {

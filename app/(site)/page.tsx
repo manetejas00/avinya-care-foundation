@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     path: '/',
   }),
   keywords:
-    'cancer awareness Maharashtra, early cancer screening, patient support Virar, Avinya Care Foundation, healthcare NGO Vasai-Virar, cancer screening camp Mumbai',
+    'cancer awareness Maharashtra, early cancer screening, patient support Maharashtra, Avinya Care Foundation, healthcare NGO Maharashtra, cancer screening camp Maharashtra',
 };
 
 export default function HomePage() {

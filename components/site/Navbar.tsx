@@ -2,14 +2,47 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Menu, Phone, ChevronRight } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ChevronDown, ChevronRight, Menu, Phone } from 'lucide-react';
 import { BRAND, NAV_LINKS, MOBILE_NAV_LINKS } from '@/content/brand';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { WhatsAppButton } from '@/components/site/WhatsAppButton';
+import { cn } from '@/lib/format';
+
+interface NavChild {
+  label: string;
+  href: string;
+}
+
+/** Secondary routes exposed through desktop dropdowns without changing primary nav labels. */
+const NAV_CHILDREN: Record<string, readonly NavChild[]> = {
+  '/camps': [
+    { label: 'All health camps', href: '/camps' },
+    { label: 'Upcoming events', href: '/events' },
+    { label: 'Camp stories', href: '/stories' },
+  ],
+  '/about': [
+    { label: 'About us', href: '/about' },
+    { label: 'Our mission', href: '/mission' },
+    { label: 'Documents & transparency', href: '/transparency' },
+    { label: 'Health news & updates', href: '/news' },
+  ],
+  '/diagnostic-services': [
+    { label: 'Diagnostic services overview', href: '/diagnostic-services' },
+    { label: 'Patient assistance', href: '/assistance' },
+    { label: 'Explore Avinya Diagnostics', href: 'https://diagnostics.avinyacarefoundation.org/tests' },
+  ],
+  '/donate': [
+    { label: 'Donate now', href: '/donate' },
+    { label: 'Our campaigns', href: '/crowdfunding' },
+    { label: 'Become a member', href: '/members#become-member' },
+    { label: 'Volunteer & partners', href: '/get-involved' },
+  ],
+};
 
 function BrandMark() {
   return (
-    <Link href="/" className="flex min-w-0 items-center gap-2.5" aria-label={`${BRAND.name} home`}>
+    <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5" aria-label={`${BRAND.name} home`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/assets/logo-emblem.png"
@@ -26,27 +59,113 @@ function BrandMark() {
   );
 }
 
+/** Shared navigation breakpoints with the Diagnostics site: desktop at xl, drawer below xl. */
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [dropdown, setDropdown] = React.useState<string | null>(null);
+  const pathname = usePathname();
+  const headerRef = React.useRef<HTMLElement>(null);
 
   const navLinkClass =
-    'rounded-lg px-2 py-2 text-[0.78rem] font-semibold text-[#24314a] transition-colors hover:bg-orange-50 hover:text-navy-900';
+    'whitespace-nowrap rounded-lg px-1.5 py-2 text-[0.78rem] font-semibold text-[#24314a] transition-colors hover:bg-orange-50 hover:text-navy-900';
+
+  React.useEffect(() => {
+    setMobileOpen(false);
+    setDropdown(null);
+  }, [pathname]);
+
+  React.useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setDropdown(null);
+        setMobileOpen(false);
+      }
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setDropdown(null);
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, []);
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-line bg-white/95 backdrop-blur-md">
+      <header ref={headerRef} className="sticky top-0 z-40 w-full border-b border-line bg-white/95 backdrop-blur-md">
         <div className="container-site flex h-16 items-center justify-between gap-3">
           <BrandMark />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
-            {NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className={navLinkClass}>
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Main navigation" className="hidden items-center gap-0 xl:flex">
+            {NAV_LINKS.map((link) => {
+              const children = NAV_CHILDREN[link.href];
+              const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(`${link.href}/`));
+              if (!children) {
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={cn(navLinkClass, isActive && 'bg-orange-50 text-navy-900')}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              }
+              const isExpanded = dropdown === link.href;
+              return (
+                <div
+                  key={link.href}
+                  className="relative"
+                  onMouseEnter={() => setDropdown(link.href)}
+                  onMouseLeave={() => setDropdown((current) => (current === link.href ? null : current))}
+                >
+                  <div className={cn('inline-flex items-center rounded-lg transition-colors hover:bg-orange-50', (isActive || isExpanded) && 'bg-orange-50')}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={cn('whitespace-nowrap rounded-l-lg px-1.5 py-2 text-[0.78rem] font-semibold', isActive || isExpanded ? 'text-navy-900' : 'text-[#24314a]')}
+                    >
+                      {link.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${link.label} submenu`}
+                      aria-expanded={isExpanded}
+                      aria-haspopup="true"
+                      onClick={() => setDropdown(link.href)}
+                      className="inline-flex items-center rounded-r-lg px-1 py-2 text-[#24314a] hover:text-navy-900"
+                    >
+                      <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', isExpanded && 'rotate-180')} aria-hidden="true" />
+                    </button>
+                  </div>
+                  {isExpanded ? (
+                    <div className="absolute left-0 top-full z-50 min-w-[14rem] rounded-xl border border-line bg-white p-1.5 shadow-lift">
+                      <ul className="grid gap-0.5">
+                        {children.map((child) => (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              onClick={() => setDropdown(null)}
+                              className="block rounded-lg px-3 py-2 text-[0.8rem] font-medium text-[#24314a] transition-colors hover:bg-orange-50 hover:text-navy-900"
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={BRAND.phoneTel}
               className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[0.82rem] font-semibold text-navy-900 transition-colors hover:bg-orange-50 2xl:inline-flex"
@@ -88,7 +207,11 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between rounded-lg border-b border-line/70 px-3 py-3 text-[0.95rem] font-semibold text-navy-900 transition-colors hover:bg-orange-50"
+                    aria-current={pathname === link.href ? 'page' : undefined}
+                    className={cn(
+                      'flex items-center justify-between rounded-lg border-b border-line/70 px-3 py-3 text-[0.95rem] font-semibold text-navy-900 transition-colors hover:bg-orange-50',
+                      pathname === link.href && 'bg-orange-50',
+                    )}
                   >
                     {link.label}
                     <ChevronRight className="h-4 w-4 text-muted" aria-hidden="true" />

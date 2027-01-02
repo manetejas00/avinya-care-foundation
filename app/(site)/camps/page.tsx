@@ -12,10 +12,10 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: 'Our Health Camps | AvinyaCareFoundation',
     description:
-      'Explore upcoming and completed healthcare camps by Avinya Care Foundation — cancer awareness, early-screening camps and community health checkups across Vasai–Virar and Mumbai.',
+      'Explore upcoming and completed healthcare camps by Avinya Care Foundation â€” cancer awareness, early-screening camps and community health checkups across Vasaiâ€“Virar and Mumbai.',
     path: '/camps',
   }),
-  keywords: 'health camps Mumbai, cancer screening camp Virar, health checkup camp, Avinya Care Foundation camps',
+  keywords: 'health camps Maharashtra, cancer screening camp Maharashtra, health checkup camp, Avinya Care Foundation camps',
 };
 
 const jsonLd = {
@@ -51,7 +51,7 @@ export default function CampsPage() {
             Our Health Camps
           </h1>
           <p className="mt-4 max-w-[64ch] text-[1.02rem] leading-relaxed text-muted">
-            Cancer-awareness drives, early-screening camps and community health checkups across Vasai–Virar and Mumbai. See
+            Cancer-awareness drives, early-screening camps and community health checkups across Vasaiâ€“Virar and Mumbai. See
             upcoming camps and the camps we have already conducted, with status, services and venue details for each.
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
@@ -82,7 +82,7 @@ export default function CampsPage() {
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2f8f5b]" aria-hidden="true" />
           <p>
             Camp participation requests are handled directly with the foundation team on WhatsApp or phone. A request is not a
-            medical appointment or a confirmed seat — camp services, clinical team and timings are confirmed by the
+            medical appointment or a confirmed seat â€” camp services, clinical team and timings are confirmed by the
             foundation for each camp. Screening discussions are not a diagnosis.
           </p>
         </div>

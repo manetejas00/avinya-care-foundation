@@ -48,7 +48,7 @@ export const TEAM: TeamProfile[] = [
     role: 'Honorary Advisor',
     image: '/assets/team/chirag-shah.jpg',
     summary:
-      'Chirag Shah is a founding member of Avinya Care Foundation. The foundation works to expand access to healthcare and cancer screening in the Vasai–Virar community.',
+      'Chirag Shah is a founding member of Avinya Care Foundation. The foundation works to expand access to healthcare and cancer screening for communities in Maharashtra.',
     focus: ['Community healthcare access', 'Cancer screening and awareness'],
   },
   {
@@ -80,7 +80,7 @@ export const TEAM: TeamProfile[] = [
 export const ABOUT_SEO = {
   title: 'About Avinya Care Foundation | Care, Connection & Community',
   description:
-    'Get to know Avinya Care Foundation: healthcare information, care navigation and community support in Vasai–Virar and Mumbai.',
+    'Get to know Avinya Care Foundation: healthcare information, care navigation and community support across Maharashtra.',
   path: '/about',
 };
 
@@ -89,8 +89,8 @@ export const ABOUT_HERO = {
   titleLines: ['Care begins', 'with connection.'],
   intro: ['A little clarity. A helping hand.', 'A community beside you.'],
   description:
-    'We help people in Vasai–Virar and Mumbai find healthcare information, explore care options and take the next step towards support.',
-  location: 'Rooted in Vasai–Virar. Connected to Mumbai.',
+    'We help people across Maharashtra find healthcare information, explore care options and take the next step towards support.',
+  location: 'Rooted in Maharashtra. Serving communities across the state.',
   artLabels: [
     { index: '01 / CARE', label: 'A little guidance.' },
     { index: '02 / CONNECTION', label: 'A clearer next step.' },
