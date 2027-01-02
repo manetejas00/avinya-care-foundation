@@ -67,14 +67,15 @@ export default function AdminSubmissionsPage() {
   const counts = React.useMemo(() => {
     const map: Record<string, number> = {};
     submissions.forEach((item) => {
-      map[item.formType] = (map[item.formType] ?? 0) + 1;
+      const key = (item.formType === 'volunteer') ? 'membership' : item.formType;
+      map[key] = (map[key] ?? 0) + 1;
     });
     return map;
   }, [submissions]);
 
   const tabs = React.useMemo(() => {
     const options: { id: string; label: string; count: number }[] = [{ id: 'all', label: 'All submissions', count: submissions.length }];
-    const seen = new Set<string>();
+    const seen = new Set<string>(['volunteer']);
     SUBMISSION_TYPES.forEach((item) => {
       if (item.id !== 'all' && (counts[item.id] ?? 0) > 0) {
         options.push({ id: item.id, label: item.label, count: counts[item.id] });
@@ -93,7 +94,11 @@ export default function AdminSubmissionsPage() {
   const filtered = React.useMemo(() => {
     const query = search.trim().toLowerCase();
     return submissions.filter((item) => {
-      if (type !== 'all' && item.formType !== type) return false;
+      if (type !== 'all') {
+        const same = item.formType === type;
+        const memberVolunteer = type === 'membership' && (item.formType === 'membership' || item.formType === 'volunteer');
+        if (!same && !memberVolunteer) return false;
+      }
       if (!query) return true;
       return [item.id, item.name, item.email, item.phone, item.organization, item.message, item.interest, item.category, item.formType]
         .join(' ')
@@ -152,7 +157,7 @@ export default function AdminSubmissionsPage() {
     <div className="space-y-5">
       <AdminSectionTitle
         title="Form submissions"
-        description="Contact enquiries, patient support requests, volunteer sign-ups, donation interest records and other website forms."
+        description="Contact enquiries, support requests, membership/volunteer registrations, donation records and other website forms."
         actions={
           <Button type="button" variant="outline" size="sm" onClick={reload} disabled={loading}>
             <RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh

@@ -403,13 +403,12 @@ export const SUBMISSION_TYPES = [
   { id: 'contact', label: 'Contact' },
   { id: 'donation', label: 'Donations' },
   { id: 'support', label: 'Support' },
-  { id: 'volunteer', label: 'Volunteer' },
+  { id: 'membership', label: 'Membership / Volunteer' },
   { id: 'partnership', label: 'Partnership' },
   { id: 'newsletter', label: 'Newsletter' },
   { id: 'feedback', label: 'Feedback' },
   { id: 'guide', label: 'Guide' },
   { id: 'coming_soon_feedback', label: 'Coming soon' },
-  { id: 'membership', label: 'Membership (Google Form)' },
   { id: 'preregistration', label: 'Camp pre-registration' },
   { id: 'camp_registration', label: 'Camp registration' },
 ] as const;
@@ -418,6 +417,7 @@ export function submissionTypeLabel(type: string): string {
   const key = type.toLowerCase();
   if (key === 'csr_partnership') return 'Partnership';
   if (key === 'patient_support') return 'Support';
+  if (key === 'volunteer') return 'Membership / Volunteer';
   return SUBMISSION_TYPES.find((item) => item.id === key)?.label ?? (type || 'Other');
 }
 
