@@ -25,7 +25,7 @@ export function TeamGrid() {
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
             <p className="eyebrow">{ABOUT_TEAM.eyebrow}</p>
-            <h2 id="team-title" className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">
+            <h2 id="team-title" className="display-title mt-3 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
               {ABOUT_TEAM.titleLines[0]}
               <br />
               {ABOUT_TEAM.titleLines[1]}

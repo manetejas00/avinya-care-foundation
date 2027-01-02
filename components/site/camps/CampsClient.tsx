@@ -144,7 +144,7 @@ export function CampsClient({ camps: initialCamps }: { camps: HealthCamp[] }) {
     <section className="section-space bg-white" aria-labelledby="camps-list-title">
       <div className="container-site">
         <p className="eyebrow">Our health camps</p>
-        <h2 id="camps-list-title" className="display-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)]">
+        <h2 id="camps-list-title" className="display-title mt-2 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
           Upcoming &amp; completed camps
         </h2>
 

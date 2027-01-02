@@ -80,7 +80,7 @@ export default function MissionPage() {
       <section className="section-space bg-white" aria-labelledby="focus-areas-title">
         <div className="container-site">
           <p className="eyebrow">Our core focus areas</p>
-          <h2 id="focus-areas-title" className="display-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)]">
+          <h2 id="focus-areas-title" className="display-title mt-2 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
             Nine areas of focus.
           </h2>
           <p className="mt-3 max-w-[64ch] text-[0.95rem] leading-relaxed text-muted">

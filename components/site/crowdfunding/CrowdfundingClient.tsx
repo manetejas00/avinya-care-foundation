@@ -113,7 +113,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
           <div className="container-site">
             <div className="mb-8 max-w-2xl">
               <p className="eyebrow">NGO infrastructure · High impact project</p>
-              <h2 className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">Proposed community initiative</h2>
+              <h2 className="display-title mt-3 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">Proposed community initiative</h2>
             </div>
 
             <Reveal>
@@ -183,7 +183,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <p className="eyebrow">NGO healthcare infrastructure</p>
-              <h2 className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">Healthcare project proposals</h2>
+              <h2 className="display-title mt-3 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">Healthcare project proposals</h2>
             </div>
             <p className="text-[0.88rem] font-semibold text-blue-700">Project proposals · Ask for supporting documents</p>
           </div>
@@ -322,7 +322,7 @@ export function CrowdfundingClient({ initial }: { initial: CrowdfundingSnapshot 
       <section id="tax-calculator" className="scroll-mt-20 bg-paper-100 py-16 md:py-20">
         <div className="container-site">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="display-title text-[clamp(1.5rem,2.6vw,2rem)]">{CROWDFUNDING_CALCULATOR.title}</h2>
+            <h2 className="display-title text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">{CROWDFUNDING_CALCULATOR.title}</h2>
             <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">{CROWDFUNDING_CALCULATOR.intro}</p>
           </div>
           <div className="mx-auto mt-10 grid max-w-4xl gap-6 rounded-card border border-line bg-white p-7 shadow-soft md:grid-cols-2 md:p-9">

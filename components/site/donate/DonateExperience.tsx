@@ -237,7 +237,7 @@ export function DonateExperience({ campaigns }: Props) {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#eef8ec] text-[#2f8f28]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h2 className="mt-4 text-center text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold text-navy-900">
+        <h2 className="mt-4 text-center text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)] font-extrabold text-navy-900">
           Thank you for standing with us
         </h2>
         <p className="mx-auto mt-2 max-w-[54ch] text-center text-[0.95rem] leading-relaxed text-muted">

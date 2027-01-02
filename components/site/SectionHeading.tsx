@@ -31,7 +31,7 @@ export function SectionHeading({
       <Tag
         className={cn(
           'display-title mt-1.5',
-          Tag === 'h1' ? 'text-[clamp(1.9rem,3.6vw,2.7rem)]' : 'text-[clamp(1.5rem,2.6vw,2rem)]',
+          Tag === 'h1' ? 'text-[clamp(1.9rem,3.6vw,2.7rem)]' : 'text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]',
         )}
       >
         {title}

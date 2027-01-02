@@ -36,7 +36,7 @@ export default function MembersPage() {
             <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
               <div className="max-w-2xl">
                 <p className="eyebrow">{HOME_MEMBERSHIP.eyebrow}</p>
-                <h2 className="display-title mt-2 text-[clamp(1.3rem,2.2vw,1.7rem)]">{HOME_MEMBERSHIP.title}</h2>
+                <h2 className="display-title mt-2 text-[clamp(1.25rem,1.1rem+.7vw,1.5rem)]">{HOME_MEMBERSHIP.title}</h2>
                 <p className="mt-2 text-[0.94rem] leading-relaxed text-muted">{HOME_MEMBERSHIP.intro}</p>
                 {MEMBERSHIP_FORM_URL ? null : <p className="mt-2 text-[0.84rem] text-muted">{HOME_MEMBERSHIP.fallbackNote}</p>}
               </div>

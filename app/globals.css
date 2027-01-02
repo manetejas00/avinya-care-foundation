@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@import "../styles/avinya-tokens.css";
 
 @theme {
   --font-sans: var(--font-inter), "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-inter), "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), "Inter", "Segoe UI", system-ui, sans-serif;
 
   /* Navy — primary ink, dark surfaces (from the logo palette) */
   --color-navy-950: #0b1c3f;

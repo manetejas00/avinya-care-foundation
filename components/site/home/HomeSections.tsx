@@ -87,7 +87,7 @@ export function HomeHero() {
       <div className="container-site grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.08fr_0.92fr]">
         <div>
           <p className="eyebrow">{HOME_HERO.eyebrow}</p>
-          <h1 id="home-hero-title" className="display-title mt-3 text-[clamp(2rem,4.4vw,3.1rem)]">
+          <h1 id="home-hero-title" className="display-title mt-3 text-[clamp(2.25rem,1.35rem+3.8vw,4rem)]">
             {HOME_HERO.titleLines[0]}
             <br />
             {HOME_HERO.titleLines[1]}
@@ -173,7 +173,7 @@ export function HomeVision() {
       <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
         <div>
           <p className="eyebrow">{HOME_VISION.eyebrow}</p>
-          <h2 id="home-vision-title" className="display-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)]">
+          <h2 id="home-vision-title" className="display-title mt-2 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
             Our vision
           </h2>
           <p className="mt-4 max-w-[52ch] text-[1.05rem] font-semibold leading-relaxed text-navy-800">{HOME_VISION.vision}</p>
@@ -201,7 +201,7 @@ export function HomeRacTeaser() {
         <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <p className="eyebrow">RAC Project</p>
-            <h2 id="home-rac-title" className="display-title mt-2 text-[clamp(1.4rem,2.4vw,1.8rem)]">
+            <h2 id="home-rac-title" className="display-title mt-2 text-[clamp(1.25rem,1.05rem+.9vw,1.5rem)]">
               RAC Project — details being verified
             </h2>
             <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
@@ -480,7 +480,7 @@ export function HomeMembersSection() {
       <div className="flex flex-col items-start justify-between gap-5 rounded-[14px] border border-line bg-paper-50 p-6 md:flex-row md:items-center md:p-8">
         <div className="max-w-2xl">
           <p className="eyebrow">{HOME_MEMBERS.eyebrow}</p>
-          <h2 id="home-members-title" className="display-title mt-2 text-[clamp(1.4rem,2.4vw,1.8rem)]">
+          <h2 id="home-members-title" className="display-title mt-2 text-[clamp(1.25rem,1.05rem+.9vw,1.5rem)]">
             {HOME_MEMBERS.title}
           </h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{HOME_MEMBERS.intro}</p>
@@ -570,7 +570,7 @@ export function HomeImpact() {
     <SectionShell id="impact" className="bg-paper-50" labelledBy="home-impact-title">
       <div className="rounded-[14px] border border-line bg-white p-6 md:p-8">
         <p className="eyebrow">{HOME_IMPACT.eyebrow}</p>
-        <h2 id="home-impact-title" className="display-title mt-2 text-[clamp(1.4rem,2.4vw,1.8rem)]">
+        <h2 id="home-impact-title" className="display-title mt-2 text-[clamp(1.25rem,1.05rem+.9vw,1.5rem)]">
           {HOME_IMPACT.title}
         </h2>
         <p className="mt-3 max-w-[66ch] text-[0.96rem] leading-relaxed text-muted">{HOME_IMPACT.statement}</p>
@@ -596,7 +596,7 @@ export function HomeMembershipSection() {
       <div className="flex flex-col items-start justify-between gap-6 rounded-[14px] border border-line bg-blue-50 p-6 md:flex-row md:items-center md:p-8">
         <div className="max-w-2xl">
           <p className="eyebrow">{HOME_MEMBERSHIP.eyebrow}</p>
-          <h2 id="home-membership-title" className="display-title mt-2 text-[clamp(1.4rem,2.4vw,1.8rem)]">
+          <h2 id="home-membership-title" className="display-title mt-2 text-[clamp(1.25rem,1.05rem+.9vw,1.5rem)]">
             {HOME_MEMBERSHIP.title}
           </h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{HOME_MEMBERSHIP.intro}</p>
@@ -627,7 +627,7 @@ export function HomeCsr() {
       <div className="grid gap-6 rounded-[14px] border border-line bg-white p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
         <div className="max-w-2xl">
           <p className="eyebrow">{HOME_CSR.eyebrow}</p>
-          <h2 id="home-csr-title" className="display-title mt-2 text-[clamp(1.4rem,2.4vw,1.8rem)]">
+          <h2 id="home-csr-title" className="display-title mt-2 text-[clamp(1.25rem,1.05rem+.9vw,1.5rem)]">
             {HOME_CSR.title}
           </h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{HOME_CSR.intro}</p>
@@ -645,7 +645,7 @@ export function HomeDonateSection() {
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="eyebrow">{HOME_DONATE.eyebrow}</p>
-            <h2 id="home-donate-title" className="display-title mt-2 text-[clamp(1.4rem,2.4vw,1.8rem)]">
+            <h2 id="home-donate-title" className="display-title mt-2 text-[clamp(1.25rem,1.05rem+.9vw,1.5rem)]">
               {HOME_DONATE.title}
             </h2>
             <p className="mt-3 max-w-[58ch] text-[0.96rem] leading-relaxed text-muted">{HOME_DONATE.intro}</p>
@@ -678,7 +678,7 @@ export function HomeFaq() {
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <p className="eyebrow">Frequently asked questions</p>
-          <h2 id="home-faq-title" className="display-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)]">
+          <h2 id="home-faq-title" className="display-title mt-2 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
             Answers before you reach out.
           </h2>
           <p className="mt-4 max-w-[46ch] text-[0.95rem] leading-relaxed text-muted">

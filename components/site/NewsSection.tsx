@@ -61,7 +61,7 @@ export function NewsSection() {
             <p className="eyebrow">
               <Newspaper className="h-4 w-4" aria-hidden="true" /> Healthcare &amp; oncology reading
             </p>
-            <h2 className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">Worldwide health &amp; cancer insights</h2>
+            <h2 className="display-title mt-3 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">Worldwide health &amp; cancer insights</h2>
             <p className="mx-auto mt-5 max-w-[62ch] text-[1.04rem] leading-relaxed text-muted">
               Selected external healthcare articles, including archived reports. Check each article’s publication date
               and original source.

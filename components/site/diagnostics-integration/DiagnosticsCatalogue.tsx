@@ -51,7 +51,7 @@ export function DiagnosticsCatalogue() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="eyebrow">Live catalogue from Avinya Diagnostics</p>
-            <h2 id="diagnostics-catalogue-title" className="display-title mt-1.5 text-[clamp(1.5rem,2.6vw,2rem)]">
+            <h2 id="diagnostics-catalogue-title" className="display-title mt-1.5 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
               Tests &amp; health packages
             </h2>
             <p className="mt-3 text-[0.94rem] leading-relaxed text-muted">

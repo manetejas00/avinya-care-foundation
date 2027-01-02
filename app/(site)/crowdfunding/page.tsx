@@ -113,7 +113,7 @@ export default function CrowdfundingPage() {
             <p className="eyebrow">
               <Landmark className="h-4 w-4" aria-hidden="true" /> {CROWDFUNDING_TRUST.eyebrow}
             </p>
-            <h2 id="trust-title" className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">
+            <h2 id="trust-title" className="display-title mt-3 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
               {CROWDFUNDING_TRUST.title}
             </h2>
             <p className="mt-4 text-[1rem] leading-relaxed text-muted">{CROWDFUNDING_TRUST.intro}</p>
@@ -157,7 +157,7 @@ export default function CrowdfundingPage() {
         <div className="container-narrow">
           <div className="text-center">
             <p className="eyebrow justify-center">Clarity &amp; answers</p>
-            <h2 id="faq-title" className="display-title mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">
+            <h2 id="faq-title" className="display-title mt-3 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
               Frequently asked questions
             </h2>
           </div>

@@ -78,7 +78,7 @@ export default function StoriesPage() {
         <div className="container-site">
           <div className="max-w-2xl">
             <p className="eyebrow">Requesting help</p>
-            <h2 id="support-title" className="display-title mt-1.5 text-[clamp(1.5rem,2.6vw,2rem)]">
+            <h2 id="support-title" className="display-title mt-1.5 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
               A clear, human process.
             </h2>
             <p className="mt-3 text-[0.94rem] leading-relaxed text-muted">

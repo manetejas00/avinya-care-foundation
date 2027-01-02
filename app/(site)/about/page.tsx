@@ -66,7 +66,7 @@ export default function AboutPage() {
         <div className="container-site grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="eyebrow">Our story</p>
-            <h2 id="history-title" className="display-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)]">
+            <h2 id="history-title" className="display-title mt-2 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
               A health question shouldn&apos;t feel like a dead end.
             </h2>
             {ABOUT_PURPOSE.paragraphs.map((paragraph) => (
@@ -107,7 +107,7 @@ export default function AboutPage() {
       <section className="section-space bg-paper-50" aria-labelledby="values-title">
         <div className="container-site">
           <p className="eyebrow">{ABOUT_VALUES.eyebrow}</p>
-          <h2 id="values-title" className="display-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)]">
+          <h2 id="values-title" className="display-title mt-2 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
             {ABOUT_VALUES.titleLines.join(' ')}
           </h2>
           <p className="mt-3 max-w-[56ch] text-[0.95rem] leading-relaxed text-muted">{ABOUT_VALUES.description}</p>
@@ -126,7 +126,7 @@ export default function AboutPage() {
       <section className="section-space bg-white" aria-labelledby="trustees-title">
         <div className="container-site">
           <p className="eyebrow">Leadership &amp; trustees</p>
-          <h2 id="trustees-title" className="display-title mt-2 text-[clamp(1.5rem,2.6vw,2rem)]">
+          <h2 id="trustees-title" className="display-title mt-2 text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)]">
             {ABOUT_TEAM.titleLines.join(' ')}
           </h2>
           <p className="mt-3 max-w-[60ch] text-[0.95rem] leading-relaxed text-muted">{ABOUT_TEAM.description}</p>
@@ -148,7 +148,7 @@ export default function AboutPage() {
         <div className="container-site grid gap-6 rounded-[14px] border border-line bg-paper-50 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
           <div className="max-w-2xl">
             <p className="eyebrow">Partners &amp; support</p>
-            <h2 id="about-close-title" className="display-title mt-2 text-[clamp(1.4rem,2.4vw,1.8rem)]">
+            <h2 id="about-close-title" className="display-title mt-2 text-[clamp(1.25rem,1.05rem+.9vw,1.5rem)]">
               Working together for community health.
             </h2>
             <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
