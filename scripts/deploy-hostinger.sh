@@ -171,4 +171,4 @@ REMOTE_ROLLBACK
   exit 1
 fi
 
-echo "$environment deployment $release completed and verified."
+echo "$environment deployment $release_id completed and verified."
