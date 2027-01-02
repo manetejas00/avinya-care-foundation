@@ -22,6 +22,15 @@ test('WhatsApp link builder encodes non-sensitive prefilled messages to the offi
   assert.match(brand, /whatsappNumber: '917447441116'/);
   assert.match(brand, /whatsapp: 'https:\/\/wa\.me\/917447441116'/);
   assert.match(lib, /I would like to know more about your cancer screening and patient support services/);
+  assert.match(lib, /Hello, I would like to enquire about the following:/);
+  assert.match(lib, /Enquiry Details \(Automatically Filled\)/);
+  assert.match(lib, /\* Test\/Package\/Service Name:/);
+  assert.match(lib, /\* Website Page Link:/);
+  assert.match(lib, /Patient Details \(User Can Fill\)/);
+  assert.match(lib, /Please share availability and further details\./);
+  const button = await read('components/site/WhatsAppButton.tsx');
+  assert.match(button, /usePathname/);
+  assert.match(button, /waLink\(topic, pageUrl\)/);
 });
 
 test('public enquiry modals and forms were removed; only donation modals remain', async () => {

@@ -25,7 +25,7 @@ Primary navigation (desktop and mobile): Home, Our Mission, RAC Project, Our Hea
 - `/coming-soon` — upcoming programme information
 - Custom 404 page
 
-All other public enquiries go directly to WhatsApp using contextual, non-sensitive prefilled messages (`lib/whatsapp.ts`). Only the donation form and the owner-gated free membership Google Form remain as public forms.
+All other public enquiries go directly to WhatsApp using the standard editable template documented in [`docs/WHATSAPP_ENQUIRY_FLOW.md`](docs/WHATSAPP_ENQUIRY_FLOW.md) and implemented in `lib/whatsapp.ts`. Only the donation form and the owner-gated free membership Google Form remain as public forms.
 
 ## Admin panel (`/admin`)
 

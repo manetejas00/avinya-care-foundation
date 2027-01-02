@@ -1,6 +1,10 @@
+'use client';
+
 import * as React from 'react';
+import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/format';
+import { BRAND } from '@/content/brand';
 import { waLink, type WhatsAppTopic } from '@/lib/whatsapp';
 
 interface WhatsAppButtonProps {
@@ -17,7 +21,7 @@ const base =
 
 const variants: Record<NonNullable<WhatsAppButtonProps['variant']>, string> = {
   primary: 'bg-orange-500 text-white shadow-[0_6px_16px_rgba(242,107,15,.28)] hover:bg-orange-600',
-  outline: 'border border-blue-700/30 bg-white text-blue-800 hover:border-blue-700 hover:bg-blue-50',
+  outline: 'border border-blue-700/30 bg-white text-blue-800 hover:border-orange-300 hover:bg-orange-50',
   link: 'text-blue-700 underline-offset-4 hover:underline',
 };
 
@@ -29,7 +33,7 @@ const sizes: Record<NonNullable<WhatsAppButtonProps['size']>, string> = {
 
 /**
  * Contextual WhatsApp button. Opens the official Foundation WhatsApp number with
- * a prefilled, non-sensitive message.
+ * the standard editable enquiry template and current page link.
  */
 export function WhatsAppButton({
   topic = 'general',
@@ -39,13 +43,19 @@ export function WhatsAppButton({
   className,
   showIcon = true,
 }: WhatsAppButtonProps) {
+  const pathname = usePathname();
+  const pageUrl = React.useMemo(() => {
+    if (typeof window !== 'undefined') return window.location.href;
+    return `${BRAND.siteUrl}${pathname === '/' ? '/' : pathname}`;
+  }, [pathname]);
+
   return (
     <a
-      href={waLink(topic)}
+      href={waLink(topic, pageUrl)}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(base, variants[variant], sizes[size], className)}
-      aria-label={`${label} on WhatsApp (opens in a new tab)`}
+      aria-label={`${label} on WhatsApp (opens an editable message in a new tab)`}
     >
       {showIcon ? <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" /> : null}
       {label}
