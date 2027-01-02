@@ -156,6 +156,33 @@ export default function AdminSettingsPage() {
           </div>
         </form>
       </AdminPanel>
+
+      <AdminPanel>
+        <div className="space-y-4">
+          <div>
+            <h3 className="text-[1rem] font-semibold text-ink-900">Google Forms → Database sync</h3>
+            <p className="mt-1 text-[0.84rem] text-muted">
+              Google Form responses are saved to <code>form_submissions</code> through secure server endpoints. Connect each Google Form using Google Apps Script (on form submit) and send the form ID + response ID.
+            </p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-[10px] border border-line bg-paper-50 p-4 text-[0.84rem]">
+              <p className="font-semibold text-ink-900">Membership / Camp pre-registration webhook</p>
+              <p className="mt-1 break-all text-muted">POST <code>/api/google-form-sync.php</code></p>
+              <p className="mt-2 text-muted">Headers: <code>Authorization: Bearer &lt;GOOGLE_FORM_SYNC_SECRET&gt;</code></p>
+              <p className="mt-1 text-muted">Body: <code>{`{"formId":"...","responseId":"...","name":"...","phone":"...","email":"...","consent":true}`}</code></p>
+              <p className="mt-2 text-muted">Server env needed: <code>GOOGLE_FORM_SYNC_SECRET</code>, <code>GOOGLE_MEMBERSHIP_FORM_ID</code>, <code>GOOGLE_PREREGISTRATION_FORM_ID</code>.</p>
+            </div>
+            <div className="rounded-[10px] border border-line bg-paper-50 p-4 text-[0.84rem]">
+              <p className="font-semibold text-ink-900">Volunteer webhook</p>
+              <p className="mt-1 break-all text-muted">POST <code>/api/google-volunteer-sync.php</code></p>
+              <p className="mt-2 text-muted">Uses HMAC headers (<code>X-Avinya-Timestamp</code>, <code>X-Avinya-Signature</code>) with <code>GOOGLE_FORMS_SYNC_SECRET</code>.</p>
+              <p className="mt-2 text-muted">Saved records appear in Admin → Submissions as Volunteer / Membership / Camp pre-registration.</p>
+            </div>
+          </div>
+          <p className="text-[0.8rem] text-muted">Do not paste secrets here. Set secrets in Hostinger env/private config. After setup, submit one test response and confirm it appears in Submissions.</p>
+        </div>
+      </AdminPanel>
     </div>
   );
 }

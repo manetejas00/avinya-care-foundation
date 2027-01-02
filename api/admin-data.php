@@ -301,7 +301,7 @@ if ($action === 'register_google_form') {
     $newFormId  = trim((string)($data['form_id']   ?? ''));
     $newType    = trim((string)($data['form_type']  ?? ''));
     $newLabel   = trim((string)($data['label']      ?? ''));
-    $validTypes = ['preregistration', 'volunteer', 'contact', 'donation'];
+    $validTypes = ['preregistration', 'volunteer', 'contact', 'donation', 'membership'];
 
     if (strlen($newFormId) < 10 || strlen($newFormId) > 256) {
         http_response_code(422);
