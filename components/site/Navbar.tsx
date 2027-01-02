@@ -49,10 +49,10 @@ function BrandMark() {
         alt=""
         width={40}
         height={40}
-        className="h-10 w-10 shrink-0 rounded-full object-contain"
+        className="h-9 w-9 shrink-0 rounded-full object-contain md:h-10 md:w-10"
       />
       <span className="leading-tight">
-        <span className="block text-[1.02rem] font-extrabold tracking-[-0.01em] text-navy-900">Avinya Care</span>
+        <span className="block text-[0.98rem] font-extrabold tracking-[-0.01em] text-navy-900 md:text-[1.02rem]">Avinya Care</span>
         <span className="block text-[0.6rem] font-bold tracking-[0.2em] text-orange-600">FOUNDATION</span>
       </span>
     </Link>
@@ -73,6 +73,12 @@ export function Navbar() {
     setMobileOpen(false);
     setDropdown(null);
   }, [pathname]);
+
+  React.useEffect(() => {
+    const openFromBottomNav = () => setMobileOpen(true);
+    window.addEventListener('avinya-ngo:open-nav', openFromBottomNav);
+    return () => window.removeEventListener('avinya-ngo:open-nav', openFromBottomNav);
+  }, []);
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -97,7 +103,7 @@ export function Navbar() {
   return (
     <>
       <header ref={headerRef} className="sticky top-0 z-40 w-full border-b border-line bg-white/95 backdrop-blur-md">
-        <div className="container-site flex h-16 items-center justify-between gap-3">
+        <div className="container-site flex h-14 items-center justify-between gap-2 md:h-16 md:gap-3">
           <BrandMark />
 
           <nav aria-label="Main navigation" className="hidden items-center gap-0 xl:flex">

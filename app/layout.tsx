@@ -4,6 +4,7 @@ import './globals.css';
 import { BRAND } from '@/content/brand';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { Providers } from '@/components/site/Providers';
+import { PWARegister } from '@/components/site/PWARegister';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationJsonLd, websiteJsonLd]) }}
         />
         <Providers>{children}</Providers>
+        <PWARegister />
       </body>
     </html>
   );

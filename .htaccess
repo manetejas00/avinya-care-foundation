@@ -177,4 +177,14 @@ Options -Indexes
     Header set Pragma "no-cache"
     Header set Expires "0"
   </FilesMatch>
+
+  # PWA service worker must always revalidate and control the root scope
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header set Service-Worker-Allowed "/"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
 </IfModule>
