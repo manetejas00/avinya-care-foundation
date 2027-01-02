@@ -320,7 +320,7 @@ export function DonateExperience({ campaigns }: Props) {
 
   return (
     <div ref={topRef} className="rounded-card border border-line bg-white p-5 shadow-soft md:p-8">
-      <ol className="mb-6 grid grid-cols-3 gap-2 text-[0.78rem] font-semibold" aria-label="Donation steps">
+      <ol className="mb-6 grid grid-cols-3 gap-1.5 text-[0.72rem] font-semibold sm:gap-2 sm:text-[0.78rem]" aria-label="Donation steps">
         {[
           [1, 'Cause & amount'],
           [2, 'Your details'],
@@ -329,9 +329,9 @@ export function DonateExperience({ campaigns }: Props) {
           const active = step === value;
           const done = step > (value as number);
           return (
-            <li key={value} aria-current={active ? 'step' : undefined}>
+            <li key={value} aria-current={active ? 'step' : undefined} className="min-w-0">
               <span
-                className={`flex items-center gap-2 rounded-[10px] border px-3 py-2 ${
+                className={`flex min-h-11 items-center gap-1.5 rounded-[10px] border px-2 py-2 sm:gap-2 sm:px-3 ${
                   active
                     ? 'border-orange-500 bg-orange-50 text-navy-900'
                     : done
@@ -340,7 +340,7 @@ export function DonateExperience({ campaigns }: Props) {
                 }`}
               >
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[0.7rem] font-extrabold shadow-sm">{value}</span>
-                <span className="truncate">{label}</span>
+                <span className="min-w-0 whitespace-normal leading-tight">{label}</span>
               </span>
             </li>
           );
